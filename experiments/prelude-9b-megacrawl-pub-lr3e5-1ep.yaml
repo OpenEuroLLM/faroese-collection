@@ -1,0 +1,61 @@
+id: prelude-9b-megacrawl-pub-lr3e5-1ep
+date: 2026-12-07
+status: evals_finishing
+purpose: "Compare full publisher-selected Faroese MegaCrawl (703.5M tokens, 1 epoch) against the HPLT4 baseline at peak LR 3e-5 (30% FO / 70% FLAG)."
+
+base_model:
+  id: openeurollm/prelude-base
+  revision: bc971693b7c3a0928d88aaac758aa56f9ff20b72
+  parameters: 9.09B
+
+data_mix:
+  faroese_share: 0.2999
+  faroese:
+    source: "danish-foundation-models/faroese-megacrawl (split=train, field=faroese_text)"
+    revision: bd34a6cd5c2271ccd1a2283ba8eea81f954bdabc
+    documents: 471145
+    tokens_prelude: 703490501
+    epochs: 1
+    filtering_notes: "Publisher HPLT-cleaned Faroese selection retained as supplied (98.2% of tokens). URL/exact-text/MinHash (Jaccard >= 0.8) grouping excludes docs touching the frozen 3,103-doc HPLT4 holdout and reserves a 1% aligned validation split; no additional phrase filtering or training dedup."
+  english_retention:
+    source: "FLAG English-extended (multilingual removed)"
+    tokens_prelude: 1642555682
+    fresh_each_epoch: true
+
+training:
+  framework: "Megatron / Primus v26.2"
+  dtype: bfloat16
+  context_length: 4096
+  global_batch_tokens: 262144
+  optimizer: "AdamW (betas=0.9,0.95, eps=1e-8, wd=0.1, grad_clip=1.0, dropout=0.0)"
+  schedule: "WSD (179-step warmup [2%], stable peak, 1,790-step linear cooldown [20%] to 3e-6)"
+  peak_lr: 3.0e-5
+  min_lr: 3.0e-6
+  total_updates: 8949
+  total_target_tokens: 2345926656
+  seed: 4242
+
+eval_suite:
+  euroeval: euroeval-base-api-fork-v5-rstrip
+  public_harness: public-harness-v2
+  sib200: sib200-7shot-v1
+  gsm_symbolic: gsm-symbolic-cot-8shot-v1
+  flores: flores200-reference-v1
+  bouquet: bouquet-en-fo-dev-5shot
+  bpb: [flores-256-fp32, hplt4-3103-holdout-fp32]
+
+results:
+  snapshot_file: results/base-cpt-scores-20261208.json
+  summary:
+    top8_avg: null
+    flores_en_fo_chrf: 53.79
+    flores_fo_en_chrf: 64.23
+    bouquet_para_chrfpp: null
+    gsm_orig_strict: 72.0
+    gsm_synth_strict: 68.2
+    flores_bpb: null
+    hplt4_holdout_bpb: 0.7491
+
+notes:
+  - "3.62x the Faroese token budget of HPLT4 (703.5M vs 194.2M), so this is a larger-data recipe comparison rather than an equal-token ablation."
+  - "Evaluated on the same frozen HPLT4 3,103-doc holdout BPB anchor as the HPLT4 sweep."

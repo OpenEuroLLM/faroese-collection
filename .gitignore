@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+outputs/
+cache/
+euroeval-cache/
+*.eval
+*.jsonl
+!configs/**/*.jsonl

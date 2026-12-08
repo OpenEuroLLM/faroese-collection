@@ -1,0 +1,43 @@
+task: sib200_fao_Latn_7shot
+tag:
+  - sib200_7shot
+dataset_path: Davlan/sib200
+dataset_name: fao_Latn
+dataset_kwargs:
+  revision: 38977a667f6fc264d5c26ec57a01e16db040b358
+  token: false
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: test
+fewshot_split: train
+num_fewshot: 7
+fewshot_config:
+  sampler: !function utils.BalancedSIB200Sampler
+should_decontaminate: true
+doc_to_decontamination_query: '{{text}}'
+description: "Topic Classification: science/technology, travel, politics, sports, health, entertainment, geography.\n\n"
+doc_to_text: "Text: {{text.strip()}}\nTopic:"
+doc_to_choice:
+  - science/technology
+  - travel
+  - politics
+  - sports
+  - health
+  - entertainment
+  - geography
+doc_to_target: "{{['science/technology', 'travel', 'politics', 'sports', 'health', 'entertainment', 'geography'].index(category)}}"
+process_results: !function utils.process_results
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: macro_f1
+    aggregation: !function utils.macro_f1_agg
+    higher_is_better: true
+  - metric: weighted_f1
+    aggregation: !function utils.weighted_f1_agg
+    higher_is_better: true
+metadata:
+  version: 1.0
+  protocol: sib200-7shot-balanced-v1

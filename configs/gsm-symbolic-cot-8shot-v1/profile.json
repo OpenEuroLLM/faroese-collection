@@ -1,0 +1,61 @@
+{
+  "id": "gsm-symbolic-cot-8shot-v1",
+  "framework": "LumiOpen lm-evaluation-harness",
+  "framework_revision": "ae57daf4afdf10aa4f174c87f7d70b02682aae51",
+  "num_fewshot": 8,
+  "max_gen_toks": 1024,
+  "apply_chat_template": false,
+  "inference": "native generate_until greedy decoding; tokenizer native BOS preserved",
+  "stop": [
+    "Spurningur:",
+    "Q:",
+    "</s>",
+    "<|im_end|>",
+    "<end_of_turn>"
+  ],
+  "seed": 4242,
+  "vllm_backend_seed": 1234,
+  "task_files": {
+    "tasks/_gsm_symbolic_fao_cot_base.yaml": "2f62b4adf864ee892d67af7fae9e61359f236538fb758896ed0ec4982585f397",
+    "tasks/gsm_symbolic_fao_orig_cot.yaml": "c43c80a53935a78251ac9917afc3f6d6b00c1dc81cc2beba66c88d0af28c0a41",
+    "tasks/gsm_symbolic_fao_synth_cot.yaml": "685c7275c0dc44701d85163bad43d4b291ed671c678bd3314541b29b149974dd"
+  },
+  "tasks": [
+    {
+      "task": "gsm_symbolic_fao_orig_cot",
+      "dataset": "danish-foundation-models/multilingual-gsm-symbolic",
+      "dataset_name": "fao",
+      "dataset_revision": "9c3ab0d6e47d66abf7f7b35ddc525d0252bfbbd2",
+      "split": "test_original",
+      "documents": 100,
+      "prompt": "Spurningur: {{question}}\nSvar:",
+      "demonstrations": "8 hardcoded draft Faroese translations of Wei et al. (2022) / lm-eval gsm8k-cot CoT examples",
+      "metrics": [
+        "exact_match,strict-match",
+        "exact_match,flexible-extract"
+      ]
+    },
+    {
+      "task": "gsm_symbolic_fao_synth_cot",
+      "dataset": "danish-foundation-models/multilingual-gsm-symbolic",
+      "dataset_name": "fao",
+      "dataset_revision": "9c3ab0d6e47d66abf7f7b35ddc525d0252bfbbd2",
+      "split": "test_synthetic",
+      "documents": 2000,
+      "source_groups": 100,
+      "variants_per_group": 20,
+      "prompt": "Spurningur: {{question}}\nSvar:",
+      "demonstrations": "8 hardcoded draft Faroese translations of Wei et al. (2022) / lm-eval gsm8k-cot CoT examples",
+      "metrics": [
+        "exact_match,strict-match",
+        "exact_match,flexible-extract"
+      ]
+    }
+  ],
+  "limitations": [
+    "The 8 Faroese few-shot CoT demonstrations are draft translations pending native-speaker review; any prompt revision requires a new protocol version and full reruns.",
+    "test_synthetic contains 20 templated variants for each of the 100 source_id problem families; sample-level stderr does not reflect grouping.",
+    "Thousands-separator normalization strips European dots and English commas between digits (e.g. 72.900, 72,900 -> 72900) while preserving decimals like 0.315 and 0,10.",
+    "Replaces the historical Inspect zero-shot base-fallback protocol (which omitted BOS on BOS-requiring models and lacked continuation cues/stop strings); never substitute historical Inspect scores into missing 8-shot cells."
+  ]
+}

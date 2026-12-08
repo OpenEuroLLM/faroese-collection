@@ -1,0 +1,51 @@
+{
+  "id": "faroese-public-harness-v2",
+  "framework": "LumiOpen lm-evaluation-harness",
+  "framework_revision": "ae57daf4afdf10aa4f174c87f7d70b02682aae51",
+  "num_fewshot": 0,
+  "apply_chat_template": false,
+  "inference": "native multiple-choice loglikelihood",
+  "seed": 4242,
+  "vllm_backend_seed": 1234,
+  "dataset_access": "Explicit anonymous access to these public datasets",
+  "tasks": [
+    {
+      "task": "global_piqa_parallel_cloze_fao_latn",
+      "native_config_path": "lm_eval/tasks/global_piqa/parallel_cloze/fao_latn.yaml",
+      "native_resolved_config_sha256": "e5693607dff6028e28442e0313b6eb47dcbb218b20dd32984149bbf9563b84a9",
+      "configuration_sha256": "1237783a1af01aa562386d91a5729031c4ce26b2bcbd033e623cecabb6fa1ba3",
+      "dataset": "mrlbenchmarks/global-piqa-parallel",
+      "dataset_name": "fao_latn",
+      "dataset_revision": "30377478a7bff8ae4a93ddcc3e27ab19dd2a5da9",
+      "split": "test",
+      "registry_repair": null
+    },
+    {
+      "task": "global_piqa_nonparallel_cloze_fao_latn",
+      "native_config_path": "lm_eval/tasks/global_piqa/nonparallel_cloze/fao_latn.yaml",
+      "native_resolved_config_sha256": "6c1dcb262865b83e3c5ecaab1c7e986cfc4cf34410c9300befc1ebc3749514d2",
+      "configuration_sha256": "104684a6917608cf3985e3abebc48b37b7a2df4a0813dca4d2726277f2accb42",
+      "dataset": "mrlbenchmarks/global-piqa-nonparallel",
+      "dataset_name": "fao_latn",
+      "dataset_revision": "7394a871c9257746234b2f189bc585734862aa18",
+      "split": "test",
+      "registry_repair": null
+    },
+    {
+      "task": "multiblimp_fao",
+      "native_config_path": "lm_eval/tasks/multiblimp/multiblimp_fao.yaml",
+      "native_resolved_config_sha256": "1ade59bcc2ec254c5a1b2062bebf050520c01e9cc33d29ce6d430ab1a5bdbfae",
+      "configuration_sha256": "6ee51de9b4f1fb64400f46e272f0af643c65a9e1ba6ab6ebb1f23adffb75b2bd",
+      "dataset": "jumelet/multiblimp",
+      "dataset_name": "fao",
+      "dataset_revision": "de923efa8d2483d6b13364ee68e65308e990a991",
+      "split": "train",
+      "registry_repair": null
+    }
+  ],
+  "limitations": [
+    "PIQA test splits; MultiBLiMP's only split is named train, used as native evaluation with no fitting.",
+    "SIB-200 is a separate seven-shot invocation under sib200-7shot-v1; never override it with this profile's zero-shot setting.",
+    "PIQA and MultiBLiMP prompts, splits, inference and metrics are unchanged from public-harness-v1."
+  ]
+}

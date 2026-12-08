@@ -1,0 +1,31 @@
+# OpenEuroLLM Faroese Collection
+
+Concise, shareable working notes on Faroese language-model datasets, base/CPT evaluation design, reproducible task configurations, and baseline/CPT results (snapshot: **December 2026**).
+
+## Contents
+
+- **[Datasets (`docs/datasets.md`)](docs/datasets.md)** — Pretraining (CPT), parallel, and language-ID corpora: sizes with explicit units, provenance, licenses, overlap caveats, and decontamination notes.
+- **[Evaluations (`docs/evaluations.md`)](docs/evaluations.md)** — Our selected 16-metric base/CPT evaluation suite, exact framework pins and settings, **which benchmarks we selected vs. deferred/excluded** (and why base-model vs. post-trained evaluation regimes differ).
+- **[Results (`docs/results.md`)](docs/results.md)** — Base-model baselines, Prelude 9B CPT learning-rate/epoch sweep, and translation-specialist scores ([machine-readable snapshot](results/base-cpt-scores-20261208.json)).
+- **[CPT Experiments (`docs/cpt-experiments.md`)](docs/cpt-experiments.md)** — Human-first log of CPT runs (HPLT4 LR × epoch sweep and the active HPLT4 vs. MegaCrawl comparison) plus our lightweight [`experiments/`](experiments/_template.yaml) YAML run-card convention for future hyperparameter studies.
+- **[SFT Data & Post-Training Notes (`docs/sft-notes.md`)](docs/sft-notes.md)** — Survey of Faroese instruction datasets, human-answer-first mixing strategy, handling missing `<think>` traces, and post-training evaluation options.
+- **[Configs (`configs/`)](configs/)** — Exact `lm-evaluation-harness` task YAMLs and profile manifests (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`).
+- **[Reference Runner (`scripts/run_eval_suite.sh`)](scripts/run_eval_suite.sh)** — End-to-end reference script capturing the exact CLI invocations for running the full base/CPT suite.
+
+## At a glance: selected base/CPT evaluation suite
+
+| Framework | Tasks | Setting |
+|---|---|---|
+| **EuroEval** *(with candidate log-likelihood + base prompt stripping)* | `FoQA`, `FoSent`, `Semantic Relations`, `Metaphorical Explanations` | Base mode, 10 bootstrap iterations, validation split; free generation on `FoQA`, full candidate log-likelihood on the 3 classifiers |
+| **LumiOpen `lm-evaluation-harness`** (`ae57daf4`) | `MultiBLiMP-fo`, `Global PIQA` (parallel & nonparallel) | 0-shot candidate log-likelihood (`configs/public-harness-v2/`) |
+| **LumiOpen `lm-evaluation-harness`** | `SIB-200` (`fao_Latn`) | 7-shot class-balanced (1 shuffled demo/topic from `train`), unnormalized candidate log-likelihood (`configs/sib200-7shot-v1/`) |
+| **LumiOpen `lm-evaluation-harness`** | `GSM-Symbolic` (`fao`, 100 original + 2,000 synthetic) | 8-shot Faroese CoT, greedy 1,024-token cap, strict-match (`configs/gsm-symbolic-cot-8shot-v1/`) |
+| **LumiOpen `lm-evaluation-harness`** | `FLORES-200` (EN→FO & FO→EN, 1,012 devtest) | 5-shot from `dev`, newline stop, 256-token cap, corpus chrF/BLEU/spBLEU/TER (`configs/flores200-reference-v1/`) |
+| **BOUQuET** (native publisher eval) | EN→FO `dev` (504 sentences, 120 paragraphs) | 5 fixed FLORES-train demos for base models, native sentence-mean chrF++ |
+| **Shared-text BPB** (FP32) | `FLORES` (256 FO sentences) & `HPLT4` holdout (3,103 docs) | Tokenizer-agnostic UTF-8 bits-per-byte (lower is better) |
+
+## Principles & scope
+
+- **Separate base/CPT evaluation from post-training evaluation:** Base models are evaluated with completion-native protocols (native BOS, candidate log-likelihood, few-shot continuation cues, and explicit stop strings). Chat, JSON-schema, tool-use, and instruction-following benchmarks are reserved for post-trained models.
+- **No raw corpus or benchmark text is stored in this repository:** Only metadata, configs, scripts, and aggregate metrics are tracked.
+- **Never sum overlapping corpus totals** or assume published language tags are independently verified. Preserve per-source licenses and decontaminate before training.

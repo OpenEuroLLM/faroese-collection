@@ -1,0 +1,61 @@
+id: prelude-9b-hplt4-lr-epoch-sweep
+date: 2026-12-07
+status: complete
+purpose: "Baseline peak-LR (1e-5, 3e-5, 1e-4, 3e-4) and duration (1, 2, 3 Faroese epochs) sweep on HPLT v4.0 clean (30% FO / 70% FLAG)."
+
+base_model:
+  id: openeurollm/prelude-base
+  revision: bc971693b7c3a0928d88aaac758aa56f9ff20b72
+  parameters: 9.09B
+
+data_mix:
+  faroese_share: 0.30
+  faroese:
+    source: "HPLT v4.0 clean prerelease (fao_Latn)"
+    tokens_prelude_per_epoch: 194241441
+    epochs_tested: [1, 2, 3]
+    filtering_notes: "Publisher clean + local exact dedup + eval-overlap exclusion + frozen 3,103-doc validation holdout."
+  english_retention:
+    source: "FLAG English-extended (multilingual removed)"
+    tokens_prelude_per_epoch: 453778527
+    fresh_each_epoch: true
+
+training:
+  framework: "Megatron / Primus v26.2"
+  dtype: bfloat16
+  context_length: 4096
+  global_batch_tokens: 262144
+  optimizer: "AdamW (betas=0.9,0.95, eps=1e-8, wd=0.1, grad_clip=1.0, dropout=0.0)"
+  schedule: "WSD (50-step warmup, stable peak, final 495-step linear cooldown to 10% peak); each epoch count run independently from base"
+  peak_lrs_tested: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4]
+  total_target_tokens_by_epoch:
+    1_epoch: 648019968
+    2_epochs: 1297350656
+    3_epochs: 1950613504
+  seed: 4242
+
+eval_suite:
+  euroeval: euroeval-base-api-fork-v5-rstrip
+  public_harness: public-harness-v2
+  sib200: sib200-7shot-v1
+  gsm_symbolic: gsm-symbolic-cot-8shot-v1
+  flores: flores200-reference-v1
+  bouquet: bouquet-en-fo-dev-5shot
+  bpb: [flores-256-fp32, hplt4-3103-holdout-fp32]
+
+results:
+  snapshot_file: results/base-cpt-scores-20261208.json
+  highlights:
+    prelude_base:       { top8_avg: 60.72, flores_en_fo: 32.2, bouquet_para: 30.3, gsm_orig: 66.0, gsm_synth: 53.5, flores_bpb: 2.533, hplt4_bpb: 1.606 }
+    lr_1e5_1ep:         { top8_avg: 72.59, flores_en_fo: 52.1, bouquet_para: 50.6, gsm_orig: 76.0, gsm_synth: 74.6, flores_bpb: 1.302, hplt4_bpb: 0.712 }
+    lr_1e5_2ep:         { top8_avg: 73.68, flores_en_fo: 52.9, bouquet_para: 51.3, gsm_orig: 75.0, gsm_synth: 74.0, flores_bpb: 1.293, hplt4_bpb: 0.673 }
+    lr_1e5_3ep:         { top8_avg: 73.41, flores_en_fo: 53.4, bouquet_para: 51.2, gsm_orig: 81.0, gsm_synth: 75.8, flores_bpb: 1.293, hplt4_bpb: 0.655 }
+    lr_3e5_1ep:         { top8_avg: 72.41, flores_en_fo: 53.2, bouquet_para: 51.6, gsm_orig: 73.0, gsm_synth: 74.1, flores_bpb: 1.270, hplt4_bpb: 0.665 }
+    lr_3e5_2ep:         { top8_avg: 72.90, flores_en_fo: 53.6, bouquet_para: 51.7, gsm_orig: 75.0, gsm_synth: 73.2, flores_bpb: 1.277, hplt4_bpb: 0.630 }
+    lr_3e5_3ep:         { top8_avg: 73.75, flores_en_fo: 54.0, bouquet_para: 51.8, gsm_orig: 74.0, gsm_synth: 73.0, flores_bpb: 1.290, hplt4_bpb: 0.619 }
+    lr_1e4_1ep:         { top8_avg: 68.34, flores_en_fo: 52.9, bouquet_para: 51.4, gsm_orig: 63.0, gsm_synth: 58.2, flores_bpb: 1.237, hplt4_bpb: 0.641 }
+    lr_3e4_1ep:         { top8_avg: 47.45, flores_en_fo: 49.1, bouquet_para: 47.3, gsm_orig: 20.0, gsm_synth: 19.0, flores_bpb: 1.279, hplt4_bpb: 0.680 }
+
+notes:
+  - "Conservative peak LRs (1e-5, 3e-5) give the strongest overall balance across understanding, translation, and math."
+  - "Single training seed (4242); small public Faroese evals limit significance claims on 1-2 pt differences."

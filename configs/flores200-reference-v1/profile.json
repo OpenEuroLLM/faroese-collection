@@ -1,0 +1,54 @@
+{
+  "id": "tensorbase-flores-reference-v1",
+  "framework_revision": "ae57daf4afdf10aa4f174c87f7d70b02682aae51",
+  "dataset_revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc",
+  "shots": 5,
+  "shot_choice": "Match EuroEval shot count; not claimed to be TensorBase default",
+  "split": "devtest",
+  "documents": 1012,
+  "fewshot_split": "dev",
+  "fewshot_documents": 997,
+  "max_gen_toks": 256,
+  "stop": [
+    "\n"
+  ],
+  "seed": 4242,
+  "vllm_seed": "native default 1234",
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.8,
+  "apply_chat_template": false,
+  "launcher_changes": [
+    "Replace destructive user-site deletion with PYTHONNOUSERSITE=1",
+    "Add runtime provenance capture; no inference or scoring edits"
+  ],
+  "publication_authorized": false,
+  "framework": "LumiOpen lm-evaluation-harness",
+  "num_fewshot": 5,
+  "tasks": [
+    {
+      "task": "reference_flores200_eng_Latn_fao_Latn",
+      "dataset": "facebook/flores",
+      "dataset_name": "eng_Latn-fao_Latn",
+      "dataset_revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc",
+      "split": "devtest",
+      "source_language": "eng_Latn",
+      "target_language": "fao_Latn",
+      "prompt": "English phrase: {{sentence_eng_Latn}}\nFaroese phrase:"
+    },
+    {
+      "task": "reference_flores200_fao_Latn_eng_Latn",
+      "dataset": "facebook/flores",
+      "dataset_name": "eng_Latn-fao_Latn",
+      "dataset_revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc",
+      "split": "devtest",
+      "source_language": "fao_Latn",
+      "target_language": "eng_Latn",
+      "prompt": "Faroese phrase: {{sentence_fao_Latn}}\nEnglish phrase:"
+    }
+  ],
+  "limitations": [
+    "Five-shot dev demonstrations; full 1012 devtest in each direction. No chat template.",
+    "Native corpus chrF (beta 2, no word ngrams), BLEU, spBLEU and TER; no LightEval scoring.",
+    "Every prompt plus 256-token output allowance must fit native model context; no truncation."
+  ]
+}

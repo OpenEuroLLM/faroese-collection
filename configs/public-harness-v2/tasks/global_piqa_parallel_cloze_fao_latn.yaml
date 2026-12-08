@@ -1,0 +1,23 @@
+dataset_path: mrlbenchmarks/global-piqa-parallel
+output_type: multiple_choice
+test_split: test
+doc_to_text: prompt
+doc_to_target: label
+doc_to_choice: '{{[solution0, solution1, solution2, solution3]}}'
+metric_list:
+- metric: acc
+  aggregation: mean
+  higher_is_better: true
+- metric: acc_norm
+  aggregation: mean
+  higher_is_better: true
+- metric: acc_bytes
+  aggregation: mean
+  higher_is_better: true
+metadata:
+  version: 1.0
+dataset_name: fao_latn
+task: global_piqa_parallel_cloze_fao_latn
+dataset_kwargs:
+  revision: 30377478a7bff8ae4a93ddcc3e27ab19dd2a5da9
+  token: false

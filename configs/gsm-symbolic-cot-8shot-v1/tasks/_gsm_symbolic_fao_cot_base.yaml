@@ -1,0 +1,113 @@
+# Shared base configuration for Faroese 8-shot GSM-Symbolic CoT in LumiOpen
+# lm-evaluation-harness, adapted from upstream lm-eval gsm8k-cot.yaml.
+#
+# NOTE: The 8 few-shot CoT demonstrations below are draft Faroese translations
+# of the standard Wei et al. (2022) / lm-eval gsm8k-cot demonstrations. Edit
+# this single file if native-speaker corrections are applied (remember to
+# bump the protocol version and rerun all compared models on any prompt edit).
+tag:
+  - gsm_symbolic_fao_cot_8shot
+dataset_path: danish-foundation-models/multilingual-gsm-symbolic
+dataset_name: fao
+dataset_kwargs:
+  revision: 9c3ab0d6e47d66abf7f7b35ddc525d0252bfbbd2
+  token: false
+output_type: generate_until
+doc_to_text: "Spurningur: {{question}}\nSvar:"
+doc_to_target: "{{target}}"
+fewshot_config:
+  sampler: first_n
+  samples:
+    - question: >-
+        Tað eru 15 trø í lundini. Arbeiðsfólk í lundini fara at planta trø í
+        lundini í dag. Tá tey eru liðug, verða tað 21 trø. Hvussu nógv trø
+        plantaðu arbeiðsfólkini í dag?
+      target: >-
+        Tað vóru 15 trø upprunaliga. Síðani vóru tað 21 trø eftir at nøkur
+        afturat vórðu plantað. So tað mugu hava verið 21 - 15 = 6. Svarið er 6.
+    - question: >-
+        Um tað eru 3 bilar á parkeringsplássinum, og 2 bilar afturat koma,
+        hvussu nógvir bilar eru so á parkeringsplássinum?
+      target: >-
+        Tað eru upprunaliga 3 bilar. 2 bilar afturat koma. 3 + 2 = 5.
+        Svarið er 5.
+    - question: >-
+        Lea hevði 32 sjokulátur og systir hennara hevði 42. Um tær ótu 35,
+        hvussu nógv stykkir hava tær eftir tilsamans?
+      target: >-
+        Upprunaliga hevði Lea 32 sjokulátur. Systir hennara hevði 42. So
+        tilsamans høvdu tær 32 + 42 = 74. Eftir at hava etið 35, høvdu tær
+        74 - 35 = 39. Svarið er 39.
+    - question: >-
+        Jákup hevði 20 sleikipinnar. Hann gav Dánjali nakrar sleikipinnar. Nú
+        hevur Jákup 12 sleikipinnar. Hvussu nógvar sleikipinnar gav Jákup til
+        Dánjal?
+      target: >-
+        Jákup byrjaði við 20 sleikipinnum. Síðani hevði hann 12 eftir at hava
+        givið Dánjali nakrar. So hann gav Dánjali 20 - 12 = 8. Svarið er 8.
+    - question: >-
+        Símun hevur fimm leikur. Til jóla fekk hann tvær leikur frá bæði mammu
+        síni og pápa sínum. Hvussu nógvar leikur hevur hann nú?
+      target: >-
+        Símun byrjaði við 5 leikum. Um hann fekk 2 leikur frá bæði mammu síni
+        og pápa sínum, so eru tað 4 leikur afturat. 5 + 4 = 9. Svarið er 9.
+    - question: >-
+        Tað vóru níggju teldur í servararúminum. Fimm teldur afturat vórðu
+        settar upp hvønn dag, frá mánadegi til hósdag. Hvussu nógvar teldur eru
+        nú í servararúminum?
+      target: >-
+        Tað vóru upprunaliga 9 teldur. Hvønn av teimum 4 døgunum vórðu 5 teldur
+        afturat settar upp. So 5 * 4 = 20 teldur vórðu lagdar afturat. 9 + 20
+        er 29. Svarið er 29.
+    - question: >-
+        Mikkjal hevði 58 golfbóltar. Týsdagin misti hann 23 golfbóltar.
+        Mikudagin misti hann 2 afturat. Hvussu nógvar golfbóltar hevði hann við
+        endan á mikudegnum?
+      target: >-
+        Mikkjal byrjaði við 58 golfbóltum. Eftir at hava mist 23 týsdagin,
+        hevði hann 58 - 23 = 35. Eftir at hava mist 2 afturat, hevði hann
+        35 - 2 = 33 golfbóltar. Svarið er 33.
+    - question: >-
+        Olivia hevur 23 krónur. Hon keypti fimm bollar fyri 3 krónur stykkið.
+        Hvussu nógvar pengar hevur hon eftir?
+      target: >-
+        Olivia hevði 23 krónur. 5 bollar fyri 3 krónur stykkið verða
+        5 * 3 = 15 krónur. So hon hevur 23 - 15 krónur eftir. 23 - 15 er 8.
+        Svarið er 8.
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: false
+    regexes_to_ignore:
+      - "\\.$"
+      - "(?:(?<=[1-9])|(?<=\\d\\d))[.,](?=\\d{3}(?!\\d))"
+      - "\\$"
+generation_kwargs:
+  until:
+    - "Spurningur:"
+    - "Q:"
+    - "</s>"
+    - "<|im_end|>"
+    - "<end_of_turn>"
+  do_sample: false
+  max_gen_toks: 1024
+repeats: 1
+num_fewshot: 8
+filter_list:
+  - name: "strict-match"
+    filter:
+      - function: "regex"
+        regex_pattern: "(?:Svarið er|The answer is):?\\s+(\\-?[0-9\\.\\,]+)"
+      - function: "take_first"
+  - name: "flexible-extract"
+    filter:
+      - function: "regex"
+        group_select: -1
+        regex_pattern: "(-?[$0-9.,]{2,})|(-?[0-9]+)"
+      - function: "take_first"
+metadata:
+  version: 1.0
+  protocol: gsm-symbolic-cot-8shot-v1
+  translation_status: draft_pending_native_review

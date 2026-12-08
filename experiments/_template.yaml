@@ -1,0 +1,63 @@
+# Template for recording a CPT run (or small hyperparameter sweep).
+# Copy to experiments/<run-id>.yaml and keep concise & human-readable.
+
+id: prelude-9b-example-v1
+date: 2026-12-07
+status: planned  # planned | running | complete | superseded
+purpose: "One-sentence description of what this run or sweep tests."
+
+base_model:
+  id: openeurollm/prelude-base
+  revision: bc971693b7c3a0928d88aaac758aa56f9ff20b72
+  parameters: 9.09B
+
+data_mix:
+  faroese_share: 0.30
+  faroese:
+    source: "<dataset repo / split / field>"
+    revision: "<pinned git/hub revision>"
+    documents: null
+    tokens_prelude: null  # measured with target model's tokenizer
+    epochs: 1
+    filtering_notes: "<dedup / decontam / holdout notes>"
+  english_retention:
+    source: "FLAG English-extended (multilingual removed)"
+    tokens_prelude: null
+    fresh_each_epoch: true
+
+training:
+  framework: "Megatron / Primus v26.2"
+  dtype: bfloat16
+  context_length: 4096
+  global_batch_tokens: 262144
+  optimizer: "AdamW (betas=0.9,0.95, eps=1e-8, wd=0.1, grad_clip=1.0, dropout=0.0)"
+  schedule: "WSD (2% warmup, stable peak, 20% linear cooldown to 10% of peak)"
+  peak_lr: 3.0e-5
+  min_lr: 3.0e-6
+  total_updates: null
+  total_target_tokens: null
+  seed: 4242
+
+eval_suite:
+  euroeval: euroeval-base-api-fork-v5-rstrip
+  public_harness: public-harness-v2
+  sib200: sib200-7shot-v1
+  gsm_symbolic: gsm-symbolic-cot-8shot-v1
+  flores: flores200-reference-v1
+  bouquet: bouquet-en-fo-dev-5shot
+  bpb: [flores-256-fp32, hplt4-3103-holdout-fp32]
+
+results:
+  snapshot_file: results/base-cpt-scores-YYYYMMDD.json
+  summary:
+    top8_avg: null
+    flores_en_fo_chrf: null
+    flores_fo_en_chrf: null
+    bouquet_para_chrfpp: null
+    gsm_orig_strict: null
+    gsm_synth_strict: null
+    flores_bpb: null
+    hplt4_holdout_bpb: null
+
+notes:
+  - "Key takeaways, caveats, or follow-ups."

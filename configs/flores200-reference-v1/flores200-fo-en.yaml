@@ -1,0 +1,8 @@
+include: _default_template_yaml
+task: reference_flores200_fao_Latn_eng_Latn
+dataset_name: eng_Latn-fao_Latn
+dataset_kwargs:
+  revision: 71abf77d8b7beb5cfef59898d6b24d92ab7654fc
+doc_to_text: "Faroese phrase: {{sentence_fao_Latn}}\nEnglish phrase:"
+doc_to_decontamination_query: "{{sentence_fao_Latn}}"
+doc_to_target: "{{sentence_eng_Latn}}"

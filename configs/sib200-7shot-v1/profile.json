@@ -1,0 +1,41 @@
+{
+  "id": "sib200-7shot-v1",
+  "framework": "LumiOpen lm-evaluation-harness",
+  "framework_revision": "ae57daf4afdf10aa4f174c87f7d70b02682aae51",
+  "num_fewshot": 7,
+  "apply_chat_template": false,
+  "inference": "native multiple-choice loglikelihood; unnormalized candidate sum",
+  "seed": 4242,
+  "vllm_backend_seed": 1234,
+  "task_files": {
+    "tasks/sib200_fao_Latn_7shot.yaml": "148a5a80dd45ed6521f670ab1b298c4b4c0f1fc98978386c4d4095d985a36289",
+    "tasks/utils.py": "df882db3daaa302d65f1769b0a6402a649f88de7a16f2c43813d832453d2f2a7"
+  },
+  "task_metadata_protocol_alias": "sib200-7shot-balanced-v1",
+  "tasks": [
+    {
+      "task": "sib200_fao_Latn_7shot",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "fewshot_split": "train",
+      "prompt": "Text: {{text.strip()}}\nTopic:",
+      "sampler": "BalancedSIB200Sampler",
+      "demonstrations_per_class": 1,
+      "metrics": [
+        "acc",
+        "macro_f1",
+        "weighted_f1"
+      ]
+    }
+  ],
+  "limitations": [
+    "204 public test examples; point estimates are not significance claims.",
+    "Seven shuffled demonstrations, exactly one per topic from train; no test demonstrations.",
+    "No acc_norm; unnormalized candidate likelihood still does not imply perfect label calibration.",
+    "Historical zero-shot results are a different protocol; never substituted for missing seven-shot results.",
+    "The three metrics share one set of predictions; average uses accuracy only."
+  ]
+}
