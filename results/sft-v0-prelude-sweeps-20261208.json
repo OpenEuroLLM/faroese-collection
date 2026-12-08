@@ -1746,12 +1746,61 @@
     },
     {
       "label": "mix-en98p75-fo1p25-lr1e5",
-      "model_id": "local/mix-en98p75-fo1p25-lr1e5",
-      "revision": "local",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en98p75-fo1p25-lr1e5",
+      "revision": "157840543766",
       "group": "prelude_sft_mix",
       "mode": "non_thinking_greedy",
       "sampling": "temp=0.0, enable_thinking=false",
       "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 50.44,
+          "secondary": {
+            "instruction_strict": 61.1,
+            "instruction_loose": 63.16,
+            "prompt_loose": 52.75
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 65.55,
+          "diagnostics": {
+            "raw_json_pct": 100.0,
+            "fence_json_pct": 100.0,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 81.36,
+          "secondary": {
+            "em": 58.92
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.9
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 2.35,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 68.3,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 96.5
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 33.14,
+          "secondary": {
+            "micro_f1": 22.67
+          },
+          "diagnostics": {
+            "raw_json_pct": 94.5
+          }
+        },
         "zebra-puzzles-easy-fo": {
           "status": "not_run"
         },
@@ -1760,15 +1809,15 @@
         }
       },
       "base_regression": {
-        "multiblimp": null,
-        "piqa_par": null,
-        "piqa_nonp": null,
-        "sib200": null
+        "multiblimp": 98.28,
+        "piqa_par": 35.92,
+        "piqa_nonp": 82.0,
+        "sib200": 83.33
       },
       "arm": "mix-en98p75-fo1p25-lr1e5",
       "target_mix": "98.75% EN / 1.25% FO",
-      "exported": false,
-      "v0_completed": false
+      "exported": true,
+      "v0_completed": true
     },
     {
       "label": "mix-en99p5-fo0p5-lr1e5",
@@ -1867,7 +1916,7 @@
         "sib200": 84.31
       },
       "arm": "mix-en100-ctrl-lr1e5",
-      "target_mix": "100% EN / 0% FO (ctrl)",
+      "target_mix": "100% EN / 0% FO (17.1k ctrl)",
       "exported": true,
       "v0_completed": true
     }
