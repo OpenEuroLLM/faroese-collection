@@ -21,9 +21,11 @@ BOUQUET_REPO = "facebook/bouquet"
 BOUQUET_REV = "d94056ead369e36842c65bc44b14bd06f1e95e98"
 FLORES_REPO = "facebook/flores"
 FLORES_REV = "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
+# Exact 5 fixed FLORES dev rows matching bouquet-base-five-shot-en-fo-v1
+FIXED_DEMO_DEV_ROWS = [417, 355, 858, 761, 772]
 
 
-def load_demos(num_shots: int = 5, seed: int = 4242) -> list[tuple[str, str]]:
+def load_demos() -> list[tuple[str, str]]:
     from datasets import load_dataset
 
     ds = load_dataset(
@@ -31,20 +33,21 @@ def load_demos(num_shots: int = 5, seed: int = 4242) -> list[tuple[str, str]]:
         "eng_Latn-fao_Latn",
         split="dev",
         revision=FLORES_REV,
-        trust_remote_code=True,
     )
-    idxs = list(range(len(ds)))
-    random.Random(seed).shuffle(idxs)
     return [
         (ds[i]["sentence_eng_Latn"].strip(), ds[i]["sentence_fao_Latn"].strip())
-        for i in idxs[:num_shots]
+        for i in FIXED_DEMO_DEV_ROWS
     ]
 
 
-def load_bouquet_subset(level: str) -> list[dict]:
+def load_bouquet_subset(level: str, bouquet_dir: Path | None = None) -> list[dict]:
+    data_file = f"benchmark_data/{level}/dev/eng_Latn-fao_Latn.parquet"
+    if bouquet_dir is not None:
+        import pyarrow.parquet as pq
+
+        return pq.read_table(bouquet_dir / data_file).to_pylist()
     from datasets import load_dataset
 
-    data_file = f"benchmark_data/{level}/dev/eng_Latn-fao_Latn.parquet"
     ds = load_dataset(
         "parquet",
         data_files=f"hf://datasets/{BOUQUET_REPO}@{BOUQUET_REV}/{data_file}",
@@ -92,9 +95,10 @@ def main() -> None:
     p.add_argument("--tensor-parallel-size", type=int, default=1)
     p.add_argument("--seed", type=int, default=4242)
     p.add_argument("--language-model-only", action="store_true")
+    p.add_argument("--bouquet-dir", type=Path, default=None)
     args = p.parse_args()
 
-    demos = load_demos(num_shots=5, seed=args.seed)
+    demos = load_demos()
     llm_kwargs = {
         "model": args.model,
         "dtype": "bfloat16",
@@ -111,6 +115,7 @@ def main() -> None:
         temperature=0.0,
         max_tokens=args.max_new_tokens,
         stop=["\nEnglish:"],
+        include_stop_str_in_output=False,
         seed=args.seed,
     )
 
@@ -118,7 +123,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
 
     for level in ("sentence_level", "paragraph_level"):
-        rows = load_bouquet_subset(level)
+        rows = load_bouquet_subset(level, bouquet_dir=args.bouquet_dir)
         prompts = build_prompts(rows, demos)
         outputs = llm.generate(prompts, params)
         preds = [o.outputs[0].text.strip() for o in outputs]

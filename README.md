@@ -12,11 +12,25 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 - **[Configs (`configs/`)](configs/)** — Canonical suite manifest (`base-cpt-suite-v1.json`), exact `lm-evaluation-harness` task YAMLs (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`), and zero-text BPB holdout indexes (`bpb-holdouts/`).
 - **[Unified Pretraining Eval Runner (`scripts/run_pretraining_eval.sh`)](scripts/run_pretraining_eval.sh)** — Single one-shot script that runs all 7 components of the base/CPT suite (`lm-eval` public/SIB-200/GSM/FLORES, BOUQuET, FP32 UTF-8 BPB, and EuroEval) and writes a consolidated `summary.json` (plus [`scripts/reconstruct_bpb_holdouts.py`](scripts/reconstruct_bpb_holdouts.py) to reconstruct both shared-text BPB holdouts locally from public sources without redistributing corpus text).
 
-## Quickstart: run the full base/CPT suite
+## Quickstart: setup & run the full base/CPT suite
+
+Bootstrap the pinned evaluation environment (`LumiOpen/lm-evaluation-harness@ae57daf4`, `jonabur/EuroEval@e0d1ebcc`, `sacrebleu`, `datasets`, `zstandard`, `pyyaml`):
+
+```bash
+# Single venv (add --install-vllm if vLLM/PyTorch aren't preinstalled)
+bash scripts/setup_eval_env.sh --install-vllm
+
+# Or split venvs (e.g. HPC/ROCm clusters where vLLM runs in a container
+# and EuroEval runs as a CPU client against --api-base)
+bash scripts/setup_eval_env.sh --split-euroeval --system-site-packages
+```
+
+Then run all 7 stages in one command (note: first-time Hub downloads of gated `facebook/flores` and `facebook/bouquet` require an authenticated `HF_TOKEN` with dataset access accepted on Hugging Face):
 
 ```bash
 MODEL_PATH=/path/to/hf-checkpoint \
 OUTPUT_DIR=./outputs/my-model \
+RECONSTRUCT_HPLT4=1 \
   bash scripts/run_pretraining_eval.sh
 ```
 

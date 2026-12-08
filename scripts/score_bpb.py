@@ -107,7 +107,7 @@ def load_model(model_path: str, device: str):
     else:
         loader = AutoModelForCausalLM
     model = loader.from_pretrained(
-        model_path, torch_dtype=torch.float32, attn_implementation="eager"
+        model_path, dtype=torch.float32, attn_implementation="eager"
     ).to(device)
     model.eval()
     return model
@@ -146,7 +146,7 @@ def main() -> None:
     total_bytes = 0
     n_docs = 0
 
-    for text in texts:
+    for idx, text in enumerate(texts, 1):
         ids = tokenizer.encode(text, add_special_tokens=False)
         if not ids:
             continue
@@ -157,6 +157,8 @@ def main() -> None:
         total_tokens += scored
         total_bytes += len(text.encode("utf-8"))
         n_docs += 1
+        if idx % 250 == 0 or idx == len(texts):
+            print(f"[score_bpb] {idx}/{len(texts)} docs scored", flush=True)
 
     bpb = (total_nll / math.log(2.0)) / total_bytes
     result = {

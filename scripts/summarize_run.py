@@ -28,10 +28,25 @@ def latest_euroeval_results(stage_dir: Path) -> dict:
         if not line.strip():
             continue
         rec = json.loads(line)
-        ds = rec.get("dataset")
-        tot = rec.get("results", {}).get("total", {})
-        if ds:
-            out[ds] = tot
+        # EuroEval >=18.5 ("Every Eval Ever" schema 0.2.x)
+        if "evaluation_results" in rec:
+            ds = rec.get("eval_library", {}).get("additional_details", {}).get("dataset")
+            metrics = {}
+            for item in rec.get("evaluation_results", []):
+                name = item.get("evaluation_name")
+                score = item.get("score_details", {}).get("score")
+                if name is not None and score is not None:
+                    metrics[name] = score
+                if ds is None:
+                    ds = item.get("source_data", {}).get("dataset_name")
+            if ds and metrics:
+                out[ds] = metrics
+        # Legacy EuroEval JSONL schema
+        else:
+            ds = rec.get("dataset")
+            tot = rec.get("results", {}).get("total", {})
+            if ds and tot:
+                out[ds] = tot
     return out
 
 

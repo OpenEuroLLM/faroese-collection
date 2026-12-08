@@ -50,6 +50,11 @@ EUROEVAL_BACKEND="${EUROEVAL_BACKEND:-vllm}"   # "vllm" (default) or "api"
 API_BASE="${API_BASE:-}"
 API_KEY="${API_KEY:-local}"
 MODEL_ID="${MODEL_ID:-$(basename "$MODEL_PATH")}"
+MODEL_VOCAB_SIZE="${MODEL_VOCAB_SIZE:-}"
+MODEL_PARAMETERS="${MODEL_PARAMETERS:-}"
+BOUQUET_DIR="${BOUQUET_DIR:-}"
+export LITELLM_LOCAL_MODEL_COST_MAP="${LITELLM_LOCAL_MODEL_COST_MAP:-True}"
+export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
 
 if [[ "$LANGUAGE_MODEL_ONLY" == "1" && "$EXTRA_VLLM_ARGS" != *"language_model_only"* ]]; then
   EXTRA_VLLM_ARGS="${EXTRA_VLLM_ARGS},language_model_only=True"
@@ -139,6 +144,9 @@ stage_bouquet() {
   if [[ "$LANGUAGE_MODEL_ONLY" == "1" ]]; then
     extra_flags+=(--language-model-only)
   fi
+  if [[ -n "$BOUQUET_DIR" ]]; then
+    extra_flags+=(--bouquet-dir "$BOUQUET_DIR")
+  fi
   echo "=== [bouquet] Running 5-shot BOUQuET EN->FO dev (sentence + paragraph) ==="
   "$BOUQUET_PYTHON" "${REPO_ROOT}/scripts/run_bouquet.py" \
     --model "$MODEL_PATH" \
@@ -194,6 +202,9 @@ stage_euroeval() {
 
   if [[ "$EUROEVAL_BACKEND" == "api" ]]; then
     model_arg="$MODEL_ID"
+    if [[ -z "$MODEL_VOCAB_SIZE" && -f "${MODEL_PATH}/config.json" ]]; then
+      MODEL_VOCAB_SIZE="$("$LMEVAL_PYTHON" -c 'import json,sys; c=json.load(open(sys.argv[1])); print(c.get("vocab_size") or c.get("text_config",{}).get("vocab_size") or "")' "${MODEL_PATH}/config.json")"
+    fi
     if [[ -z "$API_BASE" ]]; then
       local port="${VLLM_PORT:-31080}"
       API_BASE="http://127.0.0.1:${port}/v1"
@@ -208,12 +219,27 @@ stage_euroeval() {
         "${srv_extra[@]}" > "${out}/vllm-server.log" 2>&1 &
       server_pid=$!
       trap '[[ -n "$server_pid" ]] && kill "$server_pid" 2>/dev/null || true' EXIT
-      for _ in $(seq 1 120); do
-        if curl --silent --fail "${API_BASE}/models" >/dev/null; then break; fi
+      local ready=0
+      for _ in $(seq 1 180); do
+        if ! kill -0 "$server_pid" 2>/dev/null; then
+          echo "vLLM server exited prematurely; see ${out}/vllm-server.log" >&2
+          tail -n 40 "${out}/vllm-server.log" >&2 || true
+          exit 1
+        fi
+        if curl --silent --fail "${API_BASE}/models" >/dev/null; then
+          ready=1
+          break
+        fi
         sleep 3
       done
+      if [[ "$ready" != "1" ]]; then
+        echo "Timed out waiting for vLLM server at ${API_BASE}" >&2
+        exit 1
+      fi
     fi
     backend_args=(--api-base "$API_BASE" --api-key "$API_KEY" --device cpu)
+    [[ -n "$MODEL_VOCAB_SIZE" ]] && backend_args+=(--vocabulary-size "$MODEL_VOCAB_SIZE")
+    [[ -n "$MODEL_PARAMETERS" ]] && backend_args+=(--num-parameters "$MODEL_PARAMETERS")
   fi
 
   (

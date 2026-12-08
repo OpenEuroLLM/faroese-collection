@@ -25,7 +25,9 @@ def main() -> None:
     if set(tasks) != set(expected):
         raise ValueError(f"Task discovery incomplete: got {sorted(tasks)}, expected {sorted(expected)}")
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.model, local_files_only=Path(args.model).is_dir()
+    )
     rows = []
     for name, task in tasks.items():
         task.set_config("num_fewshot", profile.get("num_fewshot", 0))
