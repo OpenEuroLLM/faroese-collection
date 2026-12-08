@@ -1,0 +1,60 @@
+id: prelude-9b-openeurollm-faroese-v1
+date: 2026-12-08
+status: planned  # update to running / complete as the run progresses
+purpose: "Compare the merged Faroese pretraining corpus (V4ldeLund/OpenEuroLLM-faroese: MegaCrawl hplt_filtered + HPLT4 + FineWeb2, MinHash-deduplicated) against the HPLT4 baseline on Prelude 9B (30% FO / 70% FLAG)."
+
+base_model:
+  id: openeurollm/prelude-base
+  revision: bc971693b7c3a0928d88aaac758aa56f9ff20b72
+  parameters: 9.09B
+
+data_mix:
+  faroese_share: 0.30
+  faroese:
+    source: "V4ldeLund/OpenEuroLLM-faroese (split=train)"
+    revision: 97c1ebee2f26d2bcf598ae333ec753b1f2695086
+    documents: 538906
+    tokens_reported_llama3: 593991478
+    tokens_prelude: null  # fill after Prelude tokenization + holdout protection
+    epochs: 1
+    filtering_notes: "Merged & HPLT-MinHash-deduplicated combination of MegaCrawl (hplt_filtered), HPLT v4.0 clean, and FineWeb2 (fao_Latn). Protect frozen HPLT4 holdout and evaluation splits before training."
+  english_retention:
+    source: "FLAG English-extended (multilingual removed)"
+    tokens_prelude: null
+    fresh_each_epoch: true
+
+training:
+  framework: "Megatron / Primus v26.2"
+  dtype: bfloat16
+  context_length: 4096
+  global_batch_tokens: 262144
+  optimizer: "AdamW (betas=0.9,0.95, eps=1e-8, wd=0.1, grad_clip=1.0, dropout=0.0)"
+  schedule: "WSD (2% warmup, stable peak, 20% linear cooldown to 10% of peak)"
+  peak_lr: null  # fill once LR/arm settings are finalized (e.g., 3e-5 / 1e-5)
+  total_updates: null
+  total_target_tokens: null
+  seed: 4242
+
+eval_suite:
+  euroeval: euroeval-base-api-fork-v5-rstrip
+  public_harness: public-harness-v2
+  sib200: sib200-7shot-v1
+  gsm_symbolic: gsm-symbolic-cot-8shot-v1
+  flores: flores200-reference-v1
+  bouquet: bouquet-en-fo-dev-5shot
+  bpb: [flores-256-fp32, hplt4-3103-holdout-fp32]
+
+results:
+  snapshot_file: null
+  summary:
+    top8_avg: null
+    flores_en_fo_chrf: null
+    flores_fo_en_chrf: null
+    bouquet_para_chrfpp: null
+    gsm_orig_strict: null
+    gsm_synth_strict: null
+    flores_bpb: null
+    hplt4_holdout_bpb: null
+
+notes:
+  - "Main dataset comparison against the HPLT4-only 1-epoch and 3-epoch baselines."
