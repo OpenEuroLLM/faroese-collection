@@ -1,0 +1,1746 @@
+{
+  "suite_id": "sft-suite-v0",
+  "snapshot_date": "2026-12-08",
+  "euroeval_branch": "faroese/sft-scorer-fixes",
+  "euroeval_commit": "ecb90d5f4",
+  "parent_checkpoint": {
+    "label": "Prelude CPT \u00b7 LR 1e-5 \u00b7 3 passes (step 7441)",
+    "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-3epochs-step7441",
+    "base_regression": {
+      "multiblimp": 97.41,
+      "piqa_par": 33.01,
+      "piqa_nonp": 83.0,
+      "sib200": 87.75
+    }
+  },
+  "prelude_base_anchor": {
+    "label": "Prelude base \u00b7 9B",
+    "model_id": "openeurollm/prelude-base",
+    "base_regression": {
+      "multiblimp": 81.47,
+      "piqa_par": 25.24,
+      "piqa_nonp": 67.0,
+      "sib200": 86.27
+    }
+  },
+  "mono_grid": [
+    {
+      "label": "fo-std-lr1e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep3-gbs8-lin",
+      "revision": "485e9fc40cd9",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 20.61,
+          "secondary": {
+            "instruction_strict": 31.83,
+            "instruction_loose": 32.36,
+            "prompt_loose": 21.11
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 57.34,
+          "diagnostics": {
+            "raw_json_pct": 99.2,
+            "fence_json_pct": 99.2,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 44.21,
+          "secondary": {
+            "em": 17.81
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 8.4
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 12.4,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 160.9,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 38.76,
+          "secondary": {
+            "micro_f1": 25.7
+          },
+          "diagnostics": {
+            "raw_json_pct": 99.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 33.01,
+        "piqa_nonp": 83.0,
+        "sib200": 86.76
+      },
+      "arm": "fo-std-lr1e5-ep3-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 78,
+      "final_val_loss": 1.551
+    },
+    {
+      "label": "fo-std-lr1e5-ep2-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep2-gbs8-lin",
+      "revision": "1b1769aa9e9a",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 21.74,
+          "secondary": {
+            "instruction_strict": 33.29,
+            "instruction_loose": 34.17,
+            "prompt_loose": 22.73
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.6,
+          "diagnostics": {
+            "raw_json_pct": 98.4,
+            "fence_json_pct": 98.4,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 23.05,
+          "secondary": {
+            "em": 1.95
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 13.7
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 10.92,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 222.0,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 41.52,
+          "secondary": {
+            "micro_f1": 27.71
+          },
+          "diagnostics": {
+            "raw_json_pct": 99.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 30.1,
+        "piqa_nonp": 81.0,
+        "sib200": 87.25
+      },
+      "arm": "fo-std-lr1e5-ep2-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 2,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 52,
+      "final_val_loss": 1.434
+    },
+    {
+      "label": "fo-std-lr1e5-ep1-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep1-gbs8-lin",
+      "revision": "eb768fdc0e7e",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 21.78,
+          "secondary": {
+            "instruction_strict": 33.69,
+            "instruction_loose": 35.42,
+            "prompt_loose": 23.19
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.21,
+          "diagnostics": {
+            "raw_json_pct": 97.3,
+            "fence_json_pct": 97.3,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 23.8,
+          "secondary": {
+            "em": 1.18
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 14.2
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 12.71,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 233.6,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 40.0,
+          "secondary": {
+            "micro_f1": 27.73
+          },
+          "diagnostics": {
+            "raw_json_pct": 99.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.28,
+        "piqa_par": 32.04,
+        "piqa_nonp": 82.0,
+        "sib200": 87.25
+      },
+      "arm": "fo-std-lr1e5-ep1-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 1,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 26,
+      "final_val_loss": 1.487
+    },
+    {
+      "label": "fo-std-lr1e5-ep5-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep5-gbs8-lin",
+      "revision": "de803a0ce1e2",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 22.79,
+          "secondary": {
+            "instruction_strict": 32.78,
+            "instruction_loose": 33.93,
+            "prompt_loose": 23.84
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 55.62,
+          "diagnostics": {
+            "raw_json_pct": 98.4,
+            "fence_json_pct": 98.4,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 39.44,
+          "secondary": {
+            "em": 11.53
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 9.2
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 17.96,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 149.1,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 40.23,
+          "secondary": {
+            "micro_f1": 25.33
+          },
+          "diagnostics": {
+            "raw_json_pct": 96.9
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 95.26,
+        "piqa_par": 31.07,
+        "piqa_nonp": 80.0,
+        "sib200": 84.31
+      },
+      "arm": "fo-std-lr1e5-ep5-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 5,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 130,
+      "final_val_loss": 1.911
+    },
+    {
+      "label": "fo-std-lr3e6-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e6-ep3-gbs8-lin",
+      "revision": "de718f112a84",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 24.09,
+          "secondary": {
+            "instruction_strict": 36.83,
+            "instruction_loose": 38.42,
+            "prompt_loose": 25.3
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 55.43,
+          "diagnostics": {
+            "raw_json_pct": 98.8,
+            "fence_json_pct": 98.8,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 25.83,
+          "secondary": {
+            "em": 6.93
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 12.6
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 10.59,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 215.5,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 98.8
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 36.82,
+          "secondary": {
+            "micro_f1": 25.18
+          },
+          "diagnostics": {
+            "raw_json_pct": 95.7
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 32.04,
+        "piqa_nonp": 84.0,
+        "sib200": 87.75
+      },
+      "arm": "fo-std-lr3e6-ep3-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 3e-06,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 78,
+      "final_val_loss": 1.493
+    },
+    {
+      "label": "fo-std-lr3e5-ep1-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e5-ep1-gbs8-lin",
+      "revision": "9b85cf5612f8",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 16.56,
+          "secondary": {
+            "instruction_strict": 26.58,
+            "instruction_loose": 27.19,
+            "prompt_loose": 17.21
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 55.16,
+          "diagnostics": {
+            "raw_json_pct": 98.4,
+            "fence_json_pct": 98.4,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 31.2,
+          "secondary": {
+            "em": 2.91
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 11.3
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 19.18,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 234.8,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 34.56,
+          "secondary": {
+            "micro_f1": 25.88
+          },
+          "diagnostics": {
+            "raw_json_pct": 97.7
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 31.07,
+        "piqa_nonp": 82.0,
+        "sib200": 87.75
+      },
+      "arm": "fo-std-lr3e5-ep1-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 3e-05,
+      "epochs": 1,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 26,
+      "final_val_loss": 1.48
+    },
+    {
+      "label": "fo-std-lr3e5-ep2-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e5-ep2-gbs8-lin",
+      "revision": "7ec674d0ec1d",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 13.29,
+          "secondary": {
+            "instruction_strict": 24.14,
+            "instruction_loose": 24.68,
+            "prompt_loose": 13.54
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 55.23,
+          "diagnostics": {
+            "raw_json_pct": 98.4,
+            "fence_json_pct": 98.4,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 38.48,
+          "secondary": {
+            "em": 8.65
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 9.0
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 13.24,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 147.7,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 37.38,
+          "secondary": {
+            "micro_f1": 27.06
+          },
+          "diagnostics": {
+            "raw_json_pct": 98.8
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 38.83,
+        "piqa_nonp": 81.0,
+        "sib200": 85.78
+      },
+      "arm": "fo-std-lr3e5-ep2-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 3e-05,
+      "epochs": 2,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 52,
+      "final_val_loss": 1.456
+    },
+    {
+      "label": "fo-std-lr3e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e5-ep3-gbs8-lin",
+      "revision": "b1c73a3c4601",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 12.75,
+          "secondary": {
+            "instruction_strict": 21.55,
+            "instruction_loose": 22.46,
+            "prompt_loose": 13.54
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.72,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 42.96,
+          "secondary": {
+            "em": 16.27
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 7.7
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 27.04,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 99.4,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 33.01,
+          "secondary": {
+            "micro_f1": 21.16
+          },
+          "diagnostics": {
+            "raw_json_pct": 99.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 37.86,
+        "piqa_nonp": 79.0,
+        "sib200": 83.82
+      },
+      "arm": "fo-std-lr3e5-ep3-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 3e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 78,
+      "final_val_loss": 1.828
+    },
+    {
+      "label": "fo-std-lr1e4-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e4-ep3-gbs8-lin",
+      "revision": "52e32d5af37a",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 7.55,
+          "secondary": {
+            "instruction_strict": 14.76,
+            "instruction_loose": 15.59,
+            "prompt_loose": 8.11
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 35.08,
+          "diagnostics": {
+            "raw_json_pct": 89.5,
+            "fence_json_pct": 89.5,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 24.65,
+          "secondary": {
+            "em": 1.05
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 10.8
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 34.34,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 92.6,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.2
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 21.45,
+          "secondary": {
+            "micro_f1": 15.33
+          },
+          "diagnostics": {
+            "raw_json_pct": 87.9
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 93.97,
+        "piqa_par": 33.01,
+        "piqa_nonp": 75.0,
+        "sib200": 83.33
+      },
+      "arm": "fo-std-lr1e4-ep3-gbs8-lin",
+      "profile": "fo-standard-v1",
+      "lr": 0.0001,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 78,
+      "final_val_loss": 2.168
+    },
+    {
+      "label": "fo-std-lr1e5-ep3-gbs16-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep3-gbs16-lin",
+      "revision": "568755b82e26",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 20.13,
+          "secondary": {
+            "instruction_strict": 32.27,
+            "instruction_loose": 33.24,
+            "prompt_loose": 21.19
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.68,
+          "diagnostics": {
+            "raw_json_pct": 98.4,
+            "fence_json_pct": 98.4,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 25.96,
+          "secondary": {
+            "em": 1.18
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 13.9
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 12.28,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 214.9,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 39.79,
+          "secondary": {
+            "micro_f1": 27.04
+          },
+          "diagnostics": {
+            "raw_json_pct": 98.8
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.28,
+        "piqa_par": 33.01,
+        "piqa_nonp": 83.0,
+        "sib200": 86.76
+      },
+      "arm": "fo-std-lr1e5-ep3-gbs16-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 16,
+      "lr_decay_style": "linear",
+      "train_iters": 39,
+      "final_val_loss": 1.531
+    },
+    {
+      "label": "fo-std-lr1e5-ep3-gbs32-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep3-gbs32-lin",
+      "revision": "5068368471de",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 20.82,
+          "secondary": {
+            "instruction_strict": 34.16,
+            "instruction_loose": 35.29,
+            "prompt_loose": 21.64
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.56,
+          "diagnostics": {
+            "raw_json_pct": 98.0,
+            "fence_json_pct": 98.0,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 26.33,
+          "secondary": {
+            "em": 2.09
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 14.3
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 12.72,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 233.1,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 39.23,
+          "secondary": {
+            "micro_f1": 27.82
+          },
+          "diagnostics": {
+            "raw_json_pct": 96.9
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 33.01,
+        "piqa_nonp": 84.0,
+        "sib200": 87.75
+      },
+      "arm": "fo-std-lr1e5-ep3-gbs32-lin",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 32,
+      "lr_decay_style": "linear",
+      "train_iters": 20,
+      "final_val_loss": 1.508
+    },
+    {
+      "label": "fo-std-lr1e5-ep3-gbs8-const",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep3-gbs8-const",
+      "revision": "7efc14431136",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 20.69,
+          "secondary": {
+            "instruction_strict": 30.57,
+            "instruction_loose": 30.67,
+            "prompt_loose": 20.84
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 55.04,
+          "diagnostics": {
+            "raw_json_pct": 99.2,
+            "fence_json_pct": 99.2,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 37.35,
+          "secondary": {
+            "em": 11.27
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 8.7
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 17.73,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 135.3,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 39.26,
+          "secondary": {
+            "micro_f1": 24.24
+          },
+          "diagnostics": {
+            "raw_json_pct": 98.8
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.41,
+        "piqa_par": 33.01,
+        "piqa_nonp": 80.0,
+        "sib200": 84.31
+      },
+      "arm": "fo-std-lr1e5-ep3-gbs8-const",
+      "profile": "fo-standard-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "constant",
+      "train_iters": 78,
+      "final_val_loss": 1.711
+    },
+    {
+      "label": "fo-std-lr3e5-ep3-gbs8-const",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e5-ep3-gbs8-const",
+      "revision": "4de8019d9a9d",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 13.46,
+          "secondary": {
+            "instruction_strict": 22.16,
+            "instruction_loose": 22.76,
+            "prompt_loose": 13.92
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 57.62,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 39.29,
+          "secondary": {
+            "em": 10.87
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 8.4
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 31.28,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 109.5,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 36.22,
+          "secondary": {
+            "micro_f1": 24.57
+          },
+          "diagnostics": {
+            "raw_json_pct": 99.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 95.69,
+        "piqa_par": 37.86,
+        "piqa_nonp": 76.0,
+        "sib200": 82.84
+      },
+      "arm": "fo-std-lr3e5-ep3-gbs8-const",
+      "profile": "fo-standard-v1",
+      "lr": 3e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "constant",
+      "train_iters": 78,
+      "final_val_loss": 2.068
+    },
+    {
+      "label": "fo-human-lr1e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-human-lr1e5-ep3-gbs8-lin",
+      "revision": "36fc3c7713d5",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 24.65,
+          "secondary": {
+            "instruction_strict": 36.33,
+            "instruction_loose": 38.78,
+            "prompt_loose": 27.04
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.8,
+          "diagnostics": {
+            "raw_json_pct": 98.8,
+            "fence_json_pct": 98.8,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 24.37,
+          "secondary": {
+            "em": 0.92
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 14.0
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 8.04,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 138.9,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.2
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 40.43,
+          "secondary": {
+            "micro_f1": 27.67
+          },
+          "diagnostics": {
+            "raw_json_pct": 96.1
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.41,
+        "piqa_par": 33.98,
+        "piqa_nonp": 82.0,
+        "sib200": 85.78
+      },
+      "arm": "fo-human-lr1e5-ep3-gbs8-lin",
+      "profile": "fo-human-core-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 5,
+      "final_val_loss": 1.416
+    },
+    {
+      "label": "fo-human-lr3e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-human-lr3e5-ep3-gbs8-lin",
+      "revision": "354d38bb5b6c",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 23.35,
+          "secondary": {
+            "instruction_strict": 37.64,
+            "instruction_loose": 40.5,
+            "prompt_loose": 25.77
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 56.64,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 25.52,
+          "secondary": {
+            "em": 0.0
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 14.0
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 9.19,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 226.1,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 36.61,
+          "secondary": {
+            "micro_f1": 27.12
+          },
+          "diagnostics": {
+            "raw_json_pct": 100.0
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.41,
+        "piqa_par": 32.04,
+        "piqa_nonp": 81.0,
+        "sib200": 86.76
+      },
+      "arm": "fo-human-lr3e5-ep3-gbs8-lin",
+      "profile": "fo-human-core-v1",
+      "lr": 3e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 5,
+      "final_val_loss": 1.485
+    },
+    {
+      "label": "fo-ext-lr1e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-ext-lr1e5-ep3-gbs8-lin",
+      "revision": "a4da21b51497",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 14.74,
+          "secondary": {
+            "instruction_strict": 26.12,
+            "instruction_loose": 27.29,
+            "prompt_loose": 15.39
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 57.38,
+          "diagnostics": {
+            "raw_json_pct": 98.8,
+            "fence_json_pct": 98.8,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 16.01,
+          "secondary": {
+            "em": 1.18
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 12.0
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 29.01,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 125.4,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 34.37,
+          "secondary": {
+            "micro_f1": 25.03
+          },
+          "diagnostics": {
+            "raw_json_pct": 89.8
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 96.98,
+        "piqa_par": 34.95,
+        "piqa_nonp": 80.0,
+        "sib200": 87.25
+      },
+      "arm": "fo-ext-lr1e5-ep3-gbs8-lin",
+      "profile": "fo-extended-v1",
+      "lr": 1e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 175,
+      "final_val_loss": 1.334
+    },
+    {
+      "label": "fo-ext-lr3e5-ep3-gbs8-lin",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-fo-ext-lr3e5-ep3-gbs8-lin",
+      "revision": "40f8120759c7",
+      "group": "prelude_sft_mono",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 12.94,
+          "secondary": {
+            "instruction_strict": 21.37,
+            "instruction_loose": 23.19,
+            "prompt_loose": 14.8
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 53.2,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 28.94,
+          "secondary": {
+            "em": 1.18
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 10.2
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 33.26,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 108.3,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 100.0
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 38.53,
+          "secondary": {
+            "micro_f1": 24.67
+          },
+          "diagnostics": {
+            "raw_json_pct": 95.7
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 96.98,
+        "piqa_par": 43.69,
+        "piqa_nonp": 75.0,
+        "sib200": 84.31
+      },
+      "arm": "fo-ext-lr3e5-ep3-gbs8-lin",
+      "profile": "fo-extended-v1",
+      "lr": 3e-05,
+      "epochs": 3,
+      "global_batch_size": 8,
+      "lr_decay_style": "linear",
+      "train_iters": 175,
+      "final_val_loss": 1.529
+    }
+  ],
+  "en_fo_mix": [
+    {
+      "label": "mix-en50-fo50-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en50-fo50-lr1e5",
+      "revision": "b23294e4f9fb",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 40.44,
+          "secondary": {
+            "instruction_strict": 51.22,
+            "instruction_loose": 53.15,
+            "prompt_loose": 42.45
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 57.85,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 65.95,
+          "secondary": {
+            "em": 44.67
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 4.5
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 5.83,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 86.1,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 99.6
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 33.89,
+          "secondary": {
+            "micro_f1": 21.19
+          },
+          "diagnostics": {
+            "raw_json_pct": 87.9
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 29.13,
+        "piqa_nonp": 81.0,
+        "sib200": 86.27
+      },
+      "arm": "mix-en50-fo50-lr1e5",
+      "target_mix": "50% EN / 50% FO",
+      "exported": true,
+      "v0_completed": true
+    },
+    {
+      "label": "mix-en75-fo25-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en75-fo25-lr1e5",
+      "revision": "a0e4628b852a",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 44.78,
+          "secondary": {
+            "instruction_strict": 55.97,
+            "instruction_loose": 58.77,
+            "prompt_loose": 46.81
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 58.32,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 75.09,
+          "secondary": {
+            "em": 58.62
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.3
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 4.17,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 54.5,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 97.3
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 29.11,
+          "secondary": {
+            "micro_f1": 19.99
+          },
+          "diagnostics": {
+            "raw_json_pct": 79.7
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 32.04,
+        "piqa_nonp": 84.0,
+        "sib200": 85.29
+      },
+      "arm": "mix-en75-fo25-lr1e5",
+      "target_mix": "75% EN / 25% FO",
+      "exported": true,
+      "v0_completed": true
+    },
+    {
+      "label": "mix-en90-fo10-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en90-fo10-lr1e5",
+      "revision": "68f97f70e1fc",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 45.18,
+          "secondary": {
+            "instruction_strict": 56.72,
+            "instruction_loose": 59.38,
+            "prompt_loose": 47.9
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.41,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 76.04,
+          "secondary": {
+            "em": 59.79
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.5
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 3.12,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 61.9,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 97.7
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 32.78,
+          "secondary": {
+            "micro_f1": 20.42
+          },
+          "diagnostics": {
+            "raw_json_pct": 82.8
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.71,
+        "piqa_par": 32.04,
+        "piqa_nonp": 83.0,
+        "sib200": 84.31
+      },
+      "arm": "mix-en90-fo10-lr1e5",
+      "target_mix": "90% EN / 10% FO",
+      "exported": true,
+      "v0_completed": true
+    },
+    {
+      "label": "mix-en95-fo05-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en95-fo05-lr1e5",
+      "revision": "9f946acc839c",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.64,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.28,
+        "piqa_par": 32.04,
+        "piqa_nonp": 84.0,
+        "sib200": 84.8
+      },
+      "arm": "mix-en95-fo05-lr1e5",
+      "target_mix": "95% EN / 5% FO",
+      "exported": true,
+      "v0_completed": false
+    },
+    {
+      "label": "mix-en97p5-fo2p5-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en97p5-fo2p5-lr1e5",
+      "revision": "c01abc0e4eca",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": null,
+        "piqa_par": null,
+        "piqa_nonp": null,
+        "sib200": null
+      },
+      "arm": "mix-en97p5-fo2p5-lr1e5",
+      "target_mix": "97.5% EN / 2.5% FO",
+      "exported": true,
+      "v0_completed": false
+    },
+    {
+      "label": "mix-en98p75-fo1p25-lr1e5",
+      "model_id": "local/mix-en98p75-fo1p25-lr1e5",
+      "revision": "local",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": null,
+        "piqa_par": null,
+        "piqa_nonp": null,
+        "sib200": null
+      },
+      "arm": "mix-en98p75-fo1p25-lr1e5",
+      "target_mix": "98.75% EN / 1.25% FO",
+      "exported": false,
+      "v0_completed": false
+    },
+    {
+      "label": "mix-en99p5-fo0p5-lr1e5",
+      "model_id": "local/mix-en99p5-fo0p5-lr1e5",
+      "revision": "local",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": null,
+        "piqa_par": null,
+        "piqa_nonp": null,
+        "sib200": null
+      },
+      "arm": "mix-en99p5-fo0p5-lr1e5",
+      "target_mix": "99.5% EN / 0.5% FO",
+      "exported": false,
+      "v0_completed": false
+    },
+    {
+      "label": "mix-en100-ctrl-lr1e5",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en100-ctrl-lr1e5",
+      "revision": "9f3de4e2c824",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.84,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 30.1,
+        "piqa_nonp": 82.0,
+        "sib200": null
+      },
+      "arm": "mix-en100-ctrl-lr1e5",
+      "target_mix": "100% EN / 0% FO (ctrl)",
+      "exported": true,
+      "v0_completed": false
+    }
+  ]
+}

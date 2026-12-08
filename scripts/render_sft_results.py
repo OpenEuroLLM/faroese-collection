@@ -46,6 +46,8 @@ GROUP_TITLES = {
     "thinking": "Dual-Mode Instruct Baselines — 32K Thinking Mode (Recommended Sampling + Reasoning Parser)",
     "non_thinking": "Open Instruct Baselines — Non-Thinking Mode (Greedy temp=0)",
     "exploratory": "Exploratory Faroese-Adapted Instruct Reference (Provenance Undisclosed)",
+    "prelude_sft_mix": "Prelude 9B CPT → SFT — Uniform Silo-SFT EN + 2× fo-standard-v1 Mix (LR 1e-5, Non-Thinking Greedy)",
+    "prelude_sft_mono": "Prelude 9B CPT → SFT — Monolingual Faroese Grid Highlights (Non-Thinking Greedy; 17/17 Complete)",
 }
 
 
@@ -126,7 +128,7 @@ def render_overview(data: dict, out_path: Path) -> None:
     ax.text(
         0.08,
         top_y - 0.10,
-        "Faroese Post-Training (SFT) Evaluation Baselines — sft-suite-v0",
+        "Faroese Post-Training (SFT) Evaluation Results — sft-suite-v0",
         fontsize=14,
         fontweight="bold",
         color="#14202b",
