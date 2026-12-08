@@ -4,6 +4,7 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 
 ## Contents
 
+- **[Setup & Workflow (`docs/setup.md`)](docs/setup.md)** — Full step-by-step guide for bootstrapping the eval environment, reconstructing BPB holdouts, running checkpoints, installing the local pre-commit hook, and dropping results into the automated rendering pipeline.
 - **[Datasets (`docs/datasets.md`)](docs/datasets.md)** — Pretraining (CPT), parallel, and language-ID corpora: sizes with explicit units, provenance, licenses, overlap caveats, and decontamination notes.
 - **[Evaluations (`docs/evaluations.md`)](docs/evaluations.md)** — Our selected 16-metric base/CPT evaluation suite, exact framework pins and settings, **which benchmarks we selected vs. deferred/excluded** (and why base-model vs. post-trained evaluation regimes differ).
 - **[Results (`docs/results.md`)](docs/results.md)** — Standardized single-metric overview chart & tables ([consolidated view JSON](results/current-view.json), [expanded secondary-diagnostics reference](docs/results-reference.md)), driven automatically from [`configs/results-view.json`](configs/results-view.json).
