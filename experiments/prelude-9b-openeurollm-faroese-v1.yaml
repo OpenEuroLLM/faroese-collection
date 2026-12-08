@@ -1,7 +1,7 @@
 id: prelude-9b-openeurollm-faroese-v1
 date: 2026-12-08
-status: planned  # update to running / complete as the run progresses
-purpose: "Compare the merged Faroese pretraining corpus (V4ldeLund/OpenEuroLLM-faroese: MegaCrawl hplt_filtered + HPLT4 + FineWeb2, MinHash-deduplicated) against the HPLT4 baseline on Prelude 9B (30% FO / 70% FLAG)."
+status: running
+purpose: "Compare the merged Faroese pretraining corpus (V4ldeLund/OpenEuroLLM-faroese: MegaCrawl hplt_filtered + HPLT4 + FineWeb2, HPLT-MinHash deduplicated) against the HPLT4 baseline across three compute/epoch arms (token-matched, 1 epoch, 3 epochs) at peak LR 1e-5 (30% FO / 70% FLAG)."
 
 base_model:
   id: openeurollm/prelude-base
@@ -13,14 +13,12 @@ data_mix:
   faroese:
     source: "V4ldeLund/OpenEuroLLM-faroese (split=train)"
     revision: 97c1ebee2f26d2bcf598ae333ec753b1f2695086
-    documents: 538906
+    documents_raw: 538906
     tokens_reported_llama3: 593991478
-    tokens_prelude: null  # fill after Prelude tokenization + holdout protection
-    epochs: 1
-    filtering_notes: "Merged & HPLT-MinHash-deduplicated combination of MegaCrawl (hplt_filtered), HPLT v4.0 clean, and FineWeb2 (fao_Latn). Protect frozen HPLT4 holdout and evaluation splits before training."
+    tokens_prelude_1_epoch: 492646070
+    filtering_notes: "Publisher-deduplicated MegaCrawl (hplt_filtered) + HPLT v4.0 clean + FineWeb2 (fao_Latn). Excludes both the original frozen 3,103-doc HPLT4 validation holdout and a new 5,502-doc joint holdout."
   english_retention:
     source: "FLAG English-extended (multilingual removed)"
-    tokens_prelude: null
     fresh_each_epoch: true
 
 training:
@@ -30,26 +28,46 @@ training:
   global_batch_tokens: 262144
   optimizer: "AdamW (betas=0.9,0.95, eps=1e-8, wd=0.1, grad_clip=1.0, dropout=0.0)"
   schedule: "WSD (2% warmup, stable peak, 20% linear cooldown to 10% of peak)"
-  peak_lr: null  # fill once LR/arm settings are finalized (e.g., 3e-5 / 1e-5)
-  total_updates: null
-  total_target_tokens: null
+  peak_lr: 1.0e-5
+  min_lr: 1.0e-6
   seed: 4242
+
+arms:
+  - name: token_matched
+    status: running
+    faroese_tokens: 194297737
+    flag_tokens: 453960809
+    total_tokens: 648019968
+    updates: 2472
+    warmup_updates: 50
+    cooldown_updates: 495
+    notes: "Equal-compute comparison against HPLT4 1-epoch LR 1e-5 control."
+  - name: 1_epoch
+    status: running
+    faroese_tokens: 492646070
+    flag_tokens: 1149745872
+    total_tokens: 1642391942
+    updates: 6265
+    warmup_updates: 126
+    cooldown_updates: 1253
+    notes: "Full single epoch of merged corpus (2.54x HPLT4 FO token budget); retains step 5,012 checkpoint."
+  - name: 3_epochs
+    status: running
+    faroese_tokens_per_epoch: 492646070
+    faroese_epochs: 3
+    total_tokens_approx: 4927000000
+    notes: "Multi-epoch scaling test on merged corpus (fresh FLAG each epoch)."
 
 eval_suite:
   manifest: configs/base-cpt-suite-v1.json
   suite_id: base-cpt-suite-v1
 
 results:
-  snapshot_file: null
-  summary:
-    top8_avg: null
-    flores_en_fo_chrf: null
-    flores_fo_en_chrf: null
-    bouquet_para_chrfpp: null
-    gsm_orig_strict: null
-    gsm_synth_strict: null
-    flores_bpb: null
-    hplt4_holdout_bpb: null
+  snapshot_file: null  # update once evaluations complete
+  arms:
+    token_matched: null
+    1_epoch: null
+    3_epochs: null
 
 notes:
-  - "Main dataset comparison against the HPLT4-only 1-epoch and 3-epoch baselines."
+  - "Evaluated on the full base-cpt-suite-v1 plus both the original HPLT4 holdout BPB and the new 5,502-doc joint holdout."

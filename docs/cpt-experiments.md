@@ -38,18 +38,19 @@ Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-
 
 ---
 
-## 2. Dataset Comparison: HPLT4 vs. `OpenEuroLLM-faroese` (Merged Pretraining Corpus)
+## 2. Dataset Comparison: HPLT4 vs. `OpenEuroLLM-faroese` (Merged Pretraining Corpus — In Progress)
 
-**Goal:** Compare our 194M-token HPLT4 baseline against the new merged, HPLT-MinHash-deduplicated Faroese web corpus [**`V4ldeLund/OpenEuroLLM-faroese`**](https://huggingface.co/datasets/V4ldeLund/OpenEuroLLM-faroese) (`MegaCrawl hplt_filtered + HPLT v4.0 clean + FineWeb2 fao_Latn`, 538,906 docs / 594M Llama-3 tokens), keeping the 30% Faroese / 70% FLAG ratio and evaluating on the same frozen suite and HPLT4 holdout BPB anchor.
+**Goal:** Compare our 194.2M-token HPLT4 baseline against the new merged, HPLT-MinHash-deduplicated Faroese web corpus [**`V4ldeLund/OpenEuroLLM-faroese`**](https://huggingface.co/datasets/V4ldeLund/OpenEuroLLM-faroese) (`MegaCrawl hplt_filtered + HPLT v4.0 clean + FineWeb2 fao_Latn`, **492.6M eligible Prelude tokens/epoch** = **2.54×** HPLT4), at peak LR **`1e-5` → `1e-6`** (30% Faroese / 70% FLAG, WSD 2% warmup / 20% linear cooldown). Both the original frozen 3,103-document HPLT4 holdout and a new 5,502-document joint holdout are excluded from training.
 
-| Run | Faroese Corpus | FO Tokens | Total Tokens | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | FLORES FO→EN (chrF) | BOUQuET para | GSM orig / synth | HPLT4 BPB ↓ | Status |
+| Run | Faroese Corpus | FO Tokens | Total Tokens | Updates | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | BOUQuET para | GSM orig / synth | HPLT4 BPB ↓ | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| HPLT4 `1e-5` 3ep | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 1e-5 | 73.41 | 53.4 | 64.0 | 51.2 | 81.0 / 75.8 | 0.655 | complete |
-| HPLT4 `3e-5` 1ep | HPLT v4.0 clean | 194.2M | 0.65B | 3e-5 | 72.41 | 53.2 | 64.0 | 51.6 | 73.0 / 74.1 | 0.665 | complete |
-| HPLT4 `3e-5` 3ep | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 3e-5 | 73.75 | 54.0 | 63.5 | 51.8 | 74.0 / 73.0 | 0.619 | complete |
-| **`OpenEuroLLM-faroese` (merged)** | `V4ldeLund/OpenEuroLLM-faroese` | *TBD* | *TBD* | *TBD* | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | starting |
+| HPLT4 `1e-5` 1ep *(control)* | HPLT v4.0 clean | 194.2M | 0.65B | 2,472 | 1e-5 | 72.59 | 52.1 | 50.6 | 76.0 / 74.6 | 0.712 | complete |
+| HPLT4 `1e-5` 3ep *(control)* | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 7,441 | 1e-5 | 73.41 | 53.4 | 51.2 | 81.0 / 75.8 | 0.655 | complete |
+| **`OpenEuroLLM-faroese` matched** | `V4ldeLund/OpenEuroLLM-faroese` | 194.3M | 0.65B | 2,472 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
+| **`OpenEuroLLM-faroese` 1 epoch** | `V4ldeLund/OpenEuroLLM-faroese` | **492.6M** | **1.64B** | 6,265 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
+| **`OpenEuroLLM-faroese` 3 epochs** | `V4ldeLund/OpenEuroLLM-faroese` (×3) | **492.6M** | **~4.93B** | — | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
 
-See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) for the run card template ready to populate as this experiment completes.
+See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) and [Issue #8](https://github.com/OpenEuroLLM/faroese-collection/issues/8) for live tracking.
 
 ---
 
