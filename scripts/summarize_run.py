@@ -1,7 +1,14 @@
-"""Aggregate outputs from scripts/run_pretraining_eval.sh into summary.json."""
+"""Aggregate outputs from scripts/run_pretraining_eval.sh using configs/base-cpt-suite-v1.json.
+
+Emits a single row in the exact shared JSON format used by
+`results/base-cpt-scores-*.json` (linked to the suite manifest and optional
+`experiments/<run>.yaml` card), so results can be appended or compared
+programmatically with code-enforced metric definitions.
+"""
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -28,102 +35,127 @@ def latest_euroeval_results(stage_dir: Path) -> dict:
     return out
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--output-dir", type=Path, required=True)
-    args = p.parse_args()
-    root = args.output_dir
+def extract_task_score(root: Path, spec: dict, caches: dict) -> dict:
+    task = spec["task"]
+    stage = spec["stage"]
+    metric = spec["primary_metric"]
+    scale = float(spec.get("scale", 1.0))
+    lib = bool(spec.get("lower_is_better", False))
+    proto = spec["protocol"]
 
-    metrics: dict[str, float | str | None] = {}
+    raw_val = None
+    secondary = {}
 
-    # 1. EuroEval (4 tasks)
-    ee = latest_euroeval_results(root / "euroeval-fork-v5-rstrip")
-    for ds, key, name in [
-        ("fosent", "test_mcc", "fosent_mcc"),
-        ("foqa", "test_f1", "foqa_f1"),
-        ("faroese-semantic-relations", "test_mcc", "semrel_mcc"),
-        ("faroese-metaphorical-explanations", "test_mcc", "metaphor_mcc"),
-    ]:
-        if ds in ee and key in ee[ds]:
-            metrics[name] = round(float(ee[ds][key]), 2)
-
-    # 2. Public harness (MultiBLiMP + PIQA x2)
-    pub = latest_lmeval_results(root / "public-harness-v2")
-    for task, mkey, name in [
-        ("multiblimp_fao", "acc,none", "multiblimp_acc"),
-        ("global_piqa_parallel_cloze_fao_latn", "acc_bytes,none", "piqa_parallel_acc_bytes"),
-        ("global_piqa_nonparallel_cloze_fao_latn", "acc_bytes,none", "piqa_nonparallel_acc_bytes"),
-    ]:
-        if task in pub and mkey in pub[task]:
-            metrics[name] = round(float(pub[task][mkey]) * 100.0, 2)
-
-    # 3. SIB-200 7-shot
-    sib = latest_lmeval_results(root / "sib200-7shot-v1")
-    if "sib200_fao_Latn_7shot" in sib and "acc,none" in sib["sib200_fao_Latn_7shot"]:
-        metrics["sib200_7shot_acc"] = round(float(sib["sib200_fao_Latn_7shot"]["acc,none"]) * 100.0, 2)
-
-    # 4. Descriptive 8-task average (requires all 8)
-    top8_keys = [
-        "fosent_mcc",
-        "foqa_f1",
-        "semrel_mcc",
-        "metaphor_mcc",
-        "multiblimp_acc",
-        "piqa_parallel_acc_bytes",
-        "piqa_nonparallel_acc_bytes",
-        "sib200_7shot_acc",
-    ]
-    if all(isinstance(metrics.get(k), (int, float)) for k in top8_keys):
-        metrics["top8_average"] = round(sum(float(metrics[k]) for k in top8_keys) / 8.0, 2)
-
-    # 5. FLORES-200 (corpus chrF)
-    fl = latest_lmeval_results(root / "flores200-reference-v1")
-    for task, name in [
-        ("reference_flores200_eng_Latn_fao_Latn", "flores_en_fo_chrf"),
-        ("reference_flores200_fao_Latn_eng_Latn", "flores_fo_en_chrf"),
-    ]:
-        if task in fl and "chrf,none" in fl[task]:
-            metrics[name] = round(float(fl[task]["chrf,none"]), 2)
-
-    # 6. BOUQuET (corpus chrF & native sentence-mean chrF++)
-    bq_file = root / "bouquet" / "scores.json"
-    if bq_file.exists():
-        bq = json.loads(bq_file.read_text()).get("subsets", {})
-        for lvl, prefix in [("sentence_level", "bouquet_sent"), ("paragraph_level", "bouquet_para")]:
-            if lvl in bq:
-                metrics[f"{prefix}_chrf"] = round(float(bq[lvl]["corpus_chrf"]), 2)
-                metrics[f"{prefix}_chrfpp"] = round(float(bq[lvl]["sentence_mean_chrfpp"]), 2)
-
-    # 7. GSM-Symbolic 8-shot
-    gsm_ctx = root / "gsm-symbolic-cot-8shot-v1" / "CTX"
-    if gsm_ctx.exists():
-        metrics["gsm_orig_strict"] = "CTX"
-        metrics["gsm_synth_strict"] = "CTX"
-    else:
-        gsm = latest_lmeval_results(root / "gsm-symbolic-cot-8shot-v1")
-        for task, name in [
-            ("gsm_symbolic_fao_orig_cot", "gsm_orig_strict"),
-            ("gsm_symbolic_fao_synth_cot", "gsm_synth_strict"),
-        ]:
-            if task in gsm and "exact_match,strict-match" in gsm[task]:
-                metrics[name] = round(float(gsm[task]["exact_match,strict-match"]) * 100.0, 2)
-
-    # 8. Shared-text BPB
-    for fname, name in [
-        ("flores_bpb.json", "flores_bpb"),
-        ("holdout_bpb.json", "holdout_bpb"),
-    ]:
+    if stage == "euroeval":
+        ee = caches["euroeval"]
+        if task in ee and metric in ee[task]:
+            raw_val = float(ee[task][metric]) * scale
+            for sm in spec.get("secondary_metrics", []):
+                if sm in ee[task]:
+                    secondary[sm] = round(float(ee[task][sm]) * scale, 4)
+    elif stage in ("public", "sib200", "flores", "gsm"):
+        if stage == "gsm" and (root / "gsm-symbolic-cot-8shot-v1" / "CTX").exists():
+            return {"status": "context", "protocol": proto}
+        res = caches[stage]
+        if task in res and metric in res[task]:
+            raw_val = float(res[task][metric]) * scale
+            for sm in spec.get("secondary_metrics", []):
+                if sm in res[task]:
+                    secondary[sm] = round(float(res[task][sm]) * scale, 4)
+    elif stage == "bouquet":
+        bq = caches["bouquet"]
+        lvl = "sentence_level" if task == "bouquet-sentence" else "paragraph_level"
+        if lvl in bq and metric in bq[lvl]:
+            raw_val = float(bq[lvl][metric]) * scale
+            for sm in spec.get("secondary_metrics", []):
+                if sm in bq[lvl]:
+                    secondary[sm] = round(float(bq[lvl][sm]) * scale, 4)
+    elif stage == "bpb":
+        fname = "flores_bpb.json" if task == "lm-bpb" else "holdout_bpb.json"
         fp = root / "bpb" / fname
         if fp.exists():
-            metrics[name] = round(float(json.loads(fp.read_text())["utf8_bpb"]), 4)
+            data = json.loads(fp.read_text())
+            if metric in data:
+                raw_val = float(data[metric]) * scale
+                for sm in spec.get("secondary_metrics", []):
+                    if sm in data:
+                        secondary[sm] = round(float(data[sm]) * scale, 4)
+
+    if raw_val is None:
+        return {"status": "missing", "protocol": proto}
+
+    entry = {
+        "status": "complete",
+        "metric": metric,
+        "value": round(raw_val, 4),
+        "lower_is_better": lib,
+        "protocol": proto,
+    }
+    if secondary:
+        entry["secondary"] = secondary
+    return entry
+
+
+def main() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output-dir", type=Path, required=True)
+    p.add_argument(
+        "--suite",
+        type=Path,
+        default=repo_root / "configs" / "base-cpt-suite-v1.json",
+    )
+    p.add_argument("--model-id", default=None)
+    p.add_argument("--label", default=None)
+    p.add_argument("--experiment", type=Path, default=None)
+    args = p.parse_args()
+
+    suite = json.loads(args.suite.read_text())
+    root = args.output_dir
+
+    bq_file = root / "bouquet" / "scores.json"
+    caches = {
+        "euroeval": latest_euroeval_results(root / "euroeval-fork-v5-rstrip"),
+        "public": latest_lmeval_results(root / "public-harness-v2"),
+        "sib200": latest_lmeval_results(root / "sib200-7shot-v1"),
+        "flores": latest_lmeval_results(root / "flores200-reference-v1"),
+        "gsm": latest_lmeval_results(root / "gsm-symbolic-cot-8shot-v1"),
+        "bouquet": json.loads(bq_file.read_text()).get("subsets", {}) if bq_file.exists() else {},
+    }
+
+    scores = {}
+    for spec in suite["tasks"]:
+        scores[spec["task"]] = extract_task_score(root, spec, caches)
+
+    top8_tasks = suite["top8_average_tasks"]
+    if all(scores[t]["status"] == "complete" for t in top8_tasks):
+        top8_avg = round(sum(scores[t]["value"] for t in top8_tasks) / len(top8_tasks), 2)
+    else:
+        top8_avg = None
+
+    row = {
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "suite_id": suite["suite_id"],
+        "experiment_config": str(args.experiment) if args.experiment else None,
+        "label": args.label or root.name,
+        "model_id": args.model_id or root.name,
+        "top8_average": top8_avg,
+        "scores": scores,
+    }
 
     summary_path = root / "summary.json"
-    summary_path.write_text(json.dumps(metrics, indent=2) + "\n")
+    summary_path.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n")
 
-    print("\n=== Faroese Base/CPT Eval Summary ===")
-    for k, v in metrics.items():
-        print(f"  {k:28s}: {v}")
-    print(f"\nSaved -> {summary_path}")
+    print(f"\n=== Faroese Base/CPT Eval Summary ({suite['suite_id']}) ===")
+    if top8_avg is not None:
+        print(f"  {'8-task average':34s}: {top8_avg:.2f}")
+    for spec in suite["tasks"]:
+        t = spec["task"]
+        s = scores[t]
+        disp = f"{s['value']:.4f}" if s["status"] == "complete" else s["status"]
+        arrow = "↓" if spec["lower_is_better"] else "↑"
+        print(f"  {spec['label']:34s}: {disp:>10s}  ({spec['primary_metric']} {arrow})")
+    print(f"\nSaved shared-format record -> {summary_path}")
 
 
 if __name__ == "__main__":

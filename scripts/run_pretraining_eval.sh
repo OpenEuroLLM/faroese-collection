@@ -246,4 +246,9 @@ for stage in $STAGES; do
   esac
 done
 
-"$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/summarize_run.py" --output-dir "$OUTPUT_DIR"
+"$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/summarize_run.py" \
+  --output-dir "$OUTPUT_DIR" \
+  --suite "${REPO_ROOT}/configs/base-cpt-suite-v1.json" \
+  --model-id "$MODEL_ID" \
+  --label "${RUN_LABEL:-$(basename "$OUTPUT_DIR")}" \
+  ${EXPERIMENT_CONFIG:+--experiment "$EXPERIMENT_CONFIG"}

@@ -9,6 +9,30 @@ Mixing chat-first defaults into base-model evaluation confounds Faroese language
 
 ---
 
+## Canonical Primary Metrics (Code-Enforced)
+
+The machine-readable suite manifest [`configs/base-cpt-suite-v1.json`](../configs/base-cpt-suite-v1.json) is the single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py`. Every experiment card in `experiments/` references this suite manifest directly.
+
+| Task | Primary Metric Key | Scale / Direction | Secondary Diagnostics | In 8-Task Avg? |
+|---|---|---|---|---|
+| **FoSent** | `test_mcc` | MCC × 100 (↑) | `test_macro_f1` | Yes |
+| **FoQA** | `test_f1` | F1 % (↑) | `test_em` | Yes |
+| **Semantic Relations** | `test_mcc` | MCC × 100 (↑) | `test_accuracy` | Yes |
+| **Metaphor Explanations** | `test_mcc` | MCC × 100 (↑) | `test_accuracy` | Yes |
+| **MultiBLiMP-fo** | `acc,none` | Raw accuracy % (↑) | `acc_norm,none` | Yes |
+| **Global PIQA (parallel)** | `acc_bytes,none` | UTF-8 byte-norm accuracy % (↑) | `acc,none`, `acc_norm,none` | Yes |
+| **Global PIQA (nonparallel)** | `acc_bytes,none` | UTF-8 byte-norm accuracy % (↑) | `acc,none`, `acc_norm,none` | Yes |
+| **SIB-200 7-shot** | `acc,none` | Unnormalized accuracy % (↑) | `macro_f1,none`, `weighted_f1,none` | Yes |
+| **FLORES-200 EN→FO / FO→EN** | `chrf,none` | Corpus **chrF** (`word_order=0, beta=2`, ↑) | `bleu,none`, `spbleu,none`, `ter,none` | No |
+| **BOUQuET sent / para (EN→FO)** | `sentence_mean_chrfpp` | Native sentence-mean **chrF++** (↑) | `corpus_chrf` (`word_order=0`), `corpus_chrfpp` | No |
+| **GSM-Symbolic orig / synth** | `exact_match,strict-match` | Strict-match EM % (↑) | `exact_match,flexible-extract`, strict valid rate | No |
+| **FLORES FO BPB** | `utf8_bpb` | UTF-8 bits per byte (↓) | `token_perplexity` | No |
+| **HPLT4 FO Holdout BPB** | `utf8_bpb` | UTF-8 bits per byte (↓) | `token_perplexity` | No |
+
+*(Why these choices: MCC for imbalanced classification, UTF-8 byte-normalized accuracy for PIQA per publisher guidance, unnormalized accuracy for balanced 7-shot SIB-200 to avoid character-length bias, pure corpus **chrF** for FLORES-200, strict-match EM for 8-shot GSM CoT, and tokenizer-agnostic UTF-8 BPB for language modeling.)*
+
+---
+
 ## 1. Selected Base & CPT Evaluation Suite (16 Metrics)
 
 ### A. Language understanding & classification (8-task overview)

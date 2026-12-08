@@ -36,13 +36,8 @@ training:
   seed: 4242
 
 eval_suite:
-  euroeval: euroeval-base-api-fork-v5-rstrip
-  public_harness: public-harness-v2
-  sib200: sib200-7shot-v1
-  gsm_symbolic: gsm-symbolic-cot-8shot-v1
-  flores: flores200-reference-v1
-  bouquet: bouquet-en-fo-dev-5shot
-  bpb: [flores-256-fp32, hplt4-3103-holdout-fp32]
+  manifest: configs/base-cpt-suite-v1.json
+  suite_id: base-cpt-suite-v1
 
 results:
   snapshot_file: null
