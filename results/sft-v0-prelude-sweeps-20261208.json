@@ -10,7 +10,9 @@
       "multiblimp": 97.41,
       "piqa_par": 33.01,
       "piqa_nonp": 83.0,
-      "sib200": 87.75
+      "sib200": 87.75,
+      "flores_bpb": 1.2932,
+      "hplt4_bpb": 0.6553
     }
   },
   "prelude_base_anchor": {
@@ -20,7 +22,9 @@
       "multiblimp": 81.47,
       "piqa_par": 25.24,
       "piqa_nonp": 67.0,
-      "sib200": 86.27
+      "sib200": 86.27,
+      "flores_bpb": 2.5328,
+      "hplt4_bpb": 1.6062
     }
   },
   "mono_grid": [
@@ -92,7 +96,9 @@
         "multiblimp": 97.84,
         "piqa_par": 33.01,
         "piqa_nonp": 83.0,
-        "sib200": 86.76
+        "sib200": 86.76,
+        "flores_bpb": 1.3217,
+        "hplt4_bpb": 0.7025
       },
       "arm": "fo-std-lr1e5-ep3-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -171,7 +177,9 @@
         "multiblimp": 98.71,
         "piqa_par": 30.1,
         "piqa_nonp": 81.0,
-        "sib200": 87.25
+        "sib200": 87.25,
+        "flores_bpb": 1.2673,
+        "hplt4_bpb": 0.6721
       },
       "arm": "fo-std-lr1e5-ep2-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -250,7 +258,9 @@
         "multiblimp": 98.28,
         "piqa_par": 32.04,
         "piqa_nonp": 82.0,
-        "sib200": 87.25
+        "sib200": 87.25,
+        "flores_bpb": 1.2693,
+        "hplt4_bpb": 0.6674
       },
       "arm": "fo-std-lr1e5-ep1-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -329,7 +339,9 @@
         "multiblimp": 95.26,
         "piqa_par": 31.07,
         "piqa_nonp": 80.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.4733,
+        "hplt4_bpb": 0.8282
       },
       "arm": "fo-std-lr1e5-ep5-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -408,7 +420,9 @@
         "multiblimp": 97.84,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 87.75
+        "sib200": 87.75,
+        "flores_bpb": 1.2846,
+        "hplt4_bpb": 0.662
       },
       "arm": "fo-std-lr3e6-ep3-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -487,7 +501,9 @@
         "multiblimp": 98.71,
         "piqa_par": 31.07,
         "piqa_nonp": 82.0,
-        "sib200": 87.75
+        "sib200": 87.75,
+        "flores_bpb": 1.2717,
+        "hplt4_bpb": 0.7104
       },
       "arm": "fo-std-lr3e5-ep1-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -566,7 +582,9 @@
         "multiblimp": 98.71,
         "piqa_par": 38.83,
         "piqa_nonp": 81.0,
-        "sib200": 85.78
+        "sib200": 85.78,
+        "flores_bpb": 1.2737,
+        "hplt4_bpb": 0.7166
       },
       "arm": "fo-std-lr3e5-ep2-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -645,7 +663,9 @@
         "multiblimp": 97.84,
         "piqa_par": 37.86,
         "piqa_nonp": 79.0,
-        "sib200": 83.82
+        "sib200": 83.82,
+        "flores_bpb": 1.4626,
+        "hplt4_bpb": 0.8466
       },
       "arm": "fo-std-lr3e5-ep3-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -724,7 +744,9 @@
         "multiblimp": 93.97,
         "piqa_par": 33.01,
         "piqa_nonp": 75.0,
-        "sib200": 83.33
+        "sib200": 83.33,
+        "flores_bpb": 1.7046,
+        "hplt4_bpb": 1.084
       },
       "arm": "fo-std-lr1e4-ep3-gbs8-lin",
       "profile": "fo-standard-v1",
@@ -803,7 +825,9 @@
         "multiblimp": 98.28,
         "piqa_par": 33.01,
         "piqa_nonp": 83.0,
-        "sib200": 86.76
+        "sib200": 86.76,
+        "flores_bpb": 1.3026,
+        "hplt4_bpb": 0.6878
       },
       "arm": "fo-std-lr1e5-ep3-gbs16-lin",
       "profile": "fo-standard-v1",
@@ -882,7 +906,9 @@
         "multiblimp": 97.84,
         "piqa_par": 33.01,
         "piqa_nonp": 84.0,
-        "sib200": 87.75
+        "sib200": 87.75,
+        "flores_bpb": 1.2817,
+        "hplt4_bpb": 0.6734
       },
       "arm": "fo-std-lr1e5-ep3-gbs32-lin",
       "profile": "fo-standard-v1",
@@ -961,7 +987,9 @@
         "multiblimp": 97.41,
         "piqa_par": 33.01,
         "piqa_nonp": 80.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.4148,
+        "hplt4_bpb": 0.7677
       },
       "arm": "fo-std-lr1e5-ep3-gbs8-const",
       "profile": "fo-standard-v1",
@@ -1040,7 +1068,9 @@
         "multiblimp": 95.69,
         "piqa_par": 37.86,
         "piqa_nonp": 76.0,
-        "sib200": 82.84
+        "sib200": 82.84,
+        "flores_bpb": 1.5969,
+        "hplt4_bpb": 0.9576
       },
       "arm": "fo-std-lr3e5-ep3-gbs8-const",
       "profile": "fo-standard-v1",
@@ -1119,7 +1149,9 @@
         "multiblimp": 97.41,
         "piqa_par": 33.98,
         "piqa_nonp": 82.0,
-        "sib200": 85.78
+        "sib200": 85.78,
+        "flores_bpb": 1.2818,
+        "hplt4_bpb": 0.6558
       },
       "arm": "fo-human-lr1e5-ep3-gbs8-lin",
       "profile": "fo-human-core-v1",
@@ -1198,7 +1230,9 @@
         "multiblimp": 97.41,
         "piqa_par": 32.04,
         "piqa_nonp": 81.0,
-        "sib200": 86.76
+        "sib200": 86.76,
+        "flores_bpb": 1.2897,
+        "hplt4_bpb": 0.6972
       },
       "arm": "fo-human-lr3e5-ep3-gbs8-lin",
       "profile": "fo-human-core-v1",
@@ -1277,7 +1311,9 @@
         "multiblimp": 96.98,
         "piqa_par": 34.95,
         "piqa_nonp": 80.0,
-        "sib200": 87.25
+        "sib200": 87.25,
+        "flores_bpb": 1.3324,
+        "hplt4_bpb": 0.7174
       },
       "arm": "fo-ext-lr1e5-ep3-gbs8-lin",
       "profile": "fo-extended-v1",
@@ -1356,7 +1392,9 @@
         "multiblimp": 96.98,
         "piqa_par": 43.69,
         "piqa_nonp": 75.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.4372,
+        "hplt4_bpb": 0.8397
       },
       "arm": "fo-ext-lr3e5-ep3-gbs8-lin",
       "profile": "fo-extended-v1",
@@ -1437,7 +1475,9 @@
         "multiblimp": 98.71,
         "piqa_par": 29.13,
         "piqa_nonp": 81.0,
-        "sib200": 86.27
+        "sib200": 86.27,
+        "flores_bpb": 1.2835,
+        "hplt4_bpb": 0.676
       },
       "arm": "mix-en50-fo50-lr1e5",
       "target_mix": "50% EN / 50% FO (1.9k EN)",
@@ -1512,7 +1552,9 @@
         "multiblimp": 98.71,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 85.29
+        "sib200": 85.29,
+        "flores_bpb": 1.2906,
+        "hplt4_bpb": 0.6801
       },
       "arm": "mix-en75-fo25-lr1e5",
       "target_mix": "75% EN / 25% FO (5.7k EN)",
@@ -1587,7 +1629,9 @@
         "multiblimp": 98.71,
         "piqa_par": 32.04,
         "piqa_nonp": 83.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.3034,
+        "hplt4_bpb": 0.6838
       },
       "arm": "mix-en90-fo10-lr1e5",
       "target_mix": "90% EN / 10% FO (17.1k EN)",
@@ -1662,7 +1706,9 @@
         "multiblimp": 98.28,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 84.8
+        "sib200": 84.8,
+        "flores_bpb": 1.3005,
+        "hplt4_bpb": 0.6778
       },
       "arm": "mix-en95-fo05-lr1e5",
       "target_mix": "95% EN / 5% FO (36.2k EN)",
@@ -1737,7 +1783,9 @@
         "multiblimp": 97.84,
         "piqa_par": 36.89,
         "piqa_nonp": 85.0,
-        "sib200": 83.82
+        "sib200": 83.82,
+        "flores_bpb": 1.3023,
+        "hplt4_bpb": 0.6804
       },
       "arm": "mix-en97p5-fo2p5-lr1e5",
       "target_mix": "97.5% EN / 2.5% FO (74.4k EN)",
@@ -1812,7 +1860,9 @@
         "multiblimp": 98.28,
         "piqa_par": 35.92,
         "piqa_nonp": 82.0,
-        "sib200": 83.33
+        "sib200": 83.33,
+        "flores_bpb": 1.3055,
+        "hplt4_bpb": 0.6753
       },
       "arm": "mix-en98p75-fo1p25-lr1e5",
       "target_mix": "98.75% EN / 1.25% FO (150.8k EN)",
@@ -1887,7 +1937,9 @@
         "multiblimp": 98.28,
         "piqa_par": 34.95,
         "piqa_nonp": 84.0,
-        "sib200": 83.33
+        "sib200": 83.33,
+        "flores_bpb": 1.3083,
+        "hplt4_bpb": 0.6819
       },
       "arm": "mix-en99p5-fo0p5-lr1e5",
       "target_mix": "99.5% EN / 0.5% FO (380k EN)",
@@ -1962,7 +2014,9 @@
         "multiblimp": 97.84,
         "piqa_par": 30.1,
         "piqa_nonp": 82.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.2884,
+        "hplt4_bpb": 0.6611
       },
       "arm": "mix-en100-ctrl-lr1e5",
       "target_mix": "100% EN / 0% FO (17.1k EN ctrl)",

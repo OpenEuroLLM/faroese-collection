@@ -469,13 +469,16 @@ def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) ->
     mb = [r.get("base_regression", {}).get("multiblimp", np.nan) for _, r in pts]
     piqa_np = [r.get("base_regression", {}).get("piqa_nonp", np.nan) for _, r in pts]
     sib = [r.get("base_regression", {}).get("sib200", np.nan) for _, r in pts]
+    fl_bpb = [r.get("base_regression", {}).get("flores_bpb", np.nan) for _, r in pts]
+    hp_bpb = [r.get("base_regression", {}).get("hplt4_bpb", np.nan) for _, r in pts]
 
     qwen = base_by_lbl["Qwen3.5-9B · no-think (greedy)"]
     gemma = base_by_lbl["Gemma 4 12B IT · no-think (greedy)"]
     apertus = base_by_lbl["Apertus 8B Instruct (greedy)"]
     cpt_reg = sweep_data["parent_checkpoint"]["base_regression"]
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.2), dpi=220)
+    fig, axes = plt.subplots(2, 2, figsize=(15.5, 9.2), dpi=220)
+    (ax1, ax2), (ax3, ax4) = axes
     fig.patch.set_facecolor("#ffffff")
 
     # Panel A: Core SFT Capabilities
@@ -554,18 +557,48 @@ def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) ->
     ax3.spines["right"].set_visible(False)
     ax3.legend(frameon=False, fontsize=7.5, loc="lower left")
 
+    # Panel D: Faroese UTF-8 BPB (FLORES & HPLT4, lower is better)
+    ax4_r = ax4.twinx()
+    b1 = ax4.plot(x, fl_bpb, "-o", lw=2.3, ms=6.5, color="#1f6aa5", label="FLORES FO BPB (↓ left)")
+    b2 = ax4_r.plot(x, hp_bpb, "-s", lw=2.3, ms=6.0, color="#1e7d53", label="HPLT4 FO Holdout BPB (↓ right)")
+    if cpt_reg.get("flores_bpb") is not None:
+        ax4.axhline(cpt_reg["flores_bpb"], ls="--", lw=1.1, color="#1f6aa5", alpha=0.5)
+        ax4.text(x[-1], cpt_reg["flores_bpb"] - 0.004, f"CPT FLORES ({cpt_reg['flores_bpb']:.3f})", fontsize=7.0, color="#1f6aa5", ha="right", va="top")
+    if cpt_reg.get("hplt4_bpb") is not None:
+        ax4_r.axhline(cpt_reg["hplt4_bpb"], ls="--", lw=1.1, color="#1e7d53", alpha=0.5)
+        ax4_r.text(x[-1], cpt_reg["hplt4_bpb"] - 0.003, f"CPT HPLT4 ({cpt_reg['hplt4_bpb']:.3f})", fontsize=7.0, color="#1e7d53", ha="right", va="top")
+    for xi, yv in zip(x, fl_bpb):
+        if not np.isnan(yv):
+            ax4.text(xi, yv + 0.0035, f"{yv:.3f}", ha="center", va="bottom", fontsize=7.2, color="#1f6aa5")
+    for xi, yv in zip(x, hp_bpb):
+        if not np.isnan(yv):
+            ax4_r.text(xi, yv + 0.0028, f"{yv:.3f}", ha="center", va="bottom", fontsize=7.2, color="#1e7d53")
+    ax4.set_xticks(x)
+    ax4.set_xticklabels(xlabels, fontsize=8.0)
+    ax4.set_ylim(1.20, 1.35)
+    ax4_r.set_ylim(0.64, 0.79)
+    ax4.set_xlabel("Faroese Loss-Token Share in SFT Mix", fontsize=8.8)
+    ax4.set_ylabel("FLORES FO BPB (bits/byte · lower ↓)", fontsize=8.6, color="#1f6aa5")
+    ax4_r.set_ylabel("HPLT4 FO BPB (bits/byte · lower ↓)", fontsize=8.6, color="#1e7d53")
+    ax4.set_title("D. Faroese Language Modeling BPB (↓)", fontsize=10.2, fontweight="bold", pad=8)
+    ax4.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax4.spines["top"].set_visible(False)
+    ax4_r.spines["top"].set_visible(False)
+    blines = b1 + b2
+    ax4.legend(blines, [l.get_label() for l in blines], frameon=False, fontsize=7.4, loc="upper right")
+
     fig.suptitle(
         "Prelude 9B SFT: Uniform Silo-SFT English + Faroese Mixing Ratio Sweep (LR 1e-5, Linear Decay)",
-        fontsize=13.2,
+        fontsize=13.5,
         fontweight="bold",
         color="#14202b",
         y=1.01,
     )
     fig.text(
         0.01,
-        -0.03,
-        "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Dashed lines in Panel C show Parent CPT anchors (MultiBLiMP 97.4%, SIB-200 87.8%, PIQA nonp 83.0%). Remaining ultra-low FO arms update automatically on completion.",
-        fontsize=7.5,
+        -0.02,
+        "Parent: Prelude CPT LR 1e-5 3-pass (step 7441; MultiBLiMP 97.4%, SIB-200 87.8%, PIQA nonp 83.0%, FLORES BPB 1.293, HPLT4 BPB 0.655). EN-extended mixes hold 2× fo-standard-v1 fixed; 0% ctrl is EN-matched to 90/10 (17.1k EN).",
+        fontsize=7.6,
         color="#566573",
     )
     fig.tight_layout()
@@ -575,10 +608,12 @@ def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) ->
 
 
 def render_mono_grid(sweep_data: dict, out_path: Path) -> None:
-    """Render 3-panel graphical ablation of the 17-arm monolingual Faroese SFT grid."""
+    """Render 4-panel graphical ablation of the 17-arm monolingual Faroese SFT grid."""
     by_arm = {r["arm"]: r for r in sweep_data["mono_grid"]}
+    cpt_reg = sweep_data["parent_checkpoint"]["base_regression"]
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.0), dpi=220)
+    fig, axes = plt.subplots(2, 2, figsize=(15.5, 9.0), dpi=220)
+    (ax1, ax2), (ax3, ax4) = axes
     fig.patch.set_facecolor("#ffffff")
 
     # Panel A: LR sweep at 3 epochs (fo-standard-v1, GBS 8, linear)
@@ -662,9 +697,51 @@ def render_mono_grid(sweep_data: dict, out_path: Path) -> None:
     ax3.spines["right"].set_visible(False)
     ax3.legend(frameon=False, fontsize=7.3, loc="upper right")
 
+    # Panel D: BPB Drift Across Monolingual LR, Epochs & Schedule (lower is better)
+    bpb_arms = [
+        ("CPT\nParent", None),
+        ("3e-6\n3ep", "fo-std-lr3e6-ep3-gbs8-lin"),
+        ("1e-5\n1ep", "fo-std-lr1e5-ep1-gbs8-lin"),
+        ("1e-5\n2ep", "fo-std-lr1e5-ep2-gbs8-lin"),
+        ("1e-5\n3ep", "fo-std-lr1e5-ep3-gbs8-lin"),
+        ("1e-5\n3ep const", "fo-std-lr1e5-ep3-gbs8-const"),
+        ("1e-5\n5ep", "fo-std-lr1e5-ep5-gbs8-lin"),
+        ("3e-5\n3ep", "fo-std-lr3e5-ep3-gbs8-lin"),
+        ("1e-4\n3ep", "fo-std-lr1e4-ep3-gbs8-lin"),
+    ]
+    xb = np.arange(len(bpb_arms))
+    fl_vals = [
+        cpt_reg["flores_bpb"] if a is None else by_arm[a]["base_regression"]["flores_bpb"]
+        for _, a in bpb_arms
+    ]
+    hp_vals = [
+        cpt_reg["hplt4_bpb"] if a is None else by_arm[a]["base_regression"]["hplt4_bpb"]
+        for _, a in bpb_arms
+    ]
+    wb = 0.36
+    rb1 = ax4.bar(xb - wb / 2, fl_vals, wb, color="#1f6aa5", label="FLORES FO BPB (↓)")
+    rb2 = ax4.bar(xb + wb / 2, hp_vals, wb, color="#1e7d53", label="HPLT4 FO BPB (↓)")
+    ax4.axhline(cpt_reg["flores_bpb"], ls="--", lw=0.9, color="#1f6aa5", alpha=0.45)
+    ax4.axhline(cpt_reg["hplt4_bpb"], ls="--", lw=0.9, color="#1e7d53", alpha=0.45)
+    for bar in rb1:
+        h = bar.get_height()
+        ax4.text(bar.get_x() + bar.get_width() / 2, h + 0.025, f"{h:.2f}", ha="center", va="bottom", fontsize=6.5, color="#1f6aa5")
+    for bar in rb2:
+        h = bar.get_height()
+        ax4.text(bar.get_x() + bar.get_width() / 2, h + 0.025, f"{h:.2f}", ha="center", va="bottom", fontsize=6.5, color="#1e7d53")
+    ax4.set_xticks(xb)
+    ax4.set_xticklabels([lbl for lbl, _ in bpb_arms], fontsize=7.3)
+    ax4.set_ylim(0.5, 1.88)
+    ax4.set_ylabel("UTF-8 Bits per Byte (lower ↓)", fontsize=8.6)
+    ax4.set_title("D. Faroese BPB Drift vs. Overfitting / LR Collapse (↓)", fontsize=10.0, fontweight="bold", pad=8)
+    ax4.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax4.spines["top"].set_visible(False)
+    ax4.spines["right"].set_visible(False)
+    ax4.legend(frameon=False, fontsize=7.4, loc="upper left")
+
     fig.suptitle(
-        "Prelude 9B Monolingual Faroese SFT Grid — Hyperparameter & Dataset Ablations (17/17 Complete)",
-        fontsize=13.0,
+        "Prelude 9B Monolingual Faroese SFT Grid — Hyperparameter, Dataset & BPB Ablations (17/17 Complete)",
+        fontsize=13.2,
         fontweight="bold",
         color="#14202b",
         y=1.01,

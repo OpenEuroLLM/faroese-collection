@@ -526,7 +526,9 @@
         "multiblimp": 97.84,
         "piqa_par": 30.1,
         "piqa_nonp": 82.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.2884,
+        "hplt4_bpb": 0.6611
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN-only control (17.1k EN, matched to 90/10)."
     },
@@ -598,7 +600,9 @@
         "multiblimp": 98.28,
         "piqa_par": 34.95,
         "piqa_nonp": 84.0,
-        "sib200": 83.33
+        "sib200": 83.33,
+        "flores_bpb": 1.3083,
+        "hplt4_bpb": 0.6819
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (380k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -670,7 +674,9 @@
         "multiblimp": 98.28,
         "piqa_par": 35.92,
         "piqa_nonp": 82.0,
-        "sib200": 83.33
+        "sib200": 83.33,
+        "flores_bpb": 1.3055,
+        "hplt4_bpb": 0.6753
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (150.8k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -742,7 +748,9 @@
         "multiblimp": 97.84,
         "piqa_par": 36.89,
         "piqa_nonp": 85.0,
-        "sib200": 83.82
+        "sib200": 83.82,
+        "flores_bpb": 1.3023,
+        "hplt4_bpb": 0.6804
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (74.4k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -814,7 +822,9 @@
         "multiblimp": 98.28,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 84.8
+        "sib200": 84.8,
+        "flores_bpb": 1.3005,
+        "hplt4_bpb": 0.6778
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (36.2k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -886,7 +896,9 @@
         "multiblimp": 98.71,
         "piqa_par": 32.04,
         "piqa_nonp": 83.0,
-        "sib200": 84.31
+        "sib200": 84.31,
+        "flores_bpb": 1.3034,
+        "hplt4_bpb": 0.6838
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (17.1k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -958,7 +970,9 @@
         "multiblimp": 98.71,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 85.29
+        "sib200": 85.29,
+        "flores_bpb": 1.2906,
+        "hplt4_bpb": 0.6801
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (5.7k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -1030,7 +1044,9 @@
         "multiblimp": 98.71,
         "piqa_par": 29.13,
         "piqa_nonp": 81.0,
-        "sib200": 86.27
+        "sib200": 86.27,
+        "flores_bpb": 1.2835,
+        "hplt4_bpb": 0.676
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (1.9k) + 2x fo-standard-v1 (8.7k)."
     },
@@ -1102,7 +1118,9 @@
         "multiblimp": 97.84,
         "piqa_par": 33.01,
         "piqa_nonp": 83.0,
-        "sib200": 86.76
+        "sib200": 86.76,
+        "flores_bpb": 1.3217,
+        "hplt4_bpb": 0.7025
       }
     },
     {
@@ -1173,7 +1191,9 @@
         "multiblimp": 98.71,
         "piqa_par": 30.1,
         "piqa_nonp": 81.0,
-        "sib200": 87.25
+        "sib200": 87.25,
+        "flores_bpb": 1.2673,
+        "hplt4_bpb": 0.6721
       }
     },
     {
@@ -1244,7 +1264,9 @@
         "multiblimp": 97.84,
         "piqa_par": 32.04,
         "piqa_nonp": 84.0,
-        "sib200": 87.75
+        "sib200": 87.75,
+        "flores_bpb": 1.2846,
+        "hplt4_bpb": 0.662
       }
     },
     {
@@ -1315,7 +1337,9 @@
         "multiblimp": 97.41,
         "piqa_par": 33.98,
         "piqa_nonp": 82.0,
-        "sib200": 85.78
+        "sib200": 85.78,
+        "flores_bpb": 1.2818,
+        "hplt4_bpb": 0.6558
       }
     },
     {
@@ -1386,7 +1410,9 @@
         "multiblimp": 96.98,
         "piqa_par": 34.95,
         "piqa_nonp": 80.0,
-        "sib200": 87.25
+        "sib200": 87.25,
+        "flores_bpb": 1.3324,
+        "hplt4_bpb": 0.7174
       }
     }
   ]
