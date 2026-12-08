@@ -17,8 +17,10 @@
 #
 # Optional filters:
 #   STAGES="public sib200 gsm flores bouquet bpb euroeval"   # default: all 7
+#   SIB200_PROFILE=sib200-7shot-v2                           # default: 5-prompt native Faroese MCF
+#   SIB200_INCLUDE_CF=0                                      # set 1 to also run 5-prompt CF diagnostic
 #   GSM_PROFILE=gsm-symbolic-cot-8shot-v2                    # default: native-reviewed v2
-#   SUITE_CONFIG=configs/base-cpt-suite-v2.json              # default: v2 manifest
+#   SUITE_CONFIG=configs/base-cpt-suite-v3.json              # default: v3 manifest
 #   HOLDOUT_JSONL=/path/to/hplt4_holdout.jsonl               # pre-reconstructed HPLT4 holdout
 #   HPLT4_SHARDS_DIR=/path/to/hplt4/fao_Latn                 # or local HPLT4 shards to reconstruct from
 #   RECONSTRUCT_HPLT4=1                                      # or auto-download + reconstruct HPLT4 holdout
@@ -32,8 +34,10 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 : "${MODEL_PATH:?Set MODEL_PATH to a local HF checkpoint or Hub model ID}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/outputs/$(basename "$MODEL_PATH")}"
 STAGES="${STAGES:-public sib200 gsm flores bouquet bpb euroeval}"
+SIB200_PROFILE="${SIB200_PROFILE:-sib200-7shot-v2}"
+SIB200_INCLUDE_CF="${SIB200_INCLUDE_CF:-0}"
 GSM_PROFILE="${GSM_PROFILE:-gsm-symbolic-cot-8shot-v2}"
-SUITE_CONFIG="${SUITE_CONFIG:-${REPO_ROOT}/configs/base-cpt-suite-v2.json}"
+SUITE_CONFIG="${SUITE_CONFIG:-${REPO_ROOT}/configs/base-cpt-suite-v3.json}"
 
 SEED="${SEED:-4242}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-8192}"
@@ -108,12 +112,20 @@ stage_public() {
 }
 
 stage_sib200() {
+  local profile_dir="${REPO_ROOT}/configs/${SIB200_PROFILE}"
+  local tasks
+  tasks="$("$LMEVAL_PYTHON" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join(t["task"] for t in p["tasks"]))' "${profile_dir}/profile.json")"
+  if [[ "$SIB200_INCLUDE_CF" == "1" && -f "${profile_dir}/profile-cf.json" ]]; then
+    local cf_tasks
+    cf_tasks="$("$LMEVAL_PYTHON" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join(t["task"] for t in p["tasks"]))' "${profile_dir}/profile-cf.json")"
+    tasks="${tasks},${cf_tasks}"
+  fi
   run_lmeval_profile \
-    "sib200-7shot-v1" \
-    "${REPO_ROOT}/configs/sib200-7shot-v1" \
-    "sib200_fao_Latn_7shot" \
+    "$SIB200_PROFILE" \
+    "$profile_dir" \
+    "$tasks" \
     7 \
-    "${REPO_ROOT}/configs/sib200-7shot-v1/tasks"
+    "${profile_dir}/tasks"
 }
 
 stage_gsm() {

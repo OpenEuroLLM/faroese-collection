@@ -11,7 +11,7 @@ Mixing chat-first defaults into base-model evaluation confounds Faroese language
 
 ## Canonical Primary Metrics (Code-Enforced)
 
-The machine-readable suite manifest [`configs/base-cpt-suite-v2.json`](../configs/base-cpt-suite-v2.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (using native-speaker-reviewed Faroese demonstrations in `gsm-symbolic-cot-8shot-v2`; [`configs/base-cpt-suite-v1.json`](../configs/base-cpt-suite-v1.json) and `gsm-symbolic-cot-8shot-v1` remain archived for provenance). Every experiment card in `experiments/` references its suite manifest directly.
+The machine-readable suite manifest [`configs/base-cpt-suite-v3.json`](../configs/base-cpt-suite-v3.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (adopting 5-prompt native Faroese `sib200-7shot-v2` MCF alongside native-speaker-reviewed `gsm-symbolic-cot-8shot-v2`; earlier `v1`/`v2` manifests and task configs remain archived for provenance). Every experiment card in `experiments/` references its suite manifest directly.
 
 | Task | Primary Metric Key | Scale / Direction | Secondary Diagnostics | In 8-Task Avg? |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ The machine-readable suite manifest [`configs/base-cpt-suite-v2.json`](../config
 | **MultiBLiMP-fo** | `acc,none` | Raw accuracy % (↑) | `acc_norm,none` | Yes |
 | **Global PIQA (parallel)** | `acc_bytes,none` | UTF-8 byte-norm accuracy % (↑) | `acc,none`, `acc_norm,none` | Yes |
 | **Global PIQA (nonparallel)** | `acc_bytes,none` | UTF-8 byte-norm accuracy % (↑) | `acc,none`, `acc_norm,none` | Yes |
-| **SIB-200 7-shot** | `acc,none` | Unnormalized accuracy % (↑) | `macro_f1,none`, `weighted_f1,none` | Yes |
+| **SIB-200 7-shot MCF (5p)** | `acc,none` | Unnormalized accuracy % (5-prompt mean, ↑) | `macro_f1,none`, `weighted_f1,none`, per-prompt `p0`–`p4` | Yes |
 | **FLORES-200 EN→FO / FO→EN** | `chrf,none` | Corpus **chrF** (`word_order=0, beta=2`, ↑) | `bleu,none`, `spbleu,none`, `ter,none` | No |
 | **BOUQuET sent / para (EN→FO)** | `sentence_mean_chrfpp` | Native sentence-mean **chrF++** (↑) | `corpus_chrf` (`word_order=0`), `corpus_chrfpp` | No |
 | **GSM-Symbolic orig / synth** | `exact_match,strict-match` | Strict-match EM % (↑) | `exact_match,flexible-extract`, strict valid rate | No |
@@ -45,7 +45,7 @@ The machine-readable suite manifest [`configs/base-cpt-suite-v2.json`](../config
 | **Faroese Metaphorical Explanations** | EuroEval (`--use-candidate-loglikelihood`) | val / 35 × 10 bootstrap iters | Same candidate log-likelihood setup; **MCC×100** (primary) & Accuracy | Small validation set (35 items). |
 | **MultiBLiMP-fo** (morphosyntax) | LumiOpen `lm-eval@ae57daf4` (`configs/public-harness-v2/`) | `train` (sole split) / 232 minimal pairs | 0-shot candidate log-likelihood; **raw accuracy %** (primary) & char-norm | Strong modern Faroese agreement signal. |
 | **Global PIQA** (parallel & nonparallel) | LumiOpen `lm-eval@ae57daf4` (`configs/public-harness-v2/`) | `test` / 103 parallel, 100 nonparallel | 0-shot candidate log-likelihood; **UTF-8 byte-normalized accuracy %** (publisher recommended) | Small test sets (~100 items each). |
-| **SIB-200 (`fao_Latn`)** (topic classification) | LumiOpen `lm-eval@ae57daf4` (`configs/sib200-7shot-v1/`) | `test` / 204 | **7-shot class-balanced** (1 shuffled demo/topic from `train`, seed `4242`), unnormalized candidate log-likelihood; **Accuracy %** (primary), Macro F1, Weighted F1 | Replaces stock 0-shot SIB-200, where base models exhibit severe class collapse on English labels after Faroese text. |
+| **SIB-200 (`fao_Latn`)** (topic classification) | LumiOpen `lm-eval@ae57daf4` (`configs/sib200-7shot-v2/`; historical `v1` frozen) | `test` / 204 | **7-shot class-balanced native Faroese MCF** (1 shuffled demo/topic from `train`, seed `4242`, averaged over 5 paraphrases `p0`–`p4`), unnormalized candidate log-likelihood over native Faroese labels; **5-prompt mean Accuracy %** (primary), Macro F1, Weighted F1 | Replaces 1-prompt English-label `v1`, cutting seed SD >2× (`2.14` → `0.99 pp`), raising FoQA correlation (`+0.65` → `+0.94`), and restoring strict Prelude CPT monotonicity. Companion 5-prompt CF config (`profile-cf.json`) shipped for weak-model diagnostics. |
 
 ### B. Translation, math reasoning & language modeling
 
@@ -89,9 +89,9 @@ python scripts/reconstruct_bpb_holdouts.py \
    - Aligning `LiteLLMModel` base-prompt trailing-whitespace stripping with `VLLMModel._strip_prompts_if_needed()` prevents subword-boundary artifacts on generative base tasks like `FoQA` (+30–36 F1 on served base models).
    - Both improvements have been shared with EuroEval’s maintainer for upstream integration alongside EuroEval’s existing `--use-bits-per-character` (BPC) scoring.
 
-2. **SIB-200 7-shot balanced (`sib200-7shot-v1`):**
-   - Stock `lm-eval` `sib200_fao_Latn` scores 0-shot English topic labels directly after a Faroese sentence, causing base models to collapse onto 1–2 labels (and `acc_norm` introduces character-length bias across `health` vs. `science/technology`).
-   - Sampling 1 shuffled example per topic from `train` (7 shots total) with unnormalized candidate log-likelihood restores clean, calibrated accuracy (e.g., Prelude base 31% → 86%, matching Qwen3.5 Base at 87%). For a future `v2`, FIN-bench v2’s approach of native-language prompts and labels averaged over multiple prompt variants is also a strong option.
+2. **SIB-200 7-shot balanced native Faroese MCF (`sib200-7shot-v2`, superseding `v1`):**
+   - Stock `lm-eval` `sib200_fao_Latn` scores 0-shot English topic labels after Faroese text, causing severe base-model class collapse. Our `v1` 7-shot balanced English-label setup fixed collapse, but single-prompt English-label evaluation still showed `2.14 pp` seed SD and weak correlation with human-annotated FoQA (`ρ = +0.65`).
+   - Following a 10-protocol, 14-model, 3-seed pilot (182 runs; see [Issue #7](https://github.com/OpenEuroLLM/faroese-collection/issues/7)) inspired by FIN-bench v2 (`arXiv:2512.13330`), `sib200-7shot-v2` adopts **7-shot class-balanced Multiple-Choice Formulation (MCF)** with native Faroese prompts and topic labels averaged across 5 paraphrases (`p0`–`p4`). It cuts seed SD to `0.99 pp`, raises FoQA correlation to `ρ = +0.94`, and is the only tested protocol with a strictly monotonic Prelude `LR 3e-5` CPT curve. Companion Cloze Formulation (`profile-cf.json`) configs are shipped alongside MCF for weak-model diagnostics where repeated fixed-order label lists can introduce positional bias (e.g., `EuroLLM 9B`, `GPT-SW3 1.3B`). Full 20-model comparison results are in [`results/sib200-7shot-v2-20261208.json`](../results/sib200-7shot-v2-20261208.json).
 
 3. **GSM-Symbolic 8-shot Faroese CoT in LumiOpen `lm-eval` (`gsm-symbolic-cot-8shot-v2`, superseding draft `v1`):**
    - The publisher’s Inspect AI task for `danish-foundation-models/multilingual-gsm-symbolic` is designed for chat/instruct models (0-shot `user: <instruction>\n`, `\boxed{}` output, no stop strings). In addition, Inspect’s `VLLMAPI(use_chat_template=False)` fallback template currently omits `{{ bos_token }}`, so BOS-requiring base models (Gemma 4 12B, EuroLLM 9B, Apertus 8B) ran without BOS and entered repetition loops (2–3% accuracy).

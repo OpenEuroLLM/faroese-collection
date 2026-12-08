@@ -6,10 +6,10 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 
 - **[Datasets (`docs/datasets.md`)](docs/datasets.md)** — Pretraining (CPT), parallel, and language-ID corpora: sizes with explicit units, provenance, licenses, overlap caveats, and decontamination notes.
 - **[Evaluations (`docs/evaluations.md`)](docs/evaluations.md)** — Our selected 16-metric base/CPT evaluation suite, exact framework pins and settings, **which benchmarks we selected vs. deferred/excluded** (and why base-model vs. post-trained evaluation regimes differ).
-- **[Results (`docs/results.md`)](docs/results.md)** — Base-model baselines, Prelude 9B CPT learning-rate/epoch sweep, and translation-specialist scores ([machine-readable `base-cpt-suite-v2` snapshot](results/base-cpt-scores-v2-20261208.json)).
+- **[Results (`docs/results.md`)](docs/results.md)** — Base-model baselines, Prelude 9B CPT learning-rate/epoch sweep, and translation-specialist scores ([machine-readable `base-cpt-suite-v3` snapshot](results/base-cpt-scores-v3-20261208.json)).
 - **[CPT Experiments (`docs/cpt-experiments.md`)](docs/cpt-experiments.md)** — Human-first log of CPT runs (HPLT4 LR × epoch sweep and the upcoming `OpenEuroLLM-faroese` merged-corpus comparison) plus our lightweight [`experiments/`](experiments/_template.yaml) YAML run-card convention for future hyperparameter studies.
 - **[SFT Data & Post-Training Notes (`docs/sft-notes.md`)](docs/sft-notes.md)** — Survey of Faroese instruction datasets, human-answer-first mixing strategy, handling missing `<think>` traces, and post-training evaluation options.
-- **[Configs (`configs/`)](configs/)** — Canonical suite manifests (`base-cpt-suite-v2.json`, immutable `v1`), exact `lm-evaluation-harness` task YAMLs (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v2`, `flores200-reference-v1`), and zero-text BPB holdout indexes (`bpb-holdouts/`).
+- **[Configs (`configs/`)](configs/)** — Canonical suite manifests (`base-cpt-suite-v3.json`, immutable `v1`/`v2`), exact `lm-evaluation-harness` task YAMLs (`public-harness-v2`, `sib200-7shot-v2`, `gsm-symbolic-cot-8shot-v2`, `flores200-reference-v1`), and zero-text BPB holdout indexes (`bpb-holdouts/`).
 - **[Unified Pretraining Eval Runner (`scripts/run_pretraining_eval.sh`)](scripts/run_pretraining_eval.sh)** — Single one-shot script that runs all 7 components of the base/CPT suite (`lm-eval` public/SIB-200/GSM/FLORES, BOUQuET, FP32 UTF-8 BPB, and EuroEval) and writes a consolidated `summary.json` (plus [`scripts/reconstruct_bpb_holdouts.py`](scripts/reconstruct_bpb_holdouts.py) to reconstruct both shared-text BPB holdouts locally from public sources without redistributing corpus text).
 
 ## Quickstart: setup & run the full base/CPT suite
@@ -46,7 +46,7 @@ Useful environment overrides:
 |---|---|---|
 | **EuroEval** *(with candidate log-likelihood + base prompt stripping)* | `FoQA`, `FoSent`, `Semantic Relations`, `Metaphorical Explanations` | Base mode, 10 bootstrap iterations, validation split; free generation on `FoQA`, full candidate log-likelihood on the 3 classifiers |
 | **LumiOpen `lm-evaluation-harness`** (`ae57daf4`) | `MultiBLiMP-fo`, `Global PIQA` (parallel & nonparallel) | 0-shot candidate log-likelihood (`configs/public-harness-v2/`) |
-| **LumiOpen `lm-evaluation-harness`** | `SIB-200` (`fao_Latn`) | 7-shot class-balanced (1 shuffled demo/topic from `train`), unnormalized candidate log-likelihood (`configs/sib200-7shot-v1/`) |
+| **LumiOpen `lm-evaluation-harness`** | `SIB-200` (`fao_Latn`) | 7-shot class-balanced native Faroese MCF (1 shuffled demo/topic from `train`, 5-prompt mean `p0`–`p4`), unnormalized candidate log-likelihood (`configs/sib200-7shot-v2/`; CF diagnostic included) |
 | **LumiOpen `lm-evaluation-harness`** | `GSM-Symbolic` (`fao`, 100 original + 2,000 synthetic) | 8-shot native-reviewed Faroese CoT, greedy 1,024-token cap, strict-match (`configs/gsm-symbolic-cot-8shot-v2/`) |
 | **LumiOpen `lm-evaluation-harness`** | `FLORES-200` (EN→FO & FO→EN, 1,012 devtest) | 5-shot from `dev`, newline stop, 256-token cap, corpus chrF/BLEU/spBLEU/TER (`configs/flores200-reference-v1/`) |
 | **BOUQuET** (native publisher eval) | EN→FO `dev` (504 sentences, 120 paragraphs) | 5 fixed FLORES-train demos for base models, native sentence-mean chrF++ |

@@ -2,40 +2,40 @@
 
 ![Faroese CPT overview](../figures/faroese-cpt-overview.png)
 
-This snapshot summarizes our current base-model and continued-pretraining (CPT) evaluation suite (`base-cpt-suite-v2`, using native-speaker-reviewed Faroese 8-shot GSM-Symbolic prompts in `gsm-symbolic-cot-8shot-v2`) across open base models, Prelude 9B HPLT4 CPT runs, translation specialists, and one large instruction-tuned reference model. Machine-readable aggregate scores are in [`results/base-cpt-scores-v2-20261208.json`](../results/base-cpt-scores-v2-20261208.json) (with per-model `v1` → `v2` GSM comparison in [`results/gsm-symbolic-cot-8shot-v2-20261208.json`](../results/gsm-symbolic-cot-8shot-v2-20261208.json); the historical `v1` snapshot remains archived at [`results/base-cpt-scores-20261208.json`](../results/base-cpt-scores-20261208.json)).
+This snapshot summarizes our current base-model and continued-pretraining (CPT) evaluation suite (`base-cpt-suite-v3`, using native-Faroese 5-prompt `sib200-7shot-v2` MCF and native-speaker-reviewed 8-shot `gsm-symbolic-cot-8shot-v2`) across open base models, Prelude 9B HPLT4 CPT runs, translation specialists, and one large instruction-tuned reference model. Machine-readable aggregate scores are in [`results/base-cpt-scores-v3-20261208.json`](../results/base-cpt-scores-v3-20261208.json) (with per-model `v1` → `v2` comparisons in [`results/sib200-7shot-v2-20261208.json`](../results/sib200-7shot-v2-20261208.json) and [`results/gsm-symbolic-cot-8shot-v2-20261208.json`](../results/gsm-symbolic-cot-8shot-v2-20261208.json); historical `v1`/`v2` snapshots remain archived in `results/`).
 
 ## Key takeaways
 
-- **Conservative LRs (`1e-5` and `3e-5`, 1–3 Faroese epochs) deliver the strongest overall balance** on Prelude 9B: the 8-task language-understanding average rises from **60.7** (base) to **72.4–73.3**, FLORES EN→FO **chrF** rises from **32.2** to **52.1–54.0** (matching or slightly edging adapted NLLB 1.3B at 53.6), BOUQuET paragraph chrF++ rises from **30.3** to **50.6–51.8**, and native-reviewed 8-shot Faroese GSM-Symbolic (`v2`) improves from **67.0% / 54.2%** to **80.0% / 75.3%** (`1e-5`, 3 epochs).
+- **Conservative LRs (`1e-5` and `3e-5`, 1–3 Faroese epochs) deliver the strongest overall balance** on Prelude 9B: the 8-task language-understanding average rises from **60.7** (base) to **71.6–72.4**, FLORES EN→FO **chrF** rises from **32.2** to **52.1–54.0** (matching or slightly edging adapted NLLB 1.3B at 53.6), BOUQuET paragraph chrF++ rises from **30.3** to **50.6–51.8**, and native-reviewed 8-shot Faroese GSM-Symbolic (`v2`) improves from **67.0% / 54.2%** to **80.0% / 75.3%** (`1e-5`, 3 epochs).
 - **Higher LRs (`1e-4`, `3e-4`) show classic CPT tradeoffs:** Faroese BPB and MultiBLiMP still improve sharply, but semantic relations, metaphors, SIB-200, and GSM-Symbolic degrade relative to `1e-5` / `3e-5`.
 - **Next corpus comparison:** We are now running a combined-corpus CPT experiment using the merged `V4ldeLund/OpenEuroLLM-faroese` pretraining dataset; see [`docs/cpt-experiments.md`](cpt-experiments.md).
 - **All point estimates should be interpreted cautiously:** several public Faroese benchmarks are small (FoSent 40, Metaphors 35, PIQA 100–103, SIB-200 204, GSM original 100), and training runs use a single seed (`4242`).
 
 ## 1. Language understanding & reasoning (8-task average)
 
-The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), FoQA (F1), Semantic Relations (MCC×100), Metaphors (MCC×100), MultiBLiMP (raw acc %), PIQA parallel (byte-norm acc %), PIQA nonparallel (byte-norm acc %), and SIB-200 7-shot (raw acc %). It requires all 8 scores.
+The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), FoQA (F1), Semantic Relations (MCC×100), Metaphors (MCC×100), MultiBLiMP (raw acc %), PIQA parallel (byte-norm acc %), PIQA nonparallel (byte-norm acc %), and SIB-200 7-shot MCF (`sib200-7shot-v2`, 5-prompt mean unnormalized acc %). It requires all 8 scores.
 
-| Model | 8-task Avg | FoSent (MCC) | FoQA (F1) | SemRel (MCC) | Metaphor (MCC) | MultiBLiMP | PIQA par | PIQA nonpar | SIB-200 7-shot |
+| Model | 8-task Avg | FoSent (MCC) | FoQA (F1) | SemRel (MCC) | Metaphor (MCC) | MultiBLiMP | PIQA par | PIQA nonpar | SIB-200 7-shot (v2) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Prelude pre-context base · 9B | **60.72** | 40.0 | 75.1 | 50.4 | 63.5 | 80.2 | 21.4 | 65.0 | 85.3 |
-| Prelude base · 9B | **61.69** | 49.7 | 74.2 | 47.6 | 62.1 | 81.5 | 20.4 | 64.0 | 86.3 |
-| Prelude CPT · LR 1e-5 | **72.59** | 52.3 | 75.1 | 80.6 | 77.1 | 97.8 | 26.2 | 77.0 | 85.8 |
-| Prelude CPT · LR 1e-5 · 2 passes | **73.13** | 51.7 | 75.2 | 78.9 | 81.3 | 98.3 | 28.2 | 80.0 | 85.8 |
-| Prelude CPT · LR 1e-5 · 3 passes | **73.25** | 52.5 | 76.9 | 76.4 | 79.1 | 97.4 | 29.1 | 78.0 | 87.7 |
-| Prelude CPT · LR 3e-5 | **72.41** | 52.9 | 76.1 | 83.2 | 70.2 | 99.1 | 31.1 | 78.0 | 85.8 |
-| Prelude CPT · LR 3e-5 · 2 passes | **72.39** | 51.5 | 75.1 | 84.2 | 77.3 | 99.6 | 30.1 | 79.0 | 80.4 |
-| Prelude CPT · LR 3e-5 · 3 passes | **72.80** | 49.4 | 75.2 | 82.6 | 74.4 | 99.6 | 31.1 | 81.0 | 87.3 |
-| Prelude CPT · LR 1e-4 | **68.96** | 56.3 | 74.3 | 67.7 | 57.5 | 100.0 | 30.1 | 80.0 | 80.9 |
-| Prelude CPT · LR 1e-4 · 2 passes | **63.81** | 49.4 | 67.9 | 59.1 | 51.9 | 99.6 | 30.1 | 81.0 | 74.5 |
-| Prelude CPT · LR 1e-4 · 3 passes | **62.65** | 46.6 | 68.1 | 58.5 | 54.0 | 97.4 | 27.2 | 77.0 | 70.6 |
-| Prelude CPT · LR 3e-4 | **47.23** | 33.3 | 64.1 | 10.0 | 6.3 | 98.3 | 24.3 | 73.0 | 70.6 |
-| Prelude CPT · LR 1e-4 · pre-context parent | **68.04** | 50.0 | 72.7 | 67.3 | 61.9 | 99.1 | 31.1 | 73.0 | 83.3 |
-| Apertus · 8B | **57.33** | 50.8 | 75.3 | 18.5 | 51.3 | 87.1 | 21.4 | 67.0 | 79.4 |
-| EuroLLM · 9B | **46.08** | 25.2 | 69.3 | 18.6 | 15.1 | 74.1 | 26.2 | 65.0 | 75.0 |
-| Gemma 4 · 12B | **68.89** | 58.7 | 79.4 | 65.6 | 61.1 | 90.1 | 31.1 | 75.0 | 85.3 |
-| Qwen3.5 Base · 9B | **62.79** | 47.7 | 80.3 | 45.2 | 61.6 | 79.3 | 25.2 | 64.0 | 87.3 |
+| Prelude pre-context base · 9B | **60.11** | 40.0 | 75.1 | 50.4 | 63.5 | 80.2 | 24.3 | 67.0 | 80.4 |
+| Prelude base · 9B | **60.69** | 49.7 | 74.2 | 47.6 | 62.1 | 81.5 | 25.2 | 67.0 | 78.2 |
+| Prelude CPT · LR 1e-5 | **71.93** | 52.3 | 75.1 | 80.6 | 77.1 | 97.8 | 33.0 | 79.0 | 80.5 |
+| Prelude CPT · LR 1e-5 · 2 passes | **72.40** | 51.7 | 75.2 | 78.9 | 81.3 | 98.3 | 33.0 | 81.0 | 79.9 |
+| Prelude CPT · LR 1e-5 · 3 passes | **72.32** | 52.5 | 76.9 | 76.4 | 79.1 | 97.4 | 33.0 | 83.0 | 80.3 |
+| Prelude CPT · LR 3e-5 | **71.55** | 52.9 | 76.1 | 83.2 | 70.2 | 99.1 | 34.0 | 78.0 | 78.9 |
+| Prelude CPT · LR 3e-5 · 2 passes | **72.41** | 51.5 | 75.1 | 84.2 | 77.3 | 99.6 | 32.0 | 79.0 | 80.6 |
+| Prelude CPT · LR 3e-5 · 3 passes | **71.99** | 49.4 | 75.2 | 82.6 | 74.4 | 99.6 | 33.0 | 81.0 | 80.8 |
+| Prelude CPT · LR 1e-4 | **68.25** | 56.3 | 74.3 | 67.7 | 57.5 | 100.0 | 35.9 | 79.0 | 75.2 |
+| Prelude CPT · LR 1e-4 · 2 passes | **63.49** | 49.4 | 67.9 | 59.1 | 51.9 | 99.6 | 30.1 | 78.0 | 72.0 |
+| Prelude CPT · LR 1e-4 · 3 passes | **62.87** | 46.6 | 68.1 | 58.5 | 54.0 | 97.4 | 31.1 | 75.0 | 72.4 |
+| Prelude CPT · LR 3e-4 | **46.50** | 33.3 | 64.1 | 10.0 | 6.3 | 98.3 | 26.2 | 69.0 | 64.7 |
+| Prelude CPT · LR 1e-4 · pre-context parent | **67.32** | 50.0 | 72.7 | 67.3 | 61.9 | 99.1 | 33.0 | 77.0 | 77.5 |
+| Apertus · 8B | **57.55** | 50.8 | 75.3 | 18.5 | 51.3 | 87.1 | 26.2 | 70.0 | 81.2 |
+| EuroLLM · 9B | **42.75** | 25.2 | 69.3 | 18.6 | 15.1 | 74.1 | 23.3 | 68.0 | 48.3 |
+| Gemma 4 · 12B | **69.06** | 58.7 | 79.4 | 65.6 | 61.1 | 90.1 | 37.9 | 73.0 | 86.7 |
+| Qwen3.5 Base · 9B | **62.47** | 47.7 | 80.3 | 45.2 | 61.6 | 79.3 | 35.9 | 65.0 | 84.7 |
 | DeepSeek V4.1 Flash 1017 · chat | — | 81.9 | 84.0 | 76.3 | 92.0 | — | — | — | — |
-| GPT-SW3 Faroese CPT LoRA · 1.3B | **28.25** | 24.2 | 13.2 | -0.9 | -2.3 | 99.1 | 21.4 | 61.0 | 7.4 |
+| GPT-SW3 Faroese CPT LoRA · 1.3B | **29.22** | 24.2 | 13.2 | -0.9 | -2.3 | 99.1 | 24.3 | 61.0 | 15.1 |
 
 ## 2. Translation, math reasoning & language modeling (BPB ↓)
 

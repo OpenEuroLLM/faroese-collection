@@ -1,0 +1,93 @@
+{
+  "id": "sib200-7shot-v2",
+  "style": "mcf",
+  "description": "Canonical 7-shot class-balanced native Faroese SIB-200 MCF (5-prompt mean p0..p4).",
+  "framework": "LumiOpen lm-evaluation-harness",
+  "framework_revision": "ae57daf4afdf10aa4f174c87f7d70b02682aae51",
+  "num_fewshot": 7,
+  "apply_chat_template": false,
+  "inference": "native multiple-choice unnormalized candidate log-likelihood",
+  "seed": 4242,
+  "vllm_backend_seed": 1234,
+  "aggregation": "Unweighted arithmetic mean of acc,none across p0..p4",
+  "task_files": {
+    "tasks/utils.py": "dd90ef3a10e375960d217d284ea59914ed2f6dad4791aeb0b70254627ee51c87",
+    "tasks/_sib200_fao_v2_base.yaml": "6aeff72e265be72aa2ef81ea24bf9d8aca86a7aec6da08484bd4d13784181d44",
+    "tasks/sib200_fao_Latn_7shot_mcf_p0.yaml": "91e102ac53943cddef0eda3f6917670f483fde4a949223998497899e8b795831",
+    "tasks/sib200_fao_Latn_7shot_mcf_p1.yaml": "c7b82123d26a23b182ee0c93c92e7486e4e98efcefa32f378dcfc95d63da17e8",
+    "tasks/sib200_fao_Latn_7shot_mcf_p2.yaml": "04b845052a520389ca293d4d907583533ddb5e46e821952b001bb555815192db",
+    "tasks/sib200_fao_Latn_7shot_mcf_p3.yaml": "c875cf0865d537669df72f83057de7d6abeecfdb76e1c097457f4c77a396fce9",
+    "tasks/sib200_fao_Latn_7shot_mcf_p4.yaml": "90a69fce458c00612940a7f4db243c34a61380ef284173872f970f305d893b50"
+  },
+  "tasks": [
+    {
+      "task": "sib200_fao_Latn_7shot_mcf_p0",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "metrics": [
+        "acc,none",
+        "macro_f1,none",
+        "weighted_f1,none"
+      ]
+    },
+    {
+      "task": "sib200_fao_Latn_7shot_mcf_p1",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "metrics": [
+        "acc,none",
+        "macro_f1,none",
+        "weighted_f1,none"
+      ]
+    },
+    {
+      "task": "sib200_fao_Latn_7shot_mcf_p2",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "metrics": [
+        "acc,none",
+        "macro_f1,none",
+        "weighted_f1,none"
+      ]
+    },
+    {
+      "task": "sib200_fao_Latn_7shot_mcf_p3",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "metrics": [
+        "acc,none",
+        "macro_f1,none",
+        "weighted_f1,none"
+      ]
+    },
+    {
+      "task": "sib200_fao_Latn_7shot_mcf_p4",
+      "dataset": "Davlan/sib200",
+      "dataset_name": "fao_Latn",
+      "dataset_revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+      "split": "test",
+      "documents": 204,
+      "metrics": [
+        "acc,none",
+        "macro_f1,none",
+        "weighted_f1,none"
+      ]
+    }
+  ],
+  "limitations": [
+    "Supersedes sib200-7shot-v1 (English labels, 1 prompt) with 7-shot class-balanced native Faroese prompts averaged over p0..p4; never mix v1 and v2 scores.",
+    "MCF is the canonical default (lowest seed SD 0.99 pp, highest FoQA rho +0.94, strictly monotonic Prelude LR 3e-5 curve); CF is shipped alongside as a weak-model diagnostic where fixed-order label lists introduce positional bias."
+  ]
+}

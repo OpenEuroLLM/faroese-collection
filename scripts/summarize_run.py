@@ -72,7 +72,19 @@ def extract_task_score(root: Path, spec: dict, caches: dict) -> dict:
         if stage == "gsm" and (root / proto / "CTX").exists():
             return {"status": "context", "protocol": proto}
         res = caches[stage]
-        if task in res and metric in res[task]:
+        subtasks = spec.get("subtasks")
+        if subtasks:
+            if all(st in res and metric in res[st] for st in subtasks):
+                vals = [float(res[st][metric]) * scale for st in subtasks]
+                raw_val = sum(vals) / len(vals)
+                for sm in spec.get("secondary_metrics", []):
+                    if all(sm in res[st] for st in subtasks):
+                        svals = [float(res[st][sm]) * scale for st in subtasks]
+                        secondary[sm] = round(sum(svals) / len(svals), 4)
+                secondary["per_prompt"] = {
+                    st: round(float(res[st][metric]) * scale, 4) for st in subtasks
+                }
+        elif task in res and metric in res[task]:
             raw_val = float(res[task][metric]) * scale
             for sm in spec.get("secondary_metrics", []):
                 if sm in res[task]:
@@ -118,7 +130,7 @@ def main() -> None:
     p.add_argument(
         "--suite",
         type=Path,
-        default=repo_root / "configs" / "base-cpt-suite-v2.json",
+        default=repo_root / "configs" / "base-cpt-suite-v3.json",
     )
     p.add_argument("--model-id", default=None)
     p.add_argument("--label", default=None)
@@ -128,6 +140,10 @@ def main() -> None:
     suite = json.loads(args.suite.read_text())
     root = args.output_dir
 
+    sib_proto = next(
+        (t["protocol"] for t in suite["tasks"] if t["stage"] == "sib200"),
+        "sib200-7shot-v2",
+    )
     gsm_proto = next(
         (t["protocol"] for t in suite["tasks"] if t["stage"] == "gsm"),
         "gsm-symbolic-cot-8shot-v2",
@@ -136,7 +152,7 @@ def main() -> None:
     caches = {
         "euroeval": latest_euroeval_results(root / "euroeval-fork-v5-rstrip"),
         "public": latest_lmeval_results(root / "public-harness-v2"),
-        "sib200": latest_lmeval_results(root / "sib200-7shot-v1"),
+        "sib200": latest_lmeval_results(root / sib_proto),
         "flores": latest_lmeval_results(root / "flores200-reference-v1"),
         "gsm": latest_lmeval_results(root / gsm_proto),
         "bouquet": json.loads(bq_file.read_text()).get("subsets", {}) if bq_file.exists() else {},
