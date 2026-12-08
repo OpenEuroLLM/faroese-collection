@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "suite": "configs/base-cpt-suite-v3.json",
+  "title": "Faroese Base & CPT Evaluation Overview — Standardized Single-Metric View",
+  "snapshot_label": "2026-12-08",
+  "sources": [
+    "results/base-cpt-scores-v3-20261208.json",
+    "results/runs/*.json"
+  ],
+  "companion_diagnostics": {
+    "sib200_v2": "results/sib200-7shot-v2-20261208.json",
+    "gsm_v2": "results/gsm-symbolic-cot-8shot-v2-20261208.json"
+  },
+  "exclude_labels": [],
+  "highlight_labels": [
+    "Prelude base · 9B",
+    "Prelude CPT · LR 1e-5 · 3 passes",
+    "Prelude CPT · LR 3e-5 · 3 passes",
+    "Gemma 4 · 12B",
+    "DeepSeek V4.1 Flash 1017 · chat"
+  ],
+  "outputs": {
+    "figure": "figures/faroese-cpt-overview.png",
+    "results_markdown": "docs/results.md",
+    "reference_markdown": "docs/results-reference.md",
+    "merged_json": "results/current-view.json"
+  }
+}

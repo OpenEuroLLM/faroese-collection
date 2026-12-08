@@ -2,7 +2,7 @@
 
 ![Faroese CPT overview](../figures/faroese-cpt-overview.png)
 
-This snapshot summarizes our current base-model and continued-pretraining (CPT) evaluation suite (`base-cpt-suite-v3`, using native-Faroese 5-prompt `sib200-7shot-v2` MCF and native-speaker-reviewed 8-shot `gsm-symbolic-cot-8shot-v2`) across open base models, Prelude 9B HPLT4 CPT runs, translation specialists, and one large instruction-tuned reference model. Every table and chart enforces **one canonical primary metric per benchmark** (regenerate the chart directly from JSON via `python scripts/render_results.py`); all secondary diagnostics remain preserved in the machine-readable files: [`results/base-cpt-scores-v3-20261208.json`](../results/base-cpt-scores-v3-20261208.json) (plus per-model `v1` → `v2` comparisons in [`results/sib200-7shot-v2-20261208.json`](../results/sib200-7shot-v2-20261208.json) and [`results/gsm-symbolic-cot-8shot-v2-20261208.json`](../results/gsm-symbolic-cot-8shot-v2-20261208.json); historical `v1`/`v2` snapshots remain archived in `results/`).
+This snapshot summarizes our current base-model and continued-pretraining (CPT) evaluation suite (`base-cpt-suite-v3`, using native-Faroese 5-prompt `sib200-7shot-v2` MCF and native-speaker-reviewed 8-shot `gsm-symbolic-cot-8shot-v2`) across open base models, Prelude 9B HPLT4 CPT runs, translation specialists, and one large instruction-tuned reference model. Every table and chart enforces **one canonical primary metric per benchmark**, driven automatically from [`configs/results-view.json`](../configs/results-view.json) via `python scripts/render_results.py` (auto-run on push via GitHub Actions and locally via `scripts/install_hooks.sh`). Full secondary diagnostics, per-prompt breakdowns, and linked experiment cards are auto-generated in [`docs/results-reference.md`](results-reference.md) and [`results/current-view.json`](../results/current-view.json).
 
 ## Key takeaways
 
@@ -15,6 +15,7 @@ This snapshot summarizes our current base-model and continued-pretraining (CPT) 
 
 The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), FoQA (F1), Semantic Relations (MCC×100), Metaphors (MCC×100), MultiBLiMP (raw acc %), PIQA parallel (byte-norm acc %), PIQA nonparallel (byte-norm acc %), and SIB-200 7-shot MCF (`sib200-7shot-v2`, 5-prompt mean unnormalized acc %). It requires all 8 scores.
 
+<!-- AUTO-GENERATED:TABLE1:START -->
 | Model | 8-task Avg | FoSent (MCC) | FoQA (F1) | SemRel (MCC) | Metaphor (MCC) | MultiBLiMP | PIQA par | PIQA nonpar | SIB-200 7-shot (v2) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Prelude pre-context base · 9B | **60.11** | 40.0 | 75.1 | 50.4 | 63.5 | 80.2 | 24.3 | 67.0 | 80.4 |
@@ -36,6 +37,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Qwen3.5 Base · 9B | **62.47** | 47.7 | 80.3 | 45.2 | 61.6 | 79.3 | 35.9 | 65.0 | 84.7 |
 | DeepSeek V4.1 Flash 1017 · chat | — | 81.9 | 84.0 | 76.3 | 92.0 | — | — | — | — |
 | GPT-SW3 Faroese CPT LoRA · 1.3B | **29.22** | 24.2 | 13.2 | -0.9 | -2.3 | 99.1 | 24.3 | 61.0 | 15.1 |
+<!-- AUTO-GENERATED:TABLE1:END -->
 
 ## 2. Translation, math reasoning & language modeling (BPB ↓)
 
@@ -44,11 +46,12 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 - **GSM-Symbolic (`v2`):** strict-match accuracy (%) under the native-speaker-reviewed 8-shot Faroese CoT protocol (`gsm-symbolic-cot-8shot-v2`, 100 original / 2,000 synthetic; mean delta vs. draft `v1` across all 18 models is `+0.44` pp original / `-0.09` pp synthetic, preserving every ranking).
 - **BPB (lower is better):** FP32 UTF-8 bits-per-byte — directly comparable across different models and tokenizers.
 
+<!-- AUTO-GENERATED:TABLE2:START -->
 | Model | FLORES EN→FO (chrF) | FLORES FO→EN (chrF) | BOUQuET sent (chrF++) | BOUQuET para (chrF++) | GSM orig (v2) | GSM synth (v2) | FLORES BPB ↓ | HPLT4 BPB ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Prelude pre-context base · 9B | 32.8 | 54.5 | 29.4 | 30.0 | 65.0 | 57.9 | 2.495 | 1.583 |
 | Prelude base · 9B | 32.2 | 53.6 | 28.6 | 30.3 | 67.0 | 54.2 | 2.533 | 1.606 |
-| Prelude CPT · LR 1e-5 | 52.1 | 63.9 | 47.9 | 50.6 | 76.0 | 74.4 | 1.302 | 0.712 |
+| Prelude CPT · LR 1e-5 | 52.1 | 63.9 | 47.9 | 50.6 | 76.0 | 74.3 | 1.302 | 0.712 |
 | Prelude CPT · LR 1e-5 · 2 passes | 52.9 | 64.1 | 48.2 | 51.3 | 73.0 | 74.1 | 1.293 | 0.673 |
 | Prelude CPT · LR 1e-5 · 3 passes | 53.4 | 64.0 | 48.3 | 51.2 | 80.0 | 75.3 | 1.293 | 0.655 |
 | Prelude CPT · LR 3e-5 | 53.2 | 64.0 | 48.2 | 51.6 | 74.0 | 74.2 | 1.270 | 0.665 |
@@ -57,7 +60,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Prelude CPT · LR 1e-4 | 52.9 | 62.0 | 48.6 | 51.4 | 65.0 | 59.4 | 1.237 | 0.641 |
 | Prelude CPT · LR 1e-4 · 2 passes | 53.3 | 61.8 | 47.5 | 50.0 | 68.0 | 55.2 | 1.267 | 0.612 |
 | Prelude CPT · LR 1e-4 · 3 passes | 52.6 | 61.0 | 46.7 | 48.8 | 63.0 | 58.9 | 1.297 | 0.609 |
-| Prelude CPT · LR 3e-4 | 49.1 | 56.9 | 43.6 | 47.3 | 20.0 | 19.2 | 1.279 | 0.680 |
+| Prelude CPT · LR 3e-4 | 49.1 | 56.9 | 43.6 | 47.3 | 20.0 | 19.1 | 1.279 | 0.680 |
 | Prelude CPT · LR 1e-4 · pre-context parent | 53.2 | 62.6 | 47.6 | 51.6 | 68.0 | 59.2 | 1.243 | 0.641 |
 | Apertus · 8B | 44.7 | 62.2 | 40.9 | 43.4 | 42.0 | 36.9 | 1.616 | 0.984 |
 | EuroLLM · 9B | 25.5 | 49.1 | 22.5 | 21.5 | 24.0 | 16.5 | 2.646 | 1.847 |
@@ -68,6 +71,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | GPT-SW3 Faroese translation · 6.7B | 52.3 | — | 45.5 | 35.3 | — | — | — | — |
 | NLLB EN→FO adapted · 1.3B | 53.6 | — | 47.5 | 49.7 | — | — | — | — |
 | Tower-Plus · 9B | 47.5 | — | 42.7 | 46.5 | — | — | — | — |
+<!-- AUTO-GENERATED:TABLE2:END -->
 
 ## Protocol notes & caveats
 

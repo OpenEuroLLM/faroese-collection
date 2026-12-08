@@ -6,7 +6,7 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 
 - **[Datasets (`docs/datasets.md`)](docs/datasets.md)** — Pretraining (CPT), parallel, and language-ID corpora: sizes with explicit units, provenance, licenses, overlap caveats, and decontamination notes.
 - **[Evaluations (`docs/evaluations.md`)](docs/evaluations.md)** — Our selected 16-metric base/CPT evaluation suite, exact framework pins and settings, **which benchmarks we selected vs. deferred/excluded** (and why base-model vs. post-trained evaluation regimes differ).
-- **[Results (`docs/results.md`)](docs/results.md)** — Base-model baselines, Prelude 9B CPT learning-rate/epoch sweep, and translation-specialist scores ([machine-readable `base-cpt-suite-v3` snapshot](results/base-cpt-scores-v3-20261208.json)).
+- **[Results (`docs/results.md`)](docs/results.md)** — Standardized single-metric overview chart & tables ([consolidated view JSON](results/current-view.json), [expanded secondary-diagnostics reference](docs/results-reference.md)), driven automatically from [`configs/results-view.json`](configs/results-view.json).
 - **[CPT Experiments (`docs/cpt-experiments.md`)](docs/cpt-experiments.md)** — Human-first log of CPT runs (HPLT4 LR × epoch sweep and the upcoming `OpenEuroLLM-faroese` merged-corpus comparison) plus our lightweight [`experiments/`](experiments/_template.yaml) YAML run-card convention for future hyperparameter studies.
 - **[SFT Data & Post-Training Notes (`docs/sft-notes.md`)](docs/sft-notes.md)** — Survey of Faroese instruction datasets, human-answer-first mixing strategy, handling missing `<think>` traces, and post-training evaluation options.
 - **[Configs (`configs/`)](configs/)** — Canonical suite manifests (`base-cpt-suite-v3.json`, immutable `v1`/`v2`), exact `lm-evaluation-harness` task YAMLs (`public-harness-v2`, `sib200-7shot-v2`, `gsm-symbolic-cot-8shot-v2`, `flores200-reference-v1`), and zero-text BPB holdout indexes (`bpb-holdouts/`).
@@ -39,6 +39,14 @@ Useful environment overrides:
 - `HOLDOUT_JSONL=/path/to/documents.jsonl` — score pre-reconstructed `hplt4-fo-lm-v1` holdout BPB (or set `HPLT4_SHARDS_DIR=/path/to/fao_Latn` / `RECONSTRUCT_HPLT4=1` to reconstruct it automatically from [`configs/bpb-holdouts/hplt4-fo-lm-v1-index.json`](configs/bpb-holdouts/hplt4-fo-lm-v1-index.json))
 - `LANGUAGE_MODEL_ONLY=1` — for multimodal-backbone models (e.g., Qwen3.5, Gemma 4)
 - `EUROEVAL_BACKEND=api` — auto-launches a temporary local vLLM server if EuroEval runs in a separate CPU client venv (default: `vllm` in-process)
+
+### Adding a new model or checkpoint (automated chart & table refresh)
+
+1. Run `scripts/run_pretraining_eval.sh` — it writes a standardized `${OUTPUT_DIR}/summary.json`.
+2. Copy `${OUTPUT_DIR}/summary.json` into [`results/runs/<run-id>.json`](results/runs/README.md) and commit/push (every file matching `results/runs/*.json` is included automatically by [`configs/results-view.json`](configs/results-view.json)).
+3. **Automatic updates:**
+   - **GitHub Actions** ([`.github/workflows/render-results.yml`](.github/workflows/render-results.yml)) automatically validates and regenerates `figures/faroese-cpt-overview.png`, `docs/results.md`, `docs/results-reference.md`, and `results/current-view.json` on every push to `main`.
+   - **Optional local pre-commit hook:** run `bash scripts/install_hooks.sh` once to auto-refresh and stage those outputs locally on every commit.
 
 ## At a glance: selected base/CPT evaluation suite
 
