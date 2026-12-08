@@ -11,7 +11,7 @@ Mixing chat-first defaults into base-model evaluation confounds Faroese language
 
 ## Canonical Primary Metrics (Code-Enforced)
 
-The machine-readable suite manifest [`configs/base-cpt-suite-v2.json`](../configs/base-cpt-suite-v2.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (updating GSM-Symbolic to native-speaker-reviewed Faroese demonstrations in `gsm-symbolic-cot-8shot-v2`; [`configs/base-cpt-suite-v1.json`](../configs/base-cpt-suite-v1.json) and `gsm-symbolic-cot-8shot-v1` remain immutable for the December 2026 published baseline snapshot until all models are rerun under `v2`). Every experiment card in `experiments/` references its suite manifest directly.
+The machine-readable suite manifest [`configs/base-cpt-suite-v2.json`](../configs/base-cpt-suite-v2.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (using native-speaker-reviewed Faroese demonstrations in `gsm-symbolic-cot-8shot-v2`; [`configs/base-cpt-suite-v1.json`](../configs/base-cpt-suite-v1.json) and `gsm-symbolic-cot-8shot-v1` remain archived for provenance). Every experiment card in `experiments/` references its suite manifest directly.
 
 | Task | Primary Metric Key | Scale / Direction | Secondary Diagnostics | In 8-Task Avg? |
 |---|---|---|---|---|
@@ -95,7 +95,7 @@ python scripts/reconstruct_bpb_holdouts.py \
 
 3. **GSM-Symbolic 8-shot Faroese CoT in LumiOpen `lm-eval` (`gsm-symbolic-cot-8shot-v2`, superseding draft `v1`):**
    - The publisher’s Inspect AI task for `danish-foundation-models/multilingual-gsm-symbolic` is designed for chat/instruct models (0-shot `user: <instruction>\n`, `\boxed{}` output, no stop strings). In addition, Inspect’s `VLLMAPI(use_chat_template=False)` fallback template currently omits `{{ bos_token }}`, so BOS-requiring base models (Gemma 4 12B, EuroLLM 9B, Apertus 8B) ran without BOS and entered repetition loops (2–3% accuracy).
-   - Adapting upstream `lm-eval`’s `gsm8k-cot.yaml` format to Faroese (`Spurningur:/Svar:`, 8 Faroese CoT demos — now native-speaker-reviewed in `v2`, native BOS via `lm-eval --model vllm`, stop strings, and European/English thousands-separator normalization so `72.900` matches `72900` without touching decimals) restored Gemma 4 12B to **64.0% / 63.0%** and Apertus 8B to **41.0% / 36.6%** under `v1` while running all 2,100 items in 2–3 minutes per model. Note: `v1` results are kept separate from `v2` until the comparison cohort is rerun under `v2`.
+   - Adapting upstream `lm-eval`’s `gsm8k-cot.yaml` format to Faroese (`Spurningur:/Svar:`, 8 native-speaker-reviewed Faroese CoT demos in `v2`, native BOS via `lm-eval --model vllm`, stop strings, and European/English thousands-separator normalization so `72.900` matches `72900` without touching decimals) restored Gemma 4 12B to **68.0% / 62.9%** and Apertus 8B to **42.0% / 36.9%** while running all 2,100 items in 2–3 minutes per model. All 18 comparison models have been rerun under `v2` (mean delta vs. draft `v1`: `+0.44` pp original / `-0.09` pp synthetic; full comparison in [`results/gsm-symbolic-cot-8shot-v2-20261208.json`](../results/gsm-symbolic-cot-8shot-v2-20261208.json)).
 
 ---
 

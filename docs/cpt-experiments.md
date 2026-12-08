@@ -16,21 +16,21 @@ Human-readable log of our Faroese CPT experiments on **Prelude 9B** (`openeuroll
 
 ### Summary results (snapshot: 2026-12-08)
 
-Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-cpt-scores-20261208.json`](../results/base-cpt-scores-20261208.json).
+Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-cpt-scores-v2-20261208.json`](../results/base-cpt-scores-v2-20261208.json) (GSM-Symbolic columns below use native-reviewed `gsm-symbolic-cot-8shot-v2`).
 
-| Run | Peak LR | FO Epochs | Total Tokens | 8-task Avg | FLORES EN→FO | BOUQuET para | GSM orig / synth | FLORES BPB ↓ | HPLT4 BPB ↓ |
+| Run | Peak LR | FO Epochs | Total Tokens | 8-task Avg | FLORES EN→FO | BOUQuET para | GSM orig / synth (v2) | FLORES BPB ↓ | HPLT4 BPB ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Prelude base (0 CPT) | — | 0 | 0 | 60.72 | 32.2 | 30.3 | 66.0 / 53.5 | 2.533 | 1.606 |
-| HPLT4 `1e-5` 1ep | 1e-5 | 1 | 0.65B | 72.59 | 52.1 | 50.6 | 76.0 / 74.6 | 1.302 | 0.712 |
-| HPLT4 `1e-5` 2ep | 1e-5 | 2 | 1.30B | 73.68 | 52.9 | 51.3 | 75.0 / 74.0 | 1.293 | 0.673 |
-| **HPLT4 `1e-5` 3ep** | **1e-5** | **3** | **1.95B** | **73.41** | **53.4** | **51.2** | **81.0 / 75.8** | **1.293** | **0.655** |
-| HPLT4 `3e-5` 1ep | 3e-5 | 1 | 0.65B | 72.41 | 53.2 | 51.6 | 73.0 / 74.1 | 1.270 | 0.665 |
-| HPLT4 `3e-5` 2ep | 3e-5 | 2 | 1.30B | 72.90 | 53.6 | 51.7 | 75.0 / 73.2 | 1.277 | 0.630 |
-| **HPLT4 `3e-5` 3ep** | **3e-5** | **3** | **1.95B** | **73.75** | **54.0** | **51.8** | **74.0 / 73.0** | **1.290** | **0.619** |
-| HPLT4 `1e-4` 1ep | 1e-4 | 1 | 0.65B | 68.34 | 52.9 | 51.4 | 63.0 / 58.2 | 1.237 | 0.641 |
-| HPLT4 `1e-4` 2ep | 1e-4 | 2 | 1.30B | 64.19 | 53.3 | 50.0 | 66.0 / 56.9 | 1.267 | 0.612 |
-| HPLT4 `1e-4` 3ep | 1e-4 | 3 | 1.95B | 62.55 | 52.6 | 48.8 | 62.0 / 59.2 | 1.297 | 0.609 |
-| HPLT4 `3e-4` 1ep | 3e-4 | 1 | 0.65B | 47.45 | 49.1 | 47.3 | 20.0 / 19.0 | 1.279 | 0.680 |
+| Prelude base (0 CPT) | — | 0 | 0 | 61.69 | 32.2 | 30.3 | 67.0 / 54.2 | 2.533 | 1.606 |
+| HPLT4 `1e-5` 1ep | 1e-5 | 1 | 0.65B | 72.59 | 52.1 | 50.6 | 76.0 / 74.4 | 1.302 | 0.712 |
+| HPLT4 `1e-5` 2ep | 1e-5 | 2 | 1.30B | 73.13 | 52.9 | 51.3 | 73.0 / 74.1 | 1.293 | 0.673 |
+| **HPLT4 `1e-5` 3ep** | **1e-5** | **3** | **1.95B** | **73.25** | **53.4** | **51.2** | **80.0 / 75.3** | **1.293** | **0.655** |
+| HPLT4 `3e-5` 1ep | 3e-5 | 1 | 0.65B | 72.41 | 53.2 | 51.6 | 74.0 / 74.2 | 1.270 | 0.665 |
+| HPLT4 `3e-5` 2ep | 3e-5 | 2 | 1.30B | 72.39 | 53.6 | 51.7 | 71.0 / 72.2 | 1.277 | 0.630 |
+| **HPLT4 `3e-5` 3ep** | **3e-5** | **3** | **1.95B** | **72.80** | **54.0** | **51.8** | **75.0 / 72.6** | **1.290** | **0.619** |
+| HPLT4 `1e-4` 1ep | 1e-4 | 1 | 0.65B | 68.96 | 52.9 | 51.4 | 65.0 / 59.4 | 1.237 | 0.641 |
+| HPLT4 `1e-4` 2ep | 1e-4 | 2 | 1.30B | 63.81 | 53.3 | 50.0 | 68.0 / 55.2 | 1.267 | 0.612 |
+| HPLT4 `1e-4` 3ep | 1e-4 | 3 | 1.95B | 62.65 | 52.6 | 48.8 | 63.0 / 58.9 | 1.297 | 0.609 |
+| HPLT4 `3e-4` 1ep | 3e-4 | 1 | 0.65B | 47.23 | 49.1 | 47.3 | 20.0 / 19.2 | 1.279 | 0.680 |
 
 **Early observations:**
 - `1e-5` and `3e-5` strongly outperform higher LRs across understanding, translation, and math reasoning; `1e-4` and `3e-4` lower FLORES/HPLT4 BPB early but erode semantic relations, metaphors, SIB-200, and GSM-Symbolic.
@@ -44,8 +44,8 @@ Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-
 
 | Run | Faroese Corpus | FO Tokens | Total Tokens | Updates | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | BOUQuET para | GSM orig / synth | HPLT4 BPB ↓ | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| HPLT4 `1e-5` 1ep *(control)* | HPLT v4.0 clean | 194.2M | 0.65B | 2,472 | 1e-5 | 72.59 | 52.1 | 50.6 | 76.0 / 74.6 | 0.712 | complete |
-| HPLT4 `1e-5` 3ep *(control)* | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 7,441 | 1e-5 | 73.41 | 53.4 | 51.2 | 81.0 / 75.8 | 0.655 | complete |
+| HPLT4 `1e-5` 1ep *(control)* | HPLT v4.0 clean | 194.2M | 0.65B | 2,472 | 1e-5 | 72.59 | 52.1 | 50.6 | 76.0 / 74.4 | 0.712 | complete |
+| HPLT4 `1e-5` 3ep *(control)* | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 7,441 | 1e-5 | 73.25 | 53.4 | 51.2 | 80.0 / 75.3 | 0.655 | complete |
 | **`OpenEuroLLM-faroese` matched** | `V4ldeLund/OpenEuroLLM-faroese` | 194.3M | 0.65B | 2,472 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
 | **`OpenEuroLLM-faroese` 1 epoch** | `V4ldeLund/OpenEuroLLM-faroese` | **492.6M** | **1.64B** | 6,265 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
 | **`OpenEuroLLM-faroese` 3 epochs** | `V4ldeLund/OpenEuroLLM-faroese` (×3) | **492.6M** | **~4.93B** | — | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | running |
@@ -62,7 +62,7 @@ To keep this repo human-first while still making future hyperparameter sweeps ea
    - `base_model` (model ID + pinned revision)
    - `data_mix` (exact corpora, splits, revisions, token counts, and ratios)
    - `training` (LR, schedule, batch size, context length, epochs/updates, seed)
-   - `eval_suite` (protocol IDs — e.g. `euroeval-fork-v5-rstrip`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`)
+   - `eval_suite` (protocol IDs — e.g. `euroeval-fork-v5-rstrip`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v2`, `flores200-reference-v1`)
    - `results` (key summary metrics + pointer to the full snapshot JSON in `results/`)
 2. **Add a row to the relevant table in this file** (`docs/cpt-experiments.md`) and update `docs/results.md` / `results/` when evaluations complete.
 3. **Never mix evaluation protocols silently:** if an eval protocol changes, bump its version ID in `eval_suite` rather than overwriting earlier numbers.

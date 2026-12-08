@@ -1,0 +1,2715 @@
+{
+  "snapshot_date": "2026-12-08T03:12:00.058479+00:00",
+  "top8_average_definition": "Average: equal-weight mean of the first score in each of 8 tasks (MCC × 100, F1 / accuracy %); descriptive, without chance correction. Requires all 8 scores.",
+  "top8_average_metrics": {
+    "fosent": "test_mcc",
+    "foqa": "test_f1",
+    "faroese-semantic-relations": "test_mcc",
+    "faroese-metaphorical-explanations": "test_mcc",
+    "multiblimp_fao": "acc,none",
+    "global_piqa_parallel_cloze_fao_latn": "acc_bytes,none",
+    "global_piqa_nonparallel_cloze_fao_latn": "acc_bytes,none",
+    "sib200_fao_Latn_7shot": "acc,none"
+  },
+  "columns": [
+    {
+      "task": "fosent",
+      "label": "FoSent",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC",
+      "family": "euroeval"
+    },
+    {
+      "task": "foqa",
+      "label": "FoQA",
+      "primary_metric": "test_f1",
+      "primary_metric_label": "F1",
+      "family": "euroeval"
+    },
+    {
+      "task": "faroese-semantic-relations",
+      "label": "Semantic relations",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC",
+      "family": "euroeval"
+    },
+    {
+      "task": "faroese-metaphorical-explanations",
+      "label": "Metaphor explanations",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC",
+      "family": "euroeval"
+    },
+    {
+      "task": "bouquet-sentence",
+      "label": "BOUQuET sentence",
+      "primary_metric": "chrfpp",
+      "primary_metric_label": "chrF++ β2",
+      "family": "bouquet"
+    },
+    {
+      "task": "bouquet-paragraph",
+      "label": "BOUQuET paragraph",
+      "primary_metric": "chrfpp",
+      "primary_metric_label": "chrF++ β2",
+      "family": "bouquet"
+    },
+    {
+      "task": "lm-bpb",
+      "label": "FLORES FO BPB ↓",
+      "primary_metric": "bits_per_utf8_byte",
+      "primary_metric_label": "bits / byte",
+      "family": "flores-lm"
+    },
+    {
+      "task": "reference_flores200_eng_Latn_fao_Latn",
+      "label": "FLORES-200 EN→FO",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "chrF",
+      "family": "flores-reference"
+    },
+    {
+      "task": "reference_flores200_fao_Latn_eng_Latn",
+      "label": "FLORES-200 FO→EN",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "chrF",
+      "family": "flores-reference"
+    },
+    {
+      "task": "global_piqa_parallel_cloze_fao_latn",
+      "label": "PIQA parallel",
+      "primary_metric": "acc_bytes,none",
+      "primary_metric_label": "byte acc",
+      "family": "public-harness"
+    },
+    {
+      "task": "global_piqa_nonparallel_cloze_fao_latn",
+      "label": "PIQA nonparallel",
+      "primary_metric": "acc_bytes,none",
+      "primary_metric_label": "byte acc",
+      "family": "public-harness"
+    },
+    {
+      "task": "sib200_fao_Latn_7shot",
+      "label": "SIB200 7-shot",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "accuracy",
+      "family": "public-harness"
+    },
+    {
+      "task": "multiblimp_fao",
+      "label": "MultiBLiMP",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "raw acc",
+      "family": "public-harness"
+    },
+    {
+      "task": "gsm_symbolic_fao_orig_cot",
+      "label": "GSM 8-shot original",
+      "primary_metric": "exact_match,strict-match",
+      "primary_metric_label": "strict accuracy",
+      "family": "gsm-cot"
+    },
+    {
+      "task": "gsm_symbolic_fao_synth_cot",
+      "label": "GSM 8-shot synthetic",
+      "primary_metric": "exact_match,strict-match",
+      "primary_metric_label": "strict accuracy",
+      "family": "gsm-cot"
+    },
+    {
+      "task": "holdout-hplt4-bpb",
+      "label": "HPLT4 FO holdout BPB ↓",
+      "primary_metric": "bits_per_utf8_byte",
+      "primary_metric_label": "bits / byte",
+      "family": "hplt4-lm"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Prelude pre-context base · 9B",
+      "model_id": "openeurollm/prelude-base",
+      "revision": "87fcd6ea1c131b38ae795661d49126f910ea5ff8",
+      "kind": "base",
+      "top8_average": 60.72,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 40.0286,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.1177,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 50.3537,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 63.5159,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 29.3779,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 30.0177,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 2.4947,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 32.8424,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 54.4836,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 21.3592,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 65.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 85.2941,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 80.1724,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 65.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 68.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 57.9,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 58.8
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.5825,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude base · 9B",
+      "model_id": "openeurollm/prelude-base",
+      "revision": "bc971693b7c3a0928d88aaac758aa56f9ff20b72",
+      "kind": "base",
+      "top8_average": 61.69,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 49.7173,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 74.1906,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 47.5547,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 62.1147,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 28.5643,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 30.3302,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 2.5328,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 32.2084,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.5768,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 20.3883,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 64.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 86.2745,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 81.4655,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 67.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 67.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 54.2,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 54.7
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.6062,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-5",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-step2472",
+      "revision": "96b68bf040772c5021487ba6d7760415e0ee2c1e",
+      "kind": "cpt",
+      "top8_average": 72.59,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 52.342,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.0732,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 80.5726,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 77.0995,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 47.9246,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 50.6401,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.3022,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 52.1039,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.9193,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 26.2136,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 77.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 85.7843,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 97.8448,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 76.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 77.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 74.35,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 74.55
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.7118,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-5 · 2 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-2epochs-step4949",
+      "revision": "d371a67c86190c0906b51521238caca0a7756e13",
+      "kind": "cpt",
+      "top8_average": 73.13,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 51.7169,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.1549,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 78.8716,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 81.2512,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.2212,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.3329,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2929,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 52.9023,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 64.1173,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 28.1553,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 80.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 85.7843,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 98.2759,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 73.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 74.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 74.1,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 74.4
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6731,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-5 · 3 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-3epochs-step7441",
+      "revision": "44a2d94c2cba47772a8b3f16bef75f806fea22ae",
+      "kind": "cpt",
+      "top8_average": 73.25,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 52.5447,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 76.8717,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 76.3925,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 79.0538,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.3406,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.2293,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2932,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.3524,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.9556,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 29.1262,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 78.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 87.7451,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 97.4138,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 80.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 80.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 75.3,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 75.4
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6553,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 3e-5",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-step2472",
+      "revision": "4194f81382f19471e8c40f54a0b34beed7b6bab9",
+      "kind": "cpt",
+      "top8_average": 72.41,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 52.8655,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 76.0655,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 83.1702,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 70.2423,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.2475,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.6404,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2699,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.2292,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.9704,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 31.068,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 78.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 85.7843,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.1379,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 74.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 75.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 74.15,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 74.3
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6654,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 3e-5 · 2 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-2epochs-step4949",
+      "revision": "b6acb561af8d47cb7a310d100d3613da868e81dc",
+      "kind": "cpt",
+      "top8_average": 72.39,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 51.4902,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.1154,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 84.2339,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 77.2502,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.2506,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.7085,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2774,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.5999,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.8955,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 30.0971,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 79.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 80.3922,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.569,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 71.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 72.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 72.2,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 72.6
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6296,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 3e-5 · 3 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-3epochs-step7441",
+      "revision": "120e7ca8468a00968f4dc5c603b0ead2901cdbe0",
+      "kind": "cpt",
+      "top8_average": 72.8,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 49.3856,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.2278,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 82.5755,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 74.3706,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 49.3909,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.8172,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2903,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 54.0488,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.5405,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 31.068,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 81.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 87.2549,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.569,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 75.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 75.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 72.6,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 72.6
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6186,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-4",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-step2472",
+      "revision": "007944586955b8f5f427a7e2cbd6d9d673a4dbf3",
+      "kind": "cpt",
+      "top8_average": 68.96,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 56.3219,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 74.3416,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 67.7086,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 57.4889,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.6063,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.3966,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2374,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 52.8699,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 62.0084,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 30.0971,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 80.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 80.8824,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 100.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 65.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 69.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 59.4,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 60.8
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6414,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-4 · 2 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-2epochs-step4949",
+      "revision": "5195a88bd45419d9d8c4d3f25c36a681f4b3e1b6",
+      "kind": "cpt",
+      "top8_average": 63.81,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 49.4043,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 67.9277,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 59.0539,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 51.9311,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 47.4947,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 49.9605,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2673,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.3137,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 61.8044,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 30.0971,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 81.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 74.5098,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.569,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 68.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 69.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 55.25,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 57.1
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6124,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-4 · 3 passes",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-3epochs-step7441",
+      "revision": "5f85dfe932bdbb47a88e348fb1f842a7864486d8",
+      "kind": "cpt",
+      "top8_average": 62.65,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 46.6208,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 68.0625,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 58.5063,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 53.9517,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 46.6543,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.7739,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.297,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 52.6128,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 61.0066,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 27.1845,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 77.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 70.5882,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 97.4138,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 63.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 63.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 58.85,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 59.4
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6087,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 3e-4",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-4-step2472",
+      "revision": "0bc9ffa949c63ebd870517e7070c23753018cc87",
+      "kind": "cpt",
+      "top8_average": 47.23,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 33.2948,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 64.1285,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 10.0201,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 6.3301,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 43.5722,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 47.2742,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2786,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 49.0821,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 56.885,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 24.2718,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 73.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 70.5882,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 98.2759,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 20.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 28.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 19.15,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 25.9
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6802,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Prelude CPT · LR 1e-4 · pre-context parent",
+      "model_id": "local/prelude-cpt-hplt4-30-flag-70-precontext-lr-1e-4-step2472",
+      "revision": "79e389153589e2bcbcc8fa8f5e9473de5510cc2a",
+      "kind": "cpt",
+      "top8_average": 68.04,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 49.997,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 72.6702,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 67.3231,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 61.8505,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 47.5532,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 51.6009,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.243,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.1879,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 62.5751,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 31.068,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 73.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 83.3333,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.1379,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 68.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 68.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 59.2,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 60.9
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.6414,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Apertus · 8B",
+      "model_id": "swiss-ai/Apertus-8B-2509",
+      "revision": "3162c99675aa588097cecd4a24b9aa1f712af477",
+      "kind": "base",
+      "top8_average": 57.33,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 50.7972,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 75.3198,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 18.5387,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 51.2529,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 40.9418,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 43.4088,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.6159,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 44.6738,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 62.2195,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 21.3592,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 67.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 79.4118,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 87.069,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 42.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 43.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 36.9,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 37.05
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 0.9841,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "EuroLLM · 9B",
+      "model_id": "utter-project/EuroLLM-9B-2512",
+      "revision": "5ddcdab97afabe087813d70322c949c993a3f4c7",
+      "kind": "base",
+      "top8_average": 46.08,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 25.1947,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 69.3279,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 18.6099,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 15.0989,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 22.4636,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 21.543,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 2.6463,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 25.4958,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 49.1334,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 26.2136,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 65.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 75.0,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 74.1379,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 24.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 24.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 16.5,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 16.75
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.847,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Gemma 4 · 12B",
+      "model_id": "google/gemma-4-12B",
+      "revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+      "kind": "base",
+      "top8_average": 68.89,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 58.7269,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 79.394,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 65.6239,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 61.1267,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 39.2659,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 41.5378,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.8515,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 43.9403,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 63.704,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 31.068,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 75.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 85.2941,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 90.0862,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 68.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 68.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 62.9,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 63.05
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.1729,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "Qwen3.5 Base · 9B",
+      "model_id": "Qwen/Qwen3.5-9B-Base",
+      "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+      "kind": "base",
+      "top8_average": 62.79,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 47.7371,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 80.2885,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 45.1623,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 61.6198,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 37.414,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 40.068,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 2.5772,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 40.3314,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 61.2267,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 25.2427,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 64.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 87.2549,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 79.3103,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 75.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 75.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 69.9,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 69.95
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.2791,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "DeepSeek V4.1 Flash 1017 · chat",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "kind": "instruction-tuned",
+      "top8_average": null,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 81.8581,
+          "lower_is_better": false,
+          "profile": "CI"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 83.9539,
+          "lower_is_better": false,
+          "profile": "CI"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 76.3054,
+          "lower_is_better": false,
+          "profile": "CI"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 92.0007,
+          "lower_is_better": false,
+          "profile": "CI"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 45.1585,
+          "lower_is_better": false,
+          "profile": "BC"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 48.8264,
+          "lower_is_better": false,
+          "profile": "BC"
+        },
+        "lm-bpb": {
+          "status": "missing"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 50.5458,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 65.6781,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "missing"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "missing"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "missing"
+        },
+        "multiblimp_fao": {
+          "status": "missing"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 87.0,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 87.0
+          }
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "complete",
+          "metric": "exact_match,strict-match",
+          "value": 83.75,
+          "lower_is_better": false,
+          "protocol": "gsm-symbolic-cot-8shot-v2",
+          "secondary": {
+            "exact_match,flexible-extract": 83.75
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "label": "GPT-SW3 Faroese CPT LoRA · 1.3B",
+      "model_id": "barbaroo/gptsw3_lora_fo_1.3b",
+      "revision": "eac75b038b6e1450714df557b09cd5843c857efb",
+      "kind": "adapter",
+      "top8_average": 28.25,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 24.1678,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 13.2463,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-semantic-relations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": -0.9471,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": -2.251,
+          "lower_is_better": false,
+          "profile": "CPT5"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 32.9367,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 20.856,
+          "lower_is_better": false,
+          "profile": "B5"
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.4297,
+          "lower_is_better": true,
+          "profile": "LM"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 37.481,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.5656,
+          "lower_is_better": false,
+          "profile": "FR"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 21.3592,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 61.0,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 7.3529,
+          "lower_is_better": false,
+          "profile": "H7"
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 99.1379,
+          "lower_is_better": false,
+          "profile": "H"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "context"
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "context"
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "bits_per_utf8_byte",
+          "value": 1.0999,
+          "lower_is_better": true,
+          "profile": "HL"
+        }
+      }
+    },
+    {
+      "label": "GPT-SW3 Faroese translation · 6.7B",
+      "model_id": "barbaroo/gptsw3-6.7B-translation-en-fo",
+      "revision": "b4e33e50254e815c05a406582e94d7d26a6fd472",
+      "kind": "translation-finetune",
+      "top8_average": null,
+      "scores": {
+        "fosent": {
+          "status": "na"
+        },
+        "foqa": {
+          "status": "na"
+        },
+        "faroese-semantic-relations": {
+          "status": "na"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "na"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 45.5154,
+          "lower_is_better": false,
+          "profile": "A"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 35.3099,
+          "lower_is_better": false,
+          "profile": "A"
+        },
+        "lm-bpb": {
+          "status": "na"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 52.3022,
+          "lower_is_better": false,
+          "profile": "FRA"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "na"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "na"
+        },
+        "multiblimp_fao": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "na"
+        },
+        "holdout-hplt4-bpb": {
+          "status": "na"
+        }
+      }
+    },
+    {
+      "label": "NLLB EN→FO adapted · 1.3B",
+      "model_id": "barbaroo/nllb_200_1.3B_en_fo",
+      "revision": "330e660efdd4042b939c2cc64ae1c4f0b321ea8d",
+      "kind": "translation-finetune",
+      "top8_average": null,
+      "scores": {
+        "fosent": {
+          "status": "na"
+        },
+        "foqa": {
+          "status": "na"
+        },
+        "faroese-semantic-relations": {
+          "status": "na"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "na"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 47.4659,
+          "lower_is_better": false,
+          "profile": "N1"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 49.6968,
+          "lower_is_better": false,
+          "profile": "N1"
+        },
+        "lm-bpb": {
+          "status": "na"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 53.5756,
+          "lower_is_better": false,
+          "profile": "FRN"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "na"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "na"
+        },
+        "multiblimp_fao": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "na"
+        },
+        "holdout-hplt4-bpb": {
+          "status": "na"
+        }
+      }
+    },
+    {
+      "label": "Tower-Plus · 9B",
+      "model_id": "Unbabel/Tower-Plus-9B",
+      "revision": "c59d17c5bbf5eb6d9f0f8ba67e0ee76b4b106ecc",
+      "kind": "instruction-tuned",
+      "top8_average": null,
+      "scores": {
+        "fosent": {
+          "status": "na"
+        },
+        "foqa": {
+          "status": "na"
+        },
+        "faroese-semantic-relations": {
+          "status": "na"
+        },
+        "faroese-metaphorical-explanations": {
+          "status": "na"
+        },
+        "bouquet-sentence": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 42.7441,
+          "lower_is_better": false,
+          "profile": "CT"
+        },
+        "bouquet-paragraph": {
+          "status": "complete",
+          "metric": "chrfpp",
+          "value": 46.476,
+          "lower_is_better": false,
+          "profile": "CT"
+        },
+        "lm-bpb": {
+          "status": "na"
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 47.5491,
+          "lower_is_better": false,
+          "profile": "FRT"
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "na"
+        },
+        "global_piqa_parallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "na"
+        },
+        "sib200_fao_Latn_7shot": {
+          "status": "na"
+        },
+        "multiblimp_fao": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_orig_cot": {
+          "status": "na"
+        },
+        "gsm_symbolic_fao_synth_cot": {
+          "status": "na"
+        },
+        "holdout-hplt4-bpb": {
+          "status": "na"
+        }
+      }
+    }
+  ],
+  "suite_id": "base-cpt-suite-v2",
+  "gsm_protocol": "gsm-symbolic-cot-8shot-v2",
+  "updated_at": "2026-12-08T10:50:34.266888+00:00"
+}
