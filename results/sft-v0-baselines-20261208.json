@@ -459,6 +459,78 @@
       }
     },
     {
+      "label": "Prelude 9B SFT \u00b7 100% EN / 0% FO (17.1k ctrl)",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en100-ctrl-lr1e5",
+      "revision": "9f3de4e2c824",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 51.82,
+          "secondary": {
+            "instruction_strict": 61.98,
+            "instruction_loose": 63.69,
+            "prompt_loose": 53.65
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.84,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 78.49,
+          "secondary": {
+            "em": 61.02
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.5
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 2.21,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 77.8,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 98.8
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 26.74,
+          "secondary": {
+            "micro_f1": 18.16
+          },
+          "diagnostics": {
+            "raw_json_pct": 74.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 30.1,
+        "piqa_nonp": 82.0,
+        "sib200": 84.31
+      },
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN-only control."
+    },
+    {
       "label": "Prelude 9B SFT \u00b7 97.5% EN / 2.5% FO",
       "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en97p5-fo2p5-lr1e5",
       "revision": "c01abc0e4eca",
@@ -529,78 +601,6 @@
         "sib200": 83.82
       },
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (74.4k) + 2x fo-standard-v1 (8.7k)."
-    },
-    {
-      "label": "Prelude 9B SFT \u00b7 100% EN / 0% FO (ctrl)",
-      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en100-ctrl-lr1e5",
-      "revision": "9f3de4e2c824",
-      "group": "prelude_sft_mix",
-      "mode": "non_thinking_greedy",
-      "sampling": "temp=0.0, enable_thinking=false",
-      "scores": {
-        "multi-ifeval-fo": {
-          "status": "complete",
-          "value": 51.82,
-          "secondary": {
-            "instruction_strict": 61.98,
-            "instruction_loose": 63.69,
-            "prompt_loose": 53.65
-          }
-        },
-        "multi-bfcl-fo": {
-          "status": "complete",
-          "value": 61.84,
-          "diagnostics": {
-            "raw_json_pct": 99.6,
-            "fence_json_pct": 99.6,
-            "empty_pct": 0.0
-          }
-        },
-        "foqa": {
-          "status": "complete",
-          "value": 78.49,
-          "secondary": {
-            "em": 61.02
-          },
-          "diagnostics": {
-            "preamble_pct": 0.0,
-            "avg_words": 2.5
-          }
-        },
-        "ragtruth-fo": {
-          "status": "complete",
-          "value": 2.21,
-          "lower_is_better": true,
-          "diagnostics": {
-            "avg_words": 77.8,
-            "empty_pct": 0.0,
-            "fo_diacritics_pct": 98.8
-          }
-        },
-        "fone": {
-          "status": "complete",
-          "value": 26.74,
-          "secondary": {
-            "micro_f1": 18.16
-          },
-          "diagnostics": {
-            "raw_json_pct": 74.6
-          }
-        },
-        "zebra-puzzles-easy-fo": {
-          "status": "not_run"
-        },
-        "zebra-puzzles-hard-fo": {
-          "status": "not_run"
-        }
-      },
-      "base_regression": {
-        "multiblimp": 97.84,
-        "piqa_par": 30.1,
-        "piqa_nonp": 82.0,
-        "sib200": 84.31
-      },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN-only control."
     },
     {
       "label": "Prelude 9B SFT \u00b7 95% EN / 5% FO",

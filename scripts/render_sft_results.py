@@ -441,7 +441,7 @@ def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) ->
         ("2.5%", mix_by_arm["mix-en97p5-fo2p5-lr1e5"]),
         ("1.25%", mix_by_arm["mix-en98p75-fo1p25-lr1e5"]),
         ("0.5%", mix_by_arm["mix-en99p5-fo0p5-lr1e5"]),
-        ("0%\n(100% EN)", mix_by_arm["mix-en100-ctrl-lr1e5"]),
+        ("0%\n(17.1k EN)", mix_by_arm["mix-en100-ctrl-lr1e5"]),
     ]
     # Keep only arms with complete core v0 scores for plotting
     pts = [
