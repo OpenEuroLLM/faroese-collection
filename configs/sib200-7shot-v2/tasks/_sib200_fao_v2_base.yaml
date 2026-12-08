@@ -43,3 +43,4 @@ metric_list:
 metadata:
   version: 2.0
   protocol: sib200-7shot-v2
+  translation_status: native_reviewed

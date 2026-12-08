@@ -5,7 +5,7 @@
   "cf_config": "configs/sib200-7shot-v2/profile-cf.json",
   "seed": 4242,
   "models_completed": 20,
-  "notes": "Full 20-model comparison rerun under frozen sib200-7shot-v2 (7-shot class-balanced native Faroese MCF 5-prompt mean default + companion CF diagnostic).",
+  "notes": "Full 20-model comparison under native-speaker-reviewed sib200-7shot-v2 (7-shot class-balanced native Faroese MCF 5-prompt mean default + companion CF diagnostic with ibennd cf_p4 fix).",
   "rows": [
     {
       "label": "Apertus · 8B",
@@ -21,15 +21,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 84.8039,
         "sib200_fao_Latn_7shot_mcf_p4": 83.8235
       },
-      "cf_acc_mean": 82.9412,
-      "cf_macro_f1_mean": 81.3851,
-      "cf_weighted_f1_mean": 82.8583,
+      "cf_acc_mean": 82.6471,
+      "cf_macro_f1_mean": 81.0403,
+      "cf_weighted_f1_mean": 82.5653,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 81.3725,
         "sib200_fao_Latn_7shot_cf_p1": 84.3137,
         "sib200_fao_Latn_7shot_cf_p2": 83.8235,
         "sib200_fao_Latn_7shot_cf_p3": 83.3333,
-        "sib200_fao_Latn_7shot_cf_p4": 81.8627
+        "sib200_fao_Latn_7shot_cf_p4": 80.3922
       },
       "v1_acc": 79.4118,
       "delta_mcf_vs_v1": 1.7647
@@ -49,8 +49,8 @@
         "sib200_fao_Latn_7shot_mcf_p4": 60.7843
       },
       "cf_acc_mean": 58.2353,
-      "cf_macro_f1_mean": 56.5561,
-      "cf_weighted_f1_mean": 58.9439,
+      "cf_macro_f1_mean": 56.6202,
+      "cf_weighted_f1_mean": 58.9989,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 60.2941,
         "sib200_fao_Latn_7shot_cf_p1": 59.3137,
@@ -75,15 +75,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 87.2549,
         "sib200_fao_Latn_7shot_mcf_p4": 87.7451
       },
-      "cf_acc_mean": 84.3137,
-      "cf_macro_f1_mean": 81.1069,
-      "cf_weighted_f1_mean": 83.4557,
+      "cf_acc_mean": 84.2157,
+      "cf_macro_f1_mean": 80.9961,
+      "cf_weighted_f1_mean": 83.3541,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 82.3529,
         "sib200_fao_Latn_7shot_cf_p1": 86.7647,
         "sib200_fao_Latn_7shot_cf_p2": 82.3529,
         "sib200_fao_Latn_7shot_cf_p3": 83.8235,
-        "sib200_fao_Latn_7shot_cf_p4": 86.2745
+        "sib200_fao_Latn_7shot_cf_p4": 85.7843
       },
       "v1_acc": 85.2941,
       "delta_mcf_vs_v1": 1.3726
@@ -103,8 +103,8 @@
         "sib200_fao_Latn_7shot_mcf_p4": 13.7255
       },
       "cf_acc_mean": 32.9412,
-      "cf_macro_f1_mean": 19.1377,
-      "cf_weighted_f1_mean": 20.9183,
+      "cf_macro_f1_mean": 19.1713,
+      "cf_weighted_f1_mean": 21.0601,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 28.4314,
         "sib200_fao_Latn_7shot_cf_p1": 34.3137,
@@ -129,15 +129,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 76.9608,
         "sib200_fao_Latn_7shot_mcf_p4": 85.2941
       },
-      "cf_acc_mean": 74.5098,
-      "cf_macro_f1_mean": 71.9047,
-      "cf_weighted_f1_mean": 74.5307,
+      "cf_acc_mean": 74.6078,
+      "cf_macro_f1_mean": 72.0491,
+      "cf_weighted_f1_mean": 74.6138,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 75.0,
         "sib200_fao_Latn_7shot_cf_p1": 73.5294,
         "sib200_fao_Latn_7shot_cf_p2": 76.4706,
         "sib200_fao_Latn_7shot_cf_p3": 76.9608,
-        "sib200_fao_Latn_7shot_cf_p4": 70.5882
+        "sib200_fao_Latn_7shot_cf_p4": 71.0784
       },
       "v1_acc": 86.2745,
       "delta_mcf_vs_v1": -8.0392
@@ -156,15 +156,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 79.4118,
         "sib200_fao_Latn_7shot_mcf_p4": 74.5098
       },
-      "cf_acc_mean": 74.2157,
-      "cf_macro_f1_mean": 72.7552,
-      "cf_weighted_f1_mean": 73.7949,
+      "cf_acc_mean": 74.6078,
+      "cf_macro_f1_mean": 73.1807,
+      "cf_weighted_f1_mean": 74.2008,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 73.0392,
         "sib200_fao_Latn_7shot_cf_p1": 75.4902,
         "sib200_fao_Latn_7shot_cf_p2": 72.549,
         "sib200_fao_Latn_7shot_cf_p3": 76.4706,
-        "sib200_fao_Latn_7shot_cf_p4": 73.5294
+        "sib200_fao_Latn_7shot_cf_p4": 75.4902
       },
       "v1_acc": 80.8824,
       "delta_mcf_vs_v1": -5.6863
@@ -183,15 +183,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 74.0196,
         "sib200_fao_Latn_7shot_mcf_p4": 74.0196
       },
-      "cf_acc_mean": 72.0588,
-      "cf_macro_f1_mean": 71.2823,
-      "cf_weighted_f1_mean": 71.8022,
+      "cf_acc_mean": 71.5686,
+      "cf_macro_f1_mean": 70.812,
+      "cf_weighted_f1_mean": 71.2534,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 70.5882,
         "sib200_fao_Latn_7shot_cf_p1": 77.451,
         "sib200_fao_Latn_7shot_cf_p2": 72.549,
         "sib200_fao_Latn_7shot_cf_p3": 77.451,
-        "sib200_fao_Latn_7shot_cf_p4": 62.2549
+        "sib200_fao_Latn_7shot_cf_p4": 59.8039
       },
       "v1_acc": 74.5098,
       "delta_mcf_vs_v1": -2.549
@@ -211,8 +211,8 @@
         "sib200_fao_Latn_7shot_mcf_p4": 74.5098
       },
       "cf_acc_mean": 69.1176,
-      "cf_macro_f1_mean": 68.3809,
-      "cf_weighted_f1_mean": 68.679,
+      "cf_macro_f1_mean": 68.39,
+      "cf_weighted_f1_mean": 68.6551,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 67.1569,
         "sib200_fao_Latn_7shot_cf_p1": 73.5294,
@@ -237,15 +237,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 82.3529,
         "sib200_fao_Latn_7shot_mcf_p4": 83.3333
       },
-      "cf_acc_mean": 79.8039,
-      "cf_macro_f1_mean": 78.8281,
-      "cf_weighted_f1_mean": 80.1,
+      "cf_acc_mean": 80.0,
+      "cf_macro_f1_mean": 78.9975,
+      "cf_weighted_f1_mean": 80.2948,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 79.902,
         "sib200_fao_Latn_7shot_cf_p1": 81.3725,
         "sib200_fao_Latn_7shot_cf_p2": 77.9412,
         "sib200_fao_Latn_7shot_cf_p3": 80.8824,
-        "sib200_fao_Latn_7shot_cf_p4": 78.9216
+        "sib200_fao_Latn_7shot_cf_p4": 79.902
       },
       "v1_acc": 85.7843,
       "delta_mcf_vs_v1": -5.2941
@@ -264,15 +264,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 81.8627,
         "sib200_fao_Latn_7shot_mcf_p4": 78.4314
       },
-      "cf_acc_mean": 78.1373,
-      "cf_macro_f1_mean": 77.3468,
-      "cf_weighted_f1_mean": 78.2944,
+      "cf_acc_mean": 78.2353,
+      "cf_macro_f1_mean": 77.4535,
+      "cf_weighted_f1_mean": 78.3949,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 76.9608,
         "sib200_fao_Latn_7shot_cf_p1": 79.4118,
         "sib200_fao_Latn_7shot_cf_p2": 75.9804,
         "sib200_fao_Latn_7shot_cf_p3": 79.902,
-        "sib200_fao_Latn_7shot_cf_p4": 78.4314
+        "sib200_fao_Latn_7shot_cf_p4": 78.9216
       },
       "v1_acc": 85.7843,
       "delta_mcf_vs_v1": -5.8823
@@ -291,15 +291,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 83.3333,
         "sib200_fao_Latn_7shot_mcf_p4": 78.9216
       },
-      "cf_acc_mean": 77.7451,
-      "cf_macro_f1_mean": 76.6305,
-      "cf_weighted_f1_mean": 77.7958,
+      "cf_acc_mean": 77.6471,
+      "cf_macro_f1_mean": 76.521,
+      "cf_weighted_f1_mean": 77.7068,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 77.451,
         "sib200_fao_Latn_7shot_cf_p1": 80.3922,
         "sib200_fao_Latn_7shot_cf_p2": 73.0392,
         "sib200_fao_Latn_7shot_cf_p3": 79.902,
-        "sib200_fao_Latn_7shot_cf_p4": 77.9412
+        "sib200_fao_Latn_7shot_cf_p4": 77.451
       },
       "v1_acc": 87.7451,
       "delta_mcf_vs_v1": -7.451
@@ -318,15 +318,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 55.3922,
         "sib200_fao_Latn_7shot_mcf_p4": 68.1373
       },
-      "cf_acc_mean": 69.902,
-      "cf_macro_f1_mean": 69.7682,
-      "cf_weighted_f1_mean": 69.2228,
+      "cf_acc_mean": 70.098,
+      "cf_macro_f1_mean": 69.9476,
+      "cf_weighted_f1_mean": 69.4841,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 68.1373,
         "sib200_fao_Latn_7shot_cf_p1": 70.098,
         "sib200_fao_Latn_7shot_cf_p2": 70.5882,
         "sib200_fao_Latn_7shot_cf_p3": 69.6078,
-        "sib200_fao_Latn_7shot_cf_p4": 71.0784
+        "sib200_fao_Latn_7shot_cf_p4": 72.0588
       },
       "v1_acc": 70.5882,
       "delta_mcf_vs_v1": -5.8823
@@ -345,15 +345,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 82.8431,
         "sib200_fao_Latn_7shot_mcf_p4": 79.902
       },
-      "cf_acc_mean": 78.3333,
-      "cf_macro_f1_mean": 77.5335,
-      "cf_weighted_f1_mean": 78.4482,
+      "cf_acc_mean": 78.5294,
+      "cf_macro_f1_mean": 77.6937,
+      "cf_weighted_f1_mean": 78.6517,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 78.9216,
         "sib200_fao_Latn_7shot_cf_p1": 79.902,
         "sib200_fao_Latn_7shot_cf_p2": 76.4706,
         "sib200_fao_Latn_7shot_cf_p3": 78.9216,
-        "sib200_fao_Latn_7shot_cf_p4": 77.451
+        "sib200_fao_Latn_7shot_cf_p4": 78.4314
       },
       "v1_acc": 85.7843,
       "delta_mcf_vs_v1": -6.8627
@@ -373,8 +373,8 @@
         "sib200_fao_Latn_7shot_mcf_p4": 81.3725
       },
       "cf_acc_mean": 74.6078,
-      "cf_macro_f1_mean": 73.8094,
-      "cf_weighted_f1_mean": 74.5634,
+      "cf_macro_f1_mean": 73.8258,
+      "cf_weighted_f1_mean": 74.5791,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 72.549,
         "sib200_fao_Latn_7shot_cf_p1": 76.4706,
@@ -399,15 +399,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 82.8431,
         "sib200_fao_Latn_7shot_mcf_p4": 80.8824
       },
-      "cf_acc_mean": 76.3725,
-      "cf_macro_f1_mean": 74.8718,
-      "cf_weighted_f1_mean": 76.2685,
+      "cf_acc_mean": 76.4706,
+      "cf_macro_f1_mean": 74.9933,
+      "cf_weighted_f1_mean": 76.3543,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 74.5098,
         "sib200_fao_Latn_7shot_cf_p1": 78.9216,
         "sib200_fao_Latn_7shot_cf_p2": 75.9804,
         "sib200_fao_Latn_7shot_cf_p3": 78.4314,
-        "sib200_fao_Latn_7shot_cf_p4": 74.0196
+        "sib200_fao_Latn_7shot_cf_p4": 74.5098
       },
       "v1_acc": 87.2549,
       "delta_mcf_vs_v1": -6.4706
@@ -426,15 +426,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 83.3333,
         "sib200_fao_Latn_7shot_mcf_p4": 85.7843
       },
-      "cf_acc_mean": 80.3922,
-      "cf_macro_f1_mean": 78.7014,
-      "cf_weighted_f1_mean": 80.6772,
+      "cf_acc_mean": 80.2941,
+      "cf_macro_f1_mean": 78.6632,
+      "cf_weighted_f1_mean": 80.5908,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 80.8824,
         "sib200_fao_Latn_7shot_cf_p1": 80.3922,
         "sib200_fao_Latn_7shot_cf_p2": 78.4314,
         "sib200_fao_Latn_7shot_cf_p3": 81.3725,
-        "sib200_fao_Latn_7shot_cf_p4": 80.8824
+        "sib200_fao_Latn_7shot_cf_p4": 80.3922
       },
       "v1_acc": null,
       "delta_mcf_vs_v1": null
@@ -453,15 +453,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 83.3333,
         "sib200_fao_Latn_7shot_mcf_p4": 82.8431
       },
-      "cf_acc_mean": 79.5098,
-      "cf_macro_f1_mean": 78.2106,
-      "cf_weighted_f1_mean": 80.0294,
+      "cf_acc_mean": 79.2157,
+      "cf_macro_f1_mean": 77.9459,
+      "cf_weighted_f1_mean": 79.7852,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 78.4314,
         "sib200_fao_Latn_7shot_cf_p1": 79.902,
         "sib200_fao_Latn_7shot_cf_p2": 76.4706,
         "sib200_fao_Latn_7shot_cf_p3": 82.3529,
-        "sib200_fao_Latn_7shot_cf_p4": 80.3922
+        "sib200_fao_Latn_7shot_cf_p4": 78.9216
       },
       "v1_acc": null,
       "delta_mcf_vs_v1": null
@@ -481,8 +481,8 @@
         "sib200_fao_Latn_7shot_mcf_p4": 83.3333
       },
       "cf_acc_mean": 71.3725,
-      "cf_macro_f1_mean": 68.0394,
-      "cf_weighted_f1_mean": 71.4512,
+      "cf_macro_f1_mean": 67.9532,
+      "cf_weighted_f1_mean": 71.3927,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 72.549,
         "sib200_fao_Latn_7shot_cf_p1": 70.5882,
@@ -507,15 +507,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 80.8824,
         "sib200_fao_Latn_7shot_mcf_p4": 78.4314
       },
-      "cf_acc_mean": 75.9804,
-      "cf_macro_f1_mean": 74.8746,
-      "cf_weighted_f1_mean": 76.0294,
+      "cf_acc_mean": 76.0784,
+      "cf_macro_f1_mean": 74.9619,
+      "cf_weighted_f1_mean": 76.1359,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 75.9804,
         "sib200_fao_Latn_7shot_cf_p1": 77.451,
         "sib200_fao_Latn_7shot_cf_p2": 76.9608,
         "sib200_fao_Latn_7shot_cf_p3": 74.5098,
-        "sib200_fao_Latn_7shot_cf_p4": 75.0
+        "sib200_fao_Latn_7shot_cf_p4": 75.4902
       },
       "v1_acc": 83.3333,
       "delta_mcf_vs_v1": -5.7843
@@ -534,15 +534,15 @@
         "sib200_fao_Latn_7shot_mcf_p3": 84.8039,
         "sib200_fao_Latn_7shot_mcf_p4": 84.8039
       },
-      "cf_acc_mean": 84.0196,
-      "cf_macro_f1_mean": 82.5224,
-      "cf_weighted_f1_mean": 83.8819,
+      "cf_acc_mean": 84.2157,
+      "cf_macro_f1_mean": 82.7223,
+      "cf_weighted_f1_mean": 84.0845,
       "cf_per_prompt": {
         "sib200_fao_Latn_7shot_cf_p0": 84.8039,
         "sib200_fao_Latn_7shot_cf_p1": 86.7647,
         "sib200_fao_Latn_7shot_cf_p2": 82.8431,
         "sib200_fao_Latn_7shot_cf_p3": 84.8039,
-        "sib200_fao_Latn_7shot_cf_p4": 80.8824
+        "sib200_fao_Latn_7shot_cf_p4": 81.8627
       },
       "v1_acc": 87.2549,
       "delta_mcf_vs_v1": -2.549
