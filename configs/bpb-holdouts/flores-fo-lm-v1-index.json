@@ -1,0 +1,1566 @@
+{
+  "id": "flores-fo-lm-v1",
+  "description": "Zero-text index for reconstructing the frozen 256-sentence Faroese FLORES LM BPB benchmark directly from public facebook/flores (dev).",
+  "source": {
+    "dataset": "facebook/flores",
+    "config": "eng_Latn-fao_Latn",
+    "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc",
+    "split": "dev",
+    "text_field": "sentence_fao_Latn",
+    "origin_note": "Exact 256 Faroese sentences from EuroEval/flores-en-fo (val), mapped 1:1 to public facebook/flores (dev) row indices so no gated credentials or republished text are needed."
+  },
+  "documents": 256,
+  "utf8_bytes": 35552,
+  "characters": 33088,
+  "whitespace_words": 5268,
+  "protocol": {
+    "prefix": "tokenizer BOS if present, otherwise EOS; context only",
+    "score_all_text_tokens": true,
+    "append_eos": false,
+    "dtype": "float32",
+    "context_limit": 2048,
+    "stride": 256,
+    "batch_size": 1,
+    "seed": 4242,
+    "attention": "eager",
+    "document_boundaries": "reset per sentence"
+  },
+  "records": [
+    {
+      "id": "flores-val-0-fo",
+      "row": 946,
+      "flores_id": 947,
+      "text_sha256": "044ecb2013bbb6e1b9193d11eb3b805780397bbe1baed4800e787d1523582402"
+    },
+    {
+      "id": "flores-val-1-fo",
+      "row": 895,
+      "flores_id": 896,
+      "text_sha256": "05a9fd37a727135679c39b985e6102ea13db4f16cd2612471b143059a9ff7ed4"
+    },
+    {
+      "id": "flores-val-2-fo",
+      "row": 732,
+      "flores_id": 733,
+      "text_sha256": "cdf6bd40ff72cd3970de80141e13f340207c5281762342eea93a346af4101194"
+    },
+    {
+      "id": "flores-val-3-fo",
+      "row": 833,
+      "flores_id": 834,
+      "text_sha256": "1807be8baf88885d1887dfaa603b71f96c5c8efdbc0795b936f7c44a1f843ebf"
+    },
+    {
+      "id": "flores-val-4-fo",
+      "row": 588,
+      "flores_id": 589,
+      "text_sha256": "efa151f0992e7f16ff91a0d249103bf762bcdb650e7ff03331ce87e15413d9aa"
+    },
+    {
+      "id": "flores-val-5-fo",
+      "row": 311,
+      "flores_id": 312,
+      "text_sha256": "b701db55df2392ad0568eb60315b38cbf3cae9cdb7a5a06bbebb1f6c64832045"
+    },
+    {
+      "id": "flores-val-6-fo",
+      "row": 150,
+      "flores_id": 151,
+      "text_sha256": "35c78e8534d18a804d33a2623bdbbaa7b8f7b12113b29bc16fe34c6d775cba27"
+    },
+    {
+      "id": "flores-val-7-fo",
+      "row": 174,
+      "flores_id": 175,
+      "text_sha256": "d8950317ba819ac0ca4c261cecffc7cd5ad0b1c3c2623998e887b481e4da4453"
+    },
+    {
+      "id": "flores-val-8-fo",
+      "row": 66,
+      "flores_id": 67,
+      "text_sha256": "262099b75e4d6cfcf6ceb326736aa5897b2ebd49aee0dfb8225c14e964eafc71"
+    },
+    {
+      "id": "flores-val-9-fo",
+      "row": 353,
+      "flores_id": 354,
+      "text_sha256": "3b99e64bbca92a48a5c6c0a35a2ce7c9a5d029ff4869966f7508b0498ee9d008"
+    },
+    {
+      "id": "flores-val-10-fo",
+      "row": 365,
+      "flores_id": 366,
+      "text_sha256": "160eec68018d8bee5f44355ecd0c5067157c2fd65bc3e483dbdad84a4c819ef3"
+    },
+    {
+      "id": "flores-val-11-fo",
+      "row": 361,
+      "flores_id": 362,
+      "text_sha256": "6006ace468c380424a104940e4c80f3e655046b57bf955577bc423cfd7fee389"
+    },
+    {
+      "id": "flores-val-12-fo",
+      "row": 917,
+      "flores_id": 918,
+      "text_sha256": "d344016c867f2b1b548fec3d822223585b55e30904ca025d6f069f2cff82e20b"
+    },
+    {
+      "id": "flores-val-13-fo",
+      "row": 615,
+      "flores_id": 616,
+      "text_sha256": "61a179976e546e7a74b1d52a140278bd4cb31586ba968678c55a3c4b8d0d81f2"
+    },
+    {
+      "id": "flores-val-14-fo",
+      "row": 489,
+      "flores_id": 490,
+      "text_sha256": "0474c1906b1cd30bf02d7109fe9edc7c4b625e5af7f398d1ba52fdf9362d0fa2"
+    },
+    {
+      "id": "flores-val-15-fo",
+      "row": 510,
+      "flores_id": 511,
+      "text_sha256": "cbdfced6971454d725995538b24f9bb48c915e74de4dd25161b8f91342801da5"
+    },
+    {
+      "id": "flores-val-16-fo",
+      "row": 392,
+      "flores_id": 393,
+      "text_sha256": "775b2481a0fb7369fea599297d367cebad424a038fd470444483dd435c5db87b"
+    },
+    {
+      "id": "flores-val-17-fo",
+      "row": 680,
+      "flores_id": 681,
+      "text_sha256": "03773f4fbc998afd8cee752461b1ec8db737f6f66344dbc56cc73f01c7874e31"
+    },
+    {
+      "id": "flores-val-18-fo",
+      "row": 907,
+      "flores_id": 908,
+      "text_sha256": "0daba3a69be98dd9165745334a79dfe3b6d8a8ac2aeaa63bbea63f5790100166"
+    },
+    {
+      "id": "flores-val-19-fo",
+      "row": 810,
+      "flores_id": 811,
+      "text_sha256": "7c2e5b01daf2679b6869f5fa43cf94e70adcd8752ef1b91f8f2765a17665a8c2"
+    },
+    {
+      "id": "flores-val-20-fo",
+      "row": 289,
+      "flores_id": 290,
+      "text_sha256": "585ab0b9b5d6df1985dc4b34680d39a06b160db7ef48e5721416ee4a38efea86"
+    },
+    {
+      "id": "flores-val-21-fo",
+      "row": 582,
+      "flores_id": 583,
+      "text_sha256": "99ae388502cfb46aaf8b901c7e368ea8f0912d6b07d8f17603d7a745e4c2d349"
+    },
+    {
+      "id": "flores-val-22-fo",
+      "row": 788,
+      "flores_id": 789,
+      "text_sha256": "3cab6ad79f03bf9828c5a5ae0bdf265af40efee0d75384a4667022a6734311c7"
+    },
+    {
+      "id": "flores-val-23-fo",
+      "row": 457,
+      "flores_id": 458,
+      "text_sha256": "5a16177544f724818f62f21244016d076ff00a41d99b44b5ffc8001d326317f8"
+    },
+    {
+      "id": "flores-val-24-fo",
+      "row": 211,
+      "flores_id": 212,
+      "text_sha256": "50ee302a544d7a794782ac9f6017097eca6a37832f88e877ebc6a3b068ceca4c"
+    },
+    {
+      "id": "flores-val-25-fo",
+      "row": 628,
+      "flores_id": 629,
+      "text_sha256": "fc5c5b6013032d2356e075f10cfc6ce9afaf65bf520744fe21c4aedeff078a14"
+    },
+    {
+      "id": "flores-val-26-fo",
+      "row": 397,
+      "flores_id": 398,
+      "text_sha256": "e4bd4bb4afdc828e81c4b960f26c065863e699a456abb4afa21c0f26e6058ad3"
+    },
+    {
+      "id": "flores-val-27-fo",
+      "row": 532,
+      "flores_id": 533,
+      "text_sha256": "899da220a98aa3b0cc9ce1a066ffb9ddf4de9bd674087ac2bd7d8fe72405869a"
+    },
+    {
+      "id": "flores-val-28-fo",
+      "row": 401,
+      "flores_id": 402,
+      "text_sha256": "a3fe96f6e6465179e4c7ff05a30197a2b5ddb76874f0fc62ebf02e8095117486"
+    },
+    {
+      "id": "flores-val-29-fo",
+      "row": 625,
+      "flores_id": 626,
+      "text_sha256": "e39dedfbe3e14f49274361d6003429d4da93b063cd700d95ceeb8c64d3101ed8"
+    },
+    {
+      "id": "flores-val-30-fo",
+      "row": 737,
+      "flores_id": 738,
+      "text_sha256": "62f12d14407601d079e6905d03871d439e2568b35234dcbf483da1dc80ae5794"
+    },
+    {
+      "id": "flores-val-31-fo",
+      "row": 848,
+      "flores_id": 849,
+      "text_sha256": "da830bd1d9ae5481235b10071a88afe1d64262a1bf0e2f07c560d9e7b7562806"
+    },
+    {
+      "id": "flores-val-32-fo",
+      "row": 157,
+      "flores_id": 158,
+      "text_sha256": "3fd54c291bd81ab41d8989ca184aaf52503c8edd928b28f40999a478194862e5"
+    },
+    {
+      "id": "flores-val-33-fo",
+      "row": 325,
+      "flores_id": 326,
+      "text_sha256": "70d72c2e83e9023f1b1b98472de301af3d5dc961c0e035f21fee53422577cdd5"
+    },
+    {
+      "id": "flores-val-34-fo",
+      "row": 262,
+      "flores_id": 263,
+      "text_sha256": "a63fc08369c9e3c7387e61475e8c4f7e31a714df6ece1058fac4efd82f3a7b8e"
+    },
+    {
+      "id": "flores-val-35-fo",
+      "row": 914,
+      "flores_id": 915,
+      "text_sha256": "f6c67ec175a0039440949f093b2c1c36536b0ce2721a84f8beef87d07a9e3f34"
+    },
+    {
+      "id": "flores-val-36-fo",
+      "row": 713,
+      "flores_id": 714,
+      "text_sha256": "6669a47908bb1594e1a41099b89d859d4098f4ce3cb0f3ef7c600d382cecb1c5"
+    },
+    {
+      "id": "flores-val-37-fo",
+      "row": 796,
+      "flores_id": 797,
+      "text_sha256": "f331feeb00655dc2ea4a6590f85df6bddba421ddd7de23ffc8218e6ca51f1c57"
+    },
+    {
+      "id": "flores-val-38-fo",
+      "row": 813,
+      "flores_id": 814,
+      "text_sha256": "bf3f2f94294a368f5d84650bc85dc8838d041b6cd9cc4fb88cfc9ddd0fbe0ca4"
+    },
+    {
+      "id": "flores-val-39-fo",
+      "row": 931,
+      "flores_id": 932,
+      "text_sha256": "c003c8347b9020c8e93f3e9f1ec85627ce77abecd7c01484141cdcdf17036eec"
+    },
+    {
+      "id": "flores-val-40-fo",
+      "row": 92,
+      "flores_id": 93,
+      "text_sha256": "c26429b717c9bdc3b10e13187cdb83f79a45f26b9abb79b640db28531c982631"
+    },
+    {
+      "id": "flores-val-41-fo",
+      "row": 516,
+      "flores_id": 517,
+      "text_sha256": "de347c9aeff858a947f73cc943733b3064e5e184634bbd5011d19ff1527086bc"
+    },
+    {
+      "id": "flores-val-42-fo",
+      "row": 765,
+      "flores_id": 766,
+      "text_sha256": "5777da9fc68494596e0169c798c54a44d46daca67e8397c9d435a45108f40960"
+    },
+    {
+      "id": "flores-val-43-fo",
+      "row": 374,
+      "flores_id": 375,
+      "text_sha256": "c56b33c53de305d2d6012cc50a6b863484bf2dab152c1f74424f86a4f2cdb98c"
+    },
+    {
+      "id": "flores-val-44-fo",
+      "row": 586,
+      "flores_id": 587,
+      "text_sha256": "e3f8a35fd356d16c5e2b5a0f99bda688a83b34d3ae4565049ff071249ed0da9f"
+    },
+    {
+      "id": "flores-val-45-fo",
+      "row": 414,
+      "flores_id": 415,
+      "text_sha256": "e4d87130c9571b5e3dbaf3dac17bece0d1cec8406845a37691ba5c5aea6a949f"
+    },
+    {
+      "id": "flores-val-46-fo",
+      "row": 766,
+      "flores_id": 767,
+      "text_sha256": "c3e3f851ad92a44a91c96922403b7806aca2deec62eda15902800c0c0571f9e7"
+    },
+    {
+      "id": "flores-val-47-fo",
+      "row": 641,
+      "flores_id": 642,
+      "text_sha256": "cdfad864d0f50518f9f23ed3ba6a46834bd463a7923ae1a49b6310cc95d1276c"
+    },
+    {
+      "id": "flores-val-48-fo",
+      "row": 129,
+      "flores_id": 130,
+      "text_sha256": "91deb9b5991fc3454584bd72cd9f08cadb1d375124147c0130c27d4c779f8dc9"
+    },
+    {
+      "id": "flores-val-49-fo",
+      "row": 804,
+      "flores_id": 805,
+      "text_sha256": "e5da513ae69f684dbbff00724da90d0390ba12ec910f9fb383b828e6c74c0189"
+    },
+    {
+      "id": "flores-val-50-fo",
+      "row": 404,
+      "flores_id": 405,
+      "text_sha256": "55c8d0e0c1b7e71e01584ccdc98f5fbc1a15d1d37f786a8d7684d71b824efde7"
+    },
+    {
+      "id": "flores-val-51-fo",
+      "row": 302,
+      "flores_id": 303,
+      "text_sha256": "46fe89a0a0bc877e7986b299997f8b64b9d1847a5a33e544333b779e4696d5f7"
+    },
+    {
+      "id": "flores-val-52-fo",
+      "row": 596,
+      "flores_id": 597,
+      "text_sha256": "cbb1b8a964b194021adac8d9b835f639ed9f8c6d2e805086b19ef8a65c202877"
+    },
+    {
+      "id": "flores-val-53-fo",
+      "row": 136,
+      "flores_id": 137,
+      "text_sha256": "4da3ddb191051399b38bdf11f1e7cdba89251b9dd35736af921aa1a37a485b28"
+    },
+    {
+      "id": "flores-val-54-fo",
+      "row": 88,
+      "flores_id": 89,
+      "text_sha256": "988292c7548c63bb3b5e34a4f340b327cc8dc27c2acab2020c8091906a39df56"
+    },
+    {
+      "id": "flores-val-55-fo",
+      "row": 508,
+      "flores_id": 509,
+      "text_sha256": "efd99e474e445819181c8ccca536debf38139e010bd5c34348d38ca4c3d860b4"
+    },
+    {
+      "id": "flores-val-56-fo",
+      "row": 221,
+      "flores_id": 222,
+      "text_sha256": "c787e6be59a5a21917a6ba33a94744f8c45b4c28d50a2faf10e758be3087e791"
+    },
+    {
+      "id": "flores-val-57-fo",
+      "row": 978,
+      "flores_id": 979,
+      "text_sha256": "d652e63c23403f663a6f305396509b408a169daf1c00b3abc515895970a3c2a7"
+    },
+    {
+      "id": "flores-val-58-fo",
+      "row": 557,
+      "flores_id": 558,
+      "text_sha256": "314eb8232062ec835315dd4917c6562d22c643409abcfdcd2582dc56f2cb19f5"
+    },
+    {
+      "id": "flores-val-59-fo",
+      "row": 889,
+      "flores_id": 890,
+      "text_sha256": "795e761688019789daa3205f3394fca2de76c3cf89239e62d7a52b82b345f2b1"
+    },
+    {
+      "id": "flores-val-60-fo",
+      "row": 403,
+      "flores_id": 404,
+      "text_sha256": "d8576932e673a297897216dc2b03c9db70a101982a53b1e45d479fe367f0d714"
+    },
+    {
+      "id": "flores-val-61-fo",
+      "row": 178,
+      "flores_id": 179,
+      "text_sha256": "5ef29cd45c60b0c6edcf517a25748f87248cafd7bcd50aae6fb0ba4e1dffe205"
+    },
+    {
+      "id": "flores-val-62-fo",
+      "row": 26,
+      "flores_id": 27,
+      "text_sha256": "6409eba84330f8479935f7509cf2a1a6caa8da4ba1405756c410713b74d22b4c"
+    },
+    {
+      "id": "flores-val-63-fo",
+      "row": 985,
+      "flores_id": 986,
+      "text_sha256": "d5ba05d52eae670e1405826ae2531e9e45f52bd4f3c897596f2681286c4e6ea6"
+    },
+    {
+      "id": "flores-val-64-fo",
+      "row": 843,
+      "flores_id": 844,
+      "text_sha256": "1768594afd8ba1f4420b15c5a67b260882cf929fcafbefba599ce03da074c8e5"
+    },
+    {
+      "id": "flores-val-65-fo",
+      "row": 509,
+      "flores_id": 510,
+      "text_sha256": "e7e507e8497b33cbdb96a5aa069bbf45db11e8b1bfe060ec72a36fb037f5f702"
+    },
+    {
+      "id": "flores-val-66-fo",
+      "row": 425,
+      "flores_id": 426,
+      "text_sha256": "d542c6b20fd62d8a946e3b680c3549c32effa9db61e4d1c60b25a0057a5fb736"
+    },
+    {
+      "id": "flores-val-67-fo",
+      "row": 474,
+      "flores_id": 475,
+      "text_sha256": "51a285996e6c753dd2d557b84399bc1e32dbd2978f1324a56e62fbfb5c90f869"
+    },
+    {
+      "id": "flores-val-68-fo",
+      "row": 50,
+      "flores_id": 51,
+      "text_sha256": "e71bb2ca21d09a6dd222a8687cb5216a1dc7ba91e961ab568aed1cb3329439f6"
+    },
+    {
+      "id": "flores-val-69-fo",
+      "row": 210,
+      "flores_id": 211,
+      "text_sha256": "ce314b0f7969aed721d502a6c2c113be297cbd2d49726f9607e4d3968614aa2d"
+    },
+    {
+      "id": "flores-val-70-fo",
+      "row": 542,
+      "flores_id": 543,
+      "text_sha256": "3a899779646f026a9c5eca287536d2189e134503c97ba2c2b4698306283c97b8"
+    },
+    {
+      "id": "flores-val-71-fo",
+      "row": 877,
+      "flores_id": 878,
+      "text_sha256": "15eb73f5b2b517f429f8adafcf60013436d3e67abccbda3150011bb572ed9ced"
+    },
+    {
+      "id": "flores-val-72-fo",
+      "row": 173,
+      "flores_id": 174,
+      "text_sha256": "c9f0be1c27a88e9b7ed532e77f4c4c9867694201a674a97424edcede0b3ba9e0"
+    },
+    {
+      "id": "flores-val-73-fo",
+      "row": 147,
+      "flores_id": 148,
+      "text_sha256": "34371ec120c0598ce1266d8957b1c1343dc6d5670b4c4131f60add5a6b85d6cf"
+    },
+    {
+      "id": "flores-val-74-fo",
+      "row": 427,
+      "flores_id": 428,
+      "text_sha256": "e222afd3779432329515c91c0aa70f5f2a8c02d96ca0d2270b9aa66f149e39ec"
+    },
+    {
+      "id": "flores-val-75-fo",
+      "row": 958,
+      "flores_id": 959,
+      "text_sha256": "8ef4091bde2df056a1a3d87520a763d5c2480f2be5801bca64380487a89f6354"
+    },
+    {
+      "id": "flores-val-76-fo",
+      "row": 148,
+      "flores_id": 149,
+      "text_sha256": "3a125350456415f6249492c82cc5162ed4538565828845391edf290ae43c2543"
+    },
+    {
+      "id": "flores-val-77-fo",
+      "row": 972,
+      "flores_id": 973,
+      "text_sha256": "304327c0c3efca8bb9b8220a9662a6135f6587eec2cd9fbca1d6f5d9f1183e21"
+    },
+    {
+      "id": "flores-val-78-fo",
+      "row": 79,
+      "flores_id": 80,
+      "text_sha256": "18728f23385a3a87dabde3074673f8121033abe92b0ac805e0084ab061f5d7c4"
+    },
+    {
+      "id": "flores-val-79-fo",
+      "row": 372,
+      "flores_id": 373,
+      "text_sha256": "6dbd0d7c8e4367a8b7fa6b64e9f384cb92a0cd26d171a00a22edacc25b3cec7c"
+    },
+    {
+      "id": "flores-val-80-fo",
+      "row": 381,
+      "flores_id": 382,
+      "text_sha256": "e2e61d324975b4ef3fdb2cb820d0d13f1996ee50b2b27d616a2eb14ef327fc25"
+    },
+    {
+      "id": "flores-val-81-fo",
+      "row": 471,
+      "flores_id": 472,
+      "text_sha256": "28e2bc9ccadd20d0aab40dca12327a79bde4d64b19c3bfc1ff41094ea284a305"
+    },
+    {
+      "id": "flores-val-82-fo",
+      "row": 522,
+      "flores_id": 523,
+      "text_sha256": "967e012df653f04d7147d4ed203696bf4f7de025f1270ec58c97b3c833669da8"
+    },
+    {
+      "id": "flores-val-83-fo",
+      "row": 959,
+      "flores_id": 960,
+      "text_sha256": "895e01fa17e87750909a8a34e37990c4fc55c8a144150b584eb09a68518ba02c"
+    },
+    {
+      "id": "flores-val-84-fo",
+      "row": 349,
+      "flores_id": 350,
+      "text_sha256": "bc67c1214be086d3c12c24d30d432b0d0696ad30a94e6f9b4dda7205f09d20fc"
+    },
+    {
+      "id": "flores-val-85-fo",
+      "row": 409,
+      "flores_id": 410,
+      "text_sha256": "9f759ec59c0ec87c2b46094657f81a07fa0c98af0e2c4ff9007ff736e7ad769d"
+    },
+    {
+      "id": "flores-val-86-fo",
+      "row": 847,
+      "flores_id": 848,
+      "text_sha256": "6de11b49f17c97d183c3115ec70b18454265122efc8a22c3240b2a810d2250db"
+    },
+    {
+      "id": "flores-val-87-fo",
+      "row": 966,
+      "flores_id": 967,
+      "text_sha256": "3bc86be6f3c5eb33d6838552b18cc512a4d67ab03217d2791afbff1c0cf2afb5"
+    },
+    {
+      "id": "flores-val-88-fo",
+      "row": 308,
+      "flores_id": 309,
+      "text_sha256": "ce62acda38f9a84203c5c467e6eee6661e311d6ac718e3e6c67ab502d9b73ae5"
+    },
+    {
+      "id": "flores-val-89-fo",
+      "row": 272,
+      "flores_id": 273,
+      "text_sha256": "65e38a486fddcdcb9e3b1988dbfc24519c28c8c70ce16b2cf63a08b3eefe2a9a"
+    },
+    {
+      "id": "flores-val-90-fo",
+      "row": 490,
+      "flores_id": 491,
+      "text_sha256": "af010379221224bc9946c10a04398339fe765d79b8e896e1faf8520a482b9953"
+    },
+    {
+      "id": "flores-val-91-fo",
+      "row": 119,
+      "flores_id": 120,
+      "text_sha256": "ad09c265f51f5cdc6f18fcd985e5431425184ccda853dcbd409cbcfce725bb81"
+    },
+    {
+      "id": "flores-val-92-fo",
+      "row": 993,
+      "flores_id": 994,
+      "text_sha256": "9e1ab465ff8a364c051707e17888dbad4e3ef08fbceee594964f2f3231ccbd89"
+    },
+    {
+      "id": "flores-val-93-fo",
+      "row": 144,
+      "flores_id": 145,
+      "text_sha256": "6341172aa8551e529abb5e3924a2d1f32785739a0dca883f02605735bfedd750"
+    },
+    {
+      "id": "flores-val-94-fo",
+      "row": 29,
+      "flores_id": 30,
+      "text_sha256": "1439b5dfc4b402434552c2cd78dcf1b7131474d2f758bd0c0072cff2756143e0"
+    },
+    {
+      "id": "flores-val-95-fo",
+      "row": 415,
+      "flores_id": 416,
+      "text_sha256": "b865bd2c99538725a9013cba580d4086cedfa214e1ae9061152a478a89858d69"
+    },
+    {
+      "id": "flores-val-96-fo",
+      "row": 121,
+      "flores_id": 122,
+      "text_sha256": "88be0295de70ba031e481f44ad2ee2b5342a01c5dd3c08509e30b0ea9f101ad1"
+    },
+    {
+      "id": "flores-val-97-fo",
+      "row": 472,
+      "flores_id": 473,
+      "text_sha256": "03c94ab018134b94158da51ba8d28892bfae239a40c4d45b0bd46b7884eac113"
+    },
+    {
+      "id": "flores-val-98-fo",
+      "row": 61,
+      "flores_id": 62,
+      "text_sha256": "c82332cd34b438ade4429b24f9da4e4af17b0c85a336c7a71b17ecb7ac08d78f"
+    },
+    {
+      "id": "flores-val-99-fo",
+      "row": 439,
+      "flores_id": 440,
+      "text_sha256": "c7186145b04bb2e6ee230ce2196c0aa2a79e14ccfe9966d38135d704b566ea95"
+    },
+    {
+      "id": "flores-val-100-fo",
+      "row": 648,
+      "flores_id": 649,
+      "text_sha256": "4760553f476590823ada18ad8df022826eb707a9ed171cf1c21a384b593a814f"
+    },
+    {
+      "id": "flores-val-101-fo",
+      "row": 5,
+      "flores_id": 6,
+      "text_sha256": "e8591aa011d160067f6380b6651c6e0b1c493ca0ce4350b70c49ee4961f5f424"
+    },
+    {
+      "id": "flores-val-102-fo",
+      "row": 287,
+      "flores_id": 288,
+      "text_sha256": "dc83652f168026ce629062c69473aa9560878c60c6ad88f2bb317a3a366b81e8"
+    },
+    {
+      "id": "flores-val-103-fo",
+      "row": 636,
+      "flores_id": 637,
+      "text_sha256": "5efe213d5f8f0dce08dc24238486535a7e05b77f98dca7754b76c74e07b421ad"
+    },
+    {
+      "id": "flores-val-104-fo",
+      "row": 435,
+      "flores_id": 436,
+      "text_sha256": "978b8c6dc1213c452d25ca6497ede974c54b9702984dd500fe2ec81536859c9b"
+    },
+    {
+      "id": "flores-val-105-fo",
+      "row": 726,
+      "flores_id": 727,
+      "text_sha256": "0582b2ef67a0ca453c6b61137d6391003231b999fb13fec08857e540ea08a72f"
+    },
+    {
+      "id": "flores-val-106-fo",
+      "row": 193,
+      "flores_id": 194,
+      "text_sha256": "40cd41ec926bf7e087114481d1678b706758e1d56499bf6638be268a726eff66"
+    },
+    {
+      "id": "flores-val-107-fo",
+      "row": 942,
+      "flores_id": 943,
+      "text_sha256": "c2e7bfccee928947b544be66f6092e7f160ea880c08caea1ea42bd80cf5b84ca"
+    },
+    {
+      "id": "flores-val-108-fo",
+      "row": 921,
+      "flores_id": 922,
+      "text_sha256": "433f8bc487698216abfc096167b8667faa61a5609851899960f2eca1aee37a48"
+    },
+    {
+      "id": "flores-val-109-fo",
+      "row": 301,
+      "flores_id": 302,
+      "text_sha256": "7f1a2b9ea3c237957073e66ee95f6b37a688d25f62226453ebb21ceea8905e67"
+    },
+    {
+      "id": "flores-val-110-fo",
+      "row": 17,
+      "flores_id": 18,
+      "text_sha256": "5e70e1b6bef1759e3cad046fddc829eef97e3c8f286ab61c9df399817b392782"
+    },
+    {
+      "id": "flores-val-111-fo",
+      "row": 716,
+      "flores_id": 717,
+      "text_sha256": "1d49e559e6a80b7bab06cc0f325e5c24e0c556bf717f09aae9ea57eb98c2cd09"
+    },
+    {
+      "id": "flores-val-112-fo",
+      "row": 872,
+      "flores_id": 873,
+      "text_sha256": "c36b95f815ad42e6efcc247bfbee629e6b5520476f8846355c175c2aa844ad3e"
+    },
+    {
+      "id": "flores-val-113-fo",
+      "row": 799,
+      "flores_id": 800,
+      "text_sha256": "f0662e03a59f249c15c0ce114a04a1d51cc8b2d6821bfe5194f775b1d4bb7222"
+    },
+    {
+      "id": "flores-val-114-fo",
+      "row": 797,
+      "flores_id": 798,
+      "text_sha256": "3005cb18f212417b5ea6ea461cede727cfa001e05a782d9bc2a1f6c0d891b973"
+    },
+    {
+      "id": "flores-val-115-fo",
+      "row": 138,
+      "flores_id": 139,
+      "text_sha256": "425d46656e4290cde479b8bc76c3d2ba329966729e04886f013821e38d8f368d"
+    },
+    {
+      "id": "flores-val-116-fo",
+      "row": 191,
+      "flores_id": 192,
+      "text_sha256": "7edfda009f3c4293181d616bce851113607a2ddb5e63c7d5c02bb2f1de9b2b79"
+    },
+    {
+      "id": "flores-val-117-fo",
+      "row": 4,
+      "flores_id": 5,
+      "text_sha256": "6cbab7c35c7925a5c0251a779639ee48f3ec91649e4d95c168fe0b830884fb2a"
+    },
+    {
+      "id": "flores-val-118-fo",
+      "row": 385,
+      "flores_id": 386,
+      "text_sha256": "826bb3dbbd313eb2b4d6790a567dac1a5a6e8f662c1675c3e41b896c27341047"
+    },
+    {
+      "id": "flores-val-119-fo",
+      "row": 20,
+      "flores_id": 21,
+      "text_sha256": "53b8eb1a99ab9db6a7634197033739b04bb35614bc18ca6300638e8910fa7243"
+    },
+    {
+      "id": "flores-val-120-fo",
+      "row": 213,
+      "flores_id": 214,
+      "text_sha256": "407859078d4a35873c6f7236a4ee1ce80be057faf64ca9dc1eff64ab2c0fe45f"
+    },
+    {
+      "id": "flores-val-121-fo",
+      "row": 64,
+      "flores_id": 65,
+      "text_sha256": "d0f2da3e6dcf0939b73db32ce4ee166d0556846bfbe3b14334bbef4714fe65f4"
+    },
+    {
+      "id": "flores-val-122-fo",
+      "row": 504,
+      "flores_id": 505,
+      "text_sha256": "6867cbb365742c65eadf65cad82207a2f67dc532dc175085377eaddbbf620e8b"
+    },
+    {
+      "id": "flores-val-123-fo",
+      "row": 299,
+      "flores_id": 300,
+      "text_sha256": "6a34f09b5ff38534bedc2d9b58747245126f23328d40a4c05527e1422a59fe93"
+    },
+    {
+      "id": "flores-val-124-fo",
+      "row": 957,
+      "flores_id": 958,
+      "text_sha256": "9694ebe58c018e08f4b0022ff9cf9de04350c86021a3ef49eb329044dd5e9770"
+    },
+    {
+      "id": "flores-val-125-fo",
+      "row": 192,
+      "flores_id": 193,
+      "text_sha256": "73db1c9e975251e2db43d98fcc1e13a9f878951d807dc5c4805fceb259ad6bcf"
+    },
+    {
+      "id": "flores-val-126-fo",
+      "row": 918,
+      "flores_id": 919,
+      "text_sha256": "bff62e622ed4a895004ca2456505b932cc0bb9de52b772ee8ca818e20d97a4af"
+    },
+    {
+      "id": "flores-val-127-fo",
+      "row": 660,
+      "flores_id": 661,
+      "text_sha256": "81add9294ed4f3ec68a6e424d4648bd31cc3cbdfd211570a3016e509aaa027b8"
+    },
+    {
+      "id": "flores-val-128-fo",
+      "row": 515,
+      "flores_id": 516,
+      "text_sha256": "c087d56c5fbe236193ab986039d3e594704305cd253e01b280eedddf15591278"
+    },
+    {
+      "id": "flores-val-129-fo",
+      "row": 634,
+      "flores_id": 635,
+      "text_sha256": "0d9497dd561d4e49af69fec520efe83cb6fc50457e4a9626544411831492411a"
+    },
+    {
+      "id": "flores-val-130-fo",
+      "row": 232,
+      "flores_id": 233,
+      "text_sha256": "8b8a0a192b5dba14bf953d1e7b1b1fb6c982ff26fa0b66862c1d40062f8e3cd7"
+    },
+    {
+      "id": "flores-val-131-fo",
+      "row": 792,
+      "flores_id": 793,
+      "text_sha256": "b850a1dd3354cd8d10fa13d3b44cec8b27214ff25d0b00248b7a9c27abfb0bbd"
+    },
+    {
+      "id": "flores-val-132-fo",
+      "row": 428,
+      "flores_id": 429,
+      "text_sha256": "d00567c62ddca0f98daa4a20929e9d22c41cdd5ccdacb38cb70b5b3b8542c8aa"
+    },
+    {
+      "id": "flores-val-133-fo",
+      "row": 293,
+      "flores_id": 294,
+      "text_sha256": "b2effb67818f25d6e18101e9ebeb3d1ea4cb093d13e75ceb7091ebfb2c60454b"
+    },
+    {
+      "id": "flores-val-134-fo",
+      "row": 694,
+      "flores_id": 695,
+      "text_sha256": "7a5e957fe68bd5c11c31b12335e24c68e78aa0b0928e2c58d2f862cf4db6f266"
+    },
+    {
+      "id": "flores-val-135-fo",
+      "row": 350,
+      "flores_id": 351,
+      "text_sha256": "c7257e7d9b41c3368797da8fb4ed379a4655558e82d770897d71e652623ab0b9"
+    },
+    {
+      "id": "flores-val-136-fo",
+      "row": 835,
+      "flores_id": 836,
+      "text_sha256": "79adb194621b4a434475765b43dbedca75f77dee637cf83f77e091f4f788d739"
+    },
+    {
+      "id": "flores-val-137-fo",
+      "row": 236,
+      "flores_id": 237,
+      "text_sha256": "3d8b43d4d036e079a0975dc04e2e76ba7aeac6d59bdeaa5e2f049e12395b5789"
+    },
+    {
+      "id": "flores-val-138-fo",
+      "row": 624,
+      "flores_id": 625,
+      "text_sha256": "a41ff89d87ca62f08d55197aeac2f462b465d2dbd999c3ebd20c2f31fb48af93"
+    },
+    {
+      "id": "flores-val-139-fo",
+      "row": 711,
+      "flores_id": 712,
+      "text_sha256": "d167c88dc1d096fc0ed35bba1e878bc468aa4a70df247b0306d6a28ee3d0801e"
+    },
+    {
+      "id": "flores-val-140-fo",
+      "row": 538,
+      "flores_id": 539,
+      "text_sha256": "8858f09adf1ab08d89077c149bb75eca88da6fc09f9cc67f2a39a65b29ce4658"
+    },
+    {
+      "id": "flores-val-141-fo",
+      "row": 342,
+      "flores_id": 343,
+      "text_sha256": "d5b8f29403be465dfa71b23b430f0f56003aed43f6c85c8fe0d63b985663515e"
+    },
+    {
+      "id": "flores-val-142-fo",
+      "row": 201,
+      "flores_id": 202,
+      "text_sha256": "8150dd4c04eae1708a71dbe2e88257f69e1daf4ee8718b36e710bb0ab5a654f8"
+    },
+    {
+      "id": "flores-val-143-fo",
+      "row": 13,
+      "flores_id": 14,
+      "text_sha256": "33066e1ee73c827054ec89654918303b74e7b2a50e18a9205eb783dd46c8a91d"
+    },
+    {
+      "id": "flores-val-144-fo",
+      "row": 423,
+      "flores_id": 424,
+      "text_sha256": "a5de9f42cf007e0678aede9384d47b7fe35e9377b92af4633885b52e6cd0d665"
+    },
+    {
+      "id": "flores-val-145-fo",
+      "row": 239,
+      "flores_id": 240,
+      "text_sha256": "d377c0e6de9d8ad0181394f7d9a93edfe734ef968e657f47dc7d58b38d9f8bf2"
+    },
+    {
+      "id": "flores-val-146-fo",
+      "row": 84,
+      "flores_id": 85,
+      "text_sha256": "c75e1ea9c9bd2f35f42c38295cb04bedae6d79f4e953d247992631ee6f3437b5"
+    },
+    {
+      "id": "flores-val-147-fo",
+      "row": 681,
+      "flores_id": 682,
+      "text_sha256": "a5dac79a33f3423e19a2ac3d960e262161b55de83601bae99befd635f58bab65"
+    },
+    {
+      "id": "flores-val-148-fo",
+      "row": 172,
+      "flores_id": 173,
+      "text_sha256": "4f0437f78c62332a3ed201b240d9c82974b60bf735711f97ce972d067aba5b0c"
+    },
+    {
+      "id": "flores-val-149-fo",
+      "row": 577,
+      "flores_id": 578,
+      "text_sha256": "bb955366fb466aada53eb78945b773e7292f66c6a3617e3fc3238cc67f08b3f7"
+    },
+    {
+      "id": "flores-val-150-fo",
+      "row": 513,
+      "flores_id": 514,
+      "text_sha256": "4626f9f0878c6091667c15a9db82e3edc8b5ece85cf7c7c7fe8f3064da1f364c"
+    },
+    {
+      "id": "flores-val-151-fo",
+      "row": 386,
+      "flores_id": 387,
+      "text_sha256": "ee4ef7ad3f44f940c0e04a2dbd91b14d89d1048780354001f57af656c37e7683"
+    },
+    {
+      "id": "flores-val-152-fo",
+      "row": 455,
+      "flores_id": 456,
+      "text_sha256": "81cd0750a67e8e4e5cff972f05e0763ed44bac3f75759ce2829bc1a7dc611446"
+    },
+    {
+      "id": "flores-val-153-fo",
+      "row": 316,
+      "flores_id": 317,
+      "text_sha256": "bd616d5d12e85f42cab8d4db8c7ee0992f0d46986334792daec2c8d48163a938"
+    },
+    {
+      "id": "flores-val-154-fo",
+      "row": 924,
+      "flores_id": 925,
+      "text_sha256": "c3bda80e0103ac60a6059d6ac5f22a57ce9ba55fd5a8e95661e9ed04bd22aec0"
+    },
+    {
+      "id": "flores-val-155-fo",
+      "row": 249,
+      "flores_id": 250,
+      "text_sha256": "2619a366b2dcc76125bda73331dd2a0824a4c6285056df547f01173f35a8c756"
+    },
+    {
+      "id": "flores-val-156-fo",
+      "row": 354,
+      "flores_id": 355,
+      "text_sha256": "d0e24917afc20e27a6513895d2a5ae093413c816a6c463822dd7d85e031b0352"
+    },
+    {
+      "id": "flores-val-157-fo",
+      "row": 279,
+      "flores_id": 280,
+      "text_sha256": "42ff129ade4cec75c9a4a510bac1b0a0818519c5fb515800698df4eb3a2a3294"
+    },
+    {
+      "id": "flores-val-158-fo",
+      "row": 451,
+      "flores_id": 452,
+      "text_sha256": "fc4eb04a170cd2f02c899838ae1672368a4e5fcc49e5fd2e3b2139f711516ea2"
+    },
+    {
+      "id": "flores-val-159-fo",
+      "row": 898,
+      "flores_id": 899,
+      "text_sha256": "70d86916d54f56d2802454bb9f8ad4cc4a19b2b0c935a4bb15032a70e3eaf86e"
+    },
+    {
+      "id": "flores-val-160-fo",
+      "row": 461,
+      "flores_id": 462,
+      "text_sha256": "00e1b41d1fe519b68d31000c4bf9d35e353fb40f2c58d1f403b75180bab39041"
+    },
+    {
+      "id": "flores-val-161-fo",
+      "row": 544,
+      "flores_id": 545,
+      "text_sha256": "85208fd5aa242585a58abc769646edd4d8743c2f5d4465744713f8dea63a417f"
+    },
+    {
+      "id": "flores-val-162-fo",
+      "row": 180,
+      "flores_id": 181,
+      "text_sha256": "265bddd07b0ad477cfd183a2a7b0ff9a623bce6bc42fd54a2c52293ef3998a57"
+    },
+    {
+      "id": "flores-val-163-fo",
+      "row": 554,
+      "flores_id": 555,
+      "text_sha256": "50f04d7d55bbddecdd22eab2cc0a57c1b70d73536bcdeeb8ea3a4dade73c5828"
+    },
+    {
+      "id": "flores-val-164-fo",
+      "row": 606,
+      "flores_id": 607,
+      "text_sha256": "3658772e7c7064013ce59142ce21075d77f2e15395afe7bea5ccd531c928cc9d"
+    },
+    {
+      "id": "flores-val-165-fo",
+      "row": 419,
+      "flores_id": 420,
+      "text_sha256": "020a0d2bef101166a013b39f1813770d349ae36b3d85bfa16f757bb4ba995257"
+    },
+    {
+      "id": "flores-val-166-fo",
+      "row": 10,
+      "flores_id": 11,
+      "text_sha256": "33238fffc8e5a5c29241c0309108975805432dcbf26f3d46d2f18f5ca8a5ed06"
+    },
+    {
+      "id": "flores-val-167-fo",
+      "row": 199,
+      "flores_id": 200,
+      "text_sha256": "7dda45c11fb90c418f559d663588d0f3319190b0836cda0e8bea8d0f1687da81"
+    },
+    {
+      "id": "flores-val-168-fo",
+      "row": 629,
+      "flores_id": 630,
+      "text_sha256": "0b277e81827c8cad6c997b9d14e9964564dc69c3ea24fe4dad7c9c19c487a3c5"
+    },
+    {
+      "id": "flores-val-169-fo",
+      "row": 531,
+      "flores_id": 532,
+      "text_sha256": "42ef2de02c888c63f0ebb87e4735db734001c85a8efac21e6a51c2af93845054"
+    },
+    {
+      "id": "flores-val-170-fo",
+      "row": 31,
+      "flores_id": 32,
+      "text_sha256": "012f8f88d0ec7d17e0589fe770d03d485ebcdded83d75cced695a788c4c01394"
+    },
+    {
+      "id": "flores-val-171-fo",
+      "row": 836,
+      "flores_id": 837,
+      "text_sha256": "37130696edf8c62a4f5f8cb3e4caf12ae171f0e23e0d5e378455a903d800b158"
+    },
+    {
+      "id": "flores-val-172-fo",
+      "row": 400,
+      "flores_id": 401,
+      "text_sha256": "b574c295a927e7ffcd12a06009246005a766f4f4094316e7521952a06f2003b9"
+    },
+    {
+      "id": "flores-val-173-fo",
+      "row": 277,
+      "flores_id": 278,
+      "text_sha256": "092b4ddebe768fd921450e1007e834c92884a6c915994f693d6047953c541f06"
+    },
+    {
+      "id": "flores-val-174-fo",
+      "row": 988,
+      "flores_id": 989,
+      "text_sha256": "63a263d3373913053c4956fa8ceb634f2969b5134f6a64c9c089c7f67bec02cb"
+    },
+    {
+      "id": "flores-val-175-fo",
+      "row": 564,
+      "flores_id": 565,
+      "text_sha256": "7bd5350dbe6e345cc5db1ca019e36878fcbdb8f2c2ca1affb52a302d93d79fdd"
+    },
+    {
+      "id": "flores-val-176-fo",
+      "row": 369,
+      "flores_id": 370,
+      "text_sha256": "7ef6f06e5842e0679186246e9b68f10eace47bf089567ca0a36bf82ee5726009"
+    },
+    {
+      "id": "flores-val-177-fo",
+      "row": 719,
+      "flores_id": 720,
+      "text_sha256": "bfe77f0a2a8816d4831d05d1a59a9f193c3ccb3226da1063d2690fe89fa2c2d0"
+    },
+    {
+      "id": "flores-val-178-fo",
+      "row": 396,
+      "flores_id": 397,
+      "text_sha256": "6dd83894808345786e45088cdcc2dde4825adfb45ecd9648584fe3b85e24e949"
+    },
+    {
+      "id": "flores-val-179-fo",
+      "row": 78,
+      "flores_id": 79,
+      "text_sha256": "37eb3ee36a3c9ee06b2fe819349061c288eccafd474ebf66782ed1f3d0dd6c6f"
+    },
+    {
+      "id": "flores-val-180-fo",
+      "row": 364,
+      "flores_id": 365,
+      "text_sha256": "ba72be5b4db04c9922b5e3ab2f41e63ed284bd23013d0575f911a27b0267dc26"
+    },
+    {
+      "id": "flores-val-181-fo",
+      "row": 572,
+      "flores_id": 573,
+      "text_sha256": "eeb68d4f1dceb3f90586fc28cda793e2ca2517f6e02e8bf0332cd31e482cda12"
+    },
+    {
+      "id": "flores-val-182-fo",
+      "row": 927,
+      "flores_id": 928,
+      "text_sha256": "09a6251672036becff9a057892d28cd81f50f17fc6953074e1095ff84da03423"
+    },
+    {
+      "id": "flores-val-183-fo",
+      "row": 587,
+      "flores_id": 588,
+      "text_sha256": "0e5171f4e24747d3dcdec7038faf582e0fd9cdedef51cff09b4d1dc4c519a6d4"
+    },
+    {
+      "id": "flores-val-184-fo",
+      "row": 41,
+      "flores_id": 42,
+      "text_sha256": "530caa256cf471956378e26107a3e9bf456a36dcf4fb2c1f67b0174ff45a0e43"
+    },
+    {
+      "id": "flores-val-185-fo",
+      "row": 923,
+      "flores_id": 924,
+      "text_sha256": "4e53adf05742020f964c306545a95b826e8aeaec28ee07fa0e4e8b03bab00ea3"
+    },
+    {
+      "id": "flores-val-186-fo",
+      "row": 757,
+      "flores_id": 758,
+      "text_sha256": "411f815557a67587378230113ff9a2c612d6dda92178816fcfea1eb5125f2831"
+    },
+    {
+      "id": "flores-val-187-fo",
+      "row": 384,
+      "flores_id": 385,
+      "text_sha256": "efe7c1b61d43706b98b72a1c2da72f7c961d5a095efa024411c28f8598a69bf4"
+    },
+    {
+      "id": "flores-val-188-fo",
+      "row": 139,
+      "flores_id": 140,
+      "text_sha256": "b6e30d18e7122257f8576453342e323d12622a3df15d0c8fdd4ad463eaaab151"
+    },
+    {
+      "id": "flores-val-189-fo",
+      "row": 741,
+      "flores_id": 742,
+      "text_sha256": "93c27624cb240f1ceb2a6eff41e9541514fd0f577889981e82897165bf4cb42e"
+    },
+    {
+      "id": "flores-val-190-fo",
+      "row": 744,
+      "flores_id": 745,
+      "text_sha256": "58ab946508ce127f460bd2fc36eeb8c9a142c00bfab3fbf324d18a9f049cf911"
+    },
+    {
+      "id": "flores-val-191-fo",
+      "row": 925,
+      "flores_id": 926,
+      "text_sha256": "8f0eca9bb619373e104615d347d6ebeda87b423ef8cacb03d538ce3b310c4604"
+    },
+    {
+      "id": "flores-val-192-fo",
+      "row": 727,
+      "flores_id": 728,
+      "text_sha256": "8b9ec86bf72395b0ee5e25de40791a4e2725c7f796491601b7dcbd8e6d1e1083"
+    },
+    {
+      "id": "flores-val-193-fo",
+      "row": 140,
+      "flores_id": 141,
+      "text_sha256": "a2c8dd71a94d778b631312d5b67d2228469481f79c7ace547b65382ad851ee4e"
+    },
+    {
+      "id": "flores-val-194-fo",
+      "row": 753,
+      "flores_id": 754,
+      "text_sha256": "07a446b6398872e7717cde0b983f25a6f7e6d75847a8aff8082846e5cb728bde"
+    },
+    {
+      "id": "flores-val-195-fo",
+      "row": 320,
+      "flores_id": 321,
+      "text_sha256": "1dff408976bbf11a5cb85061917ca8d003887c41aa2aa67d3604d3c4cc5dfcd0"
+    },
+    {
+      "id": "flores-val-196-fo",
+      "row": 705,
+      "flores_id": 706,
+      "text_sha256": "bcd507be84c6c59aa8456f0566fc50cb72eb5a11839704e69bd37035e17c0883"
+    },
+    {
+      "id": "flores-val-197-fo",
+      "row": 672,
+      "flores_id": 673,
+      "text_sha256": "cd49824be452bc6812e802fd38c4f5503f96a5fa01ea3238a5f395f9dab9db53"
+    },
+    {
+      "id": "flores-val-198-fo",
+      "row": 838,
+      "flores_id": 839,
+      "text_sha256": "820c55d4f13d65a6501dd03432f864ae3bbdcbad300dc2572a7bf0c1c9c85945"
+    },
+    {
+      "id": "flores-val-199-fo",
+      "row": 326,
+      "flores_id": 327,
+      "text_sha256": "e295e838f5d33d938b4c9e2d85a5ec632e7b531842684254e3c144c8c8ed4008"
+    },
+    {
+      "id": "flores-val-200-fo",
+      "row": 126,
+      "flores_id": 127,
+      "text_sha256": "a6112e6eb2499d9d48384adf1ddb6a0024cecc730faa5d2df3086ce47dcf449f"
+    },
+    {
+      "id": "flores-val-201-fo",
+      "row": 132,
+      "flores_id": 133,
+      "text_sha256": "6869b56b053559306841885e383a7dad4c13437588e0dab5b1ed23d253904ea4"
+    },
+    {
+      "id": "flores-val-202-fo",
+      "row": 861,
+      "flores_id": 862,
+      "text_sha256": "e19f288732d7b1d229d19742604977c7f8720e1c8844630e1488da6f845982c5"
+    },
+    {
+      "id": "flores-val-203-fo",
+      "row": 778,
+      "flores_id": 779,
+      "text_sha256": "3465c1669d6a4ea30db6cb500dd44e128260cd34aaae677d0ed281ff36589a62"
+    },
+    {
+      "id": "flores-val-204-fo",
+      "row": 912,
+      "flores_id": 913,
+      "text_sha256": "cc56b740a531c0de9ec3cb0e9c6e6893bac542b173cf1cfa309bc9e400dfd3c5"
+    },
+    {
+      "id": "flores-val-205-fo",
+      "row": 990,
+      "flores_id": 991,
+      "text_sha256": "071d999c6b2804220307892e1ce75b9513b4f8830ea9a4a2c1bc7180dfef79e5"
+    },
+    {
+      "id": "flores-val-206-fo",
+      "row": 411,
+      "flores_id": 412,
+      "text_sha256": "0047b97bf8e2bc502b154c385d3df20715676a0bd3ad91eb91c16b373eb8089c"
+    },
+    {
+      "id": "flores-val-207-fo",
+      "row": 939,
+      "flores_id": 940,
+      "text_sha256": "503490e3b879d787267bf4e1b7725551199fcf44202b5285c6eec265035deb40"
+    },
+    {
+      "id": "flores-val-208-fo",
+      "row": 258,
+      "flores_id": 259,
+      "text_sha256": "b00dcbe9a4cbcb2d0fe96e2054e75597eaf68744b4a1025a06fb2e11e87bb2ce"
+    },
+    {
+      "id": "flores-val-209-fo",
+      "row": 313,
+      "flores_id": 314,
+      "text_sha256": "a690e718aa729d0a992fc18632b87899fe6e7bcb9759821a3cb6f6a9c434cec2"
+    },
+    {
+      "id": "flores-val-210-fo",
+      "row": 398,
+      "flores_id": 399,
+      "text_sha256": "ac051ca263b1317cfa3a4fdb319ad93764d7d0f3556180be975451b660dbd48c"
+    },
+    {
+      "id": "flores-val-211-fo",
+      "row": 162,
+      "flores_id": 163,
+      "text_sha256": "e16e84e1f3c0f6fa341e905785f9e2e23171f55887bc043e5cf17e9d88c3469d"
+    },
+    {
+      "id": "flores-val-212-fo",
+      "row": 304,
+      "flores_id": 305,
+      "text_sha256": "f65df7a0563cd1db725aae83c3ddd64cf28a1f978c7b7f80048d6a9731e5973d"
+    },
+    {
+      "id": "flores-val-213-fo",
+      "row": 286,
+      "flores_id": 287,
+      "text_sha256": "78cae6db64914924c837897874f9d29f69213c033cfd980b8b4f0e4e8a23b6c1"
+    },
+    {
+      "id": "flores-val-214-fo",
+      "row": 707,
+      "flores_id": 708,
+      "text_sha256": "45f4e079b095bd9c546444c11cc4b9878815d18b09ba8336e3c35699cac5c061"
+    },
+    {
+      "id": "flores-val-215-fo",
+      "row": 430,
+      "flores_id": 431,
+      "text_sha256": "8076ce581738f7d8a96b2a349f8a89e401c26faa307821ebee3de175778c3442"
+    },
+    {
+      "id": "flores-val-216-fo",
+      "row": 450,
+      "flores_id": 451,
+      "text_sha256": "418d7f4f3611a278a9a561713fdc3ec260d1b3cdd12efd843abc2b5cd5bad86b"
+    },
+    {
+      "id": "flores-val-217-fo",
+      "row": 68,
+      "flores_id": 69,
+      "text_sha256": "acf02d1457b90fdaf1d4742898b41ba42f24b50c5d350f0592ec2ace29785383"
+    },
+    {
+      "id": "flores-val-218-fo",
+      "row": 840,
+      "flores_id": 841,
+      "text_sha256": "53c9a1f6399bbd43a352ec4cc1709f83d173ce93f96ecc68db43749bff3ad2ea"
+    },
+    {
+      "id": "flores-val-219-fo",
+      "row": 639,
+      "flores_id": 640,
+      "text_sha256": "3202fa23a5d1363f95bddfd972b3c7b7b1ba6cd86ec3c1faa9cf0d59e30a343f"
+    },
+    {
+      "id": "flores-val-220-fo",
+      "row": 932,
+      "flores_id": 933,
+      "text_sha256": "83ae5d35d8dc2d5af8548ecd9a8544f6d100a55ac7c54be71d0c48c55315fc3a"
+    },
+    {
+      "id": "flores-val-221-fo",
+      "row": 676,
+      "flores_id": 677,
+      "text_sha256": "7d7ff2fb5ab55816fbd0b4df03a034b170e1a4444f87f87c0e9f946dba2d9847"
+    },
+    {
+      "id": "flores-val-222-fo",
+      "row": 523,
+      "flores_id": 524,
+      "text_sha256": "890fd33ce9796778193186bd2a296195e7be7150d58a92953eaab4810a734c3b"
+    },
+    {
+      "id": "flores-val-223-fo",
+      "row": 237,
+      "flores_id": 238,
+      "text_sha256": "35367e60000224cf54cefca16ed824e3c430fa113e86034fe0afe1e5061c00c3"
+    },
+    {
+      "id": "flores-val-224-fo",
+      "row": 265,
+      "flores_id": 266,
+      "text_sha256": "3d9a68899d124ee6ac404885b42d9ff224f3380af3d87dd866ab8302064b9ba0"
+    },
+    {
+      "id": "flores-val-225-fo",
+      "row": 90,
+      "flores_id": 91,
+      "text_sha256": "e347d4a1fde005cb48e50e31102a748d925c3cc34b5e5cd961ea87a10c8fcb77"
+    },
+    {
+      "id": "flores-val-226-fo",
+      "row": 832,
+      "flores_id": 833,
+      "text_sha256": "1e085a1a7ce1ad43d4bec2527a746dce07cac9a0f17c24641d148d5f02a8f071"
+    },
+    {
+      "id": "flores-val-227-fo",
+      "row": 859,
+      "flores_id": 860,
+      "text_sha256": "d569948e1e6a110f2baf91c935de859f3c928ccde1ab22dce349b0ca5643f11d"
+    },
+    {
+      "id": "flores-val-228-fo",
+      "row": 54,
+      "flores_id": 55,
+      "text_sha256": "914f512a9a04d057ddef001781ebc4a4ee2b9ec714e72b32d1ec1f6e975a9a56"
+    },
+    {
+      "id": "flores-val-229-fo",
+      "row": 789,
+      "flores_id": 790,
+      "text_sha256": "f8afecf74561d188fbd585369111f033ea0b722b15f6edd6bd61f8ce4c8f9160"
+    },
+    {
+      "id": "flores-val-230-fo",
+      "row": 940,
+      "flores_id": 941,
+      "text_sha256": "bf4fa7409ab03a1b6495aee0f79d02c4612d46cf17ec169759ccd5b278d10e7c"
+    },
+    {
+      "id": "flores-val-231-fo",
+      "row": 981,
+      "flores_id": 982,
+      "text_sha256": "c3061e81ceda4c7dce5d4583723b93adf6366cac84acff64ccb7c5ad3a39b079"
+    },
+    {
+      "id": "flores-val-232-fo",
+      "row": 447,
+      "flores_id": 448,
+      "text_sha256": "bc4373e075c208a429aeb0e5b528e8da0176456af80fbfc0e80111d21a4a8e71"
+    },
+    {
+      "id": "flores-val-233-fo",
+      "row": 124,
+      "flores_id": 125,
+      "text_sha256": "cd4ffbc2d95dc9d273a06aa08116761db1017cba852530c9c9c2c91a7cdb4710"
+    },
+    {
+      "id": "flores-val-234-fo",
+      "row": 487,
+      "flores_id": 488,
+      "text_sha256": "4daf12dc11fe86bd468e1665d6aeb7e69d0089267f4e48c7ccf4b1882405f8f8"
+    },
+    {
+      "id": "flores-val-235-fo",
+      "row": 798,
+      "flores_id": 799,
+      "text_sha256": "732cc3f223a878c3381fc8406c4e6cd34224a4db057d1b61cd3c99cb7717caee"
+    },
+    {
+      "id": "flores-val-236-fo",
+      "row": 683,
+      "flores_id": 684,
+      "text_sha256": "5ff5d7cd00f4aa886b59d8efdc81e49c0203582ab0b2dbc13fb3d9f6a12dd852"
+    },
+    {
+      "id": "flores-val-237-fo",
+      "row": 426,
+      "flores_id": 427,
+      "text_sha256": "40a1af4fe712afc940415b00e24af329cb3f676f23129edd3440a9eecbe27fc5"
+    },
+    {
+      "id": "flores-val-238-fo",
+      "row": 700,
+      "flores_id": 701,
+      "text_sha256": "46830f011e2687f363a5e5bc89b8080612021cc4ce4e9e0905a2668bd11bc2c9"
+    },
+    {
+      "id": "flores-val-239-fo",
+      "row": 294,
+      "flores_id": 295,
+      "text_sha256": "9f1f318684945e3336a415585e936473c321551659bca859a1f45ffc39ab39fd"
+    },
+    {
+      "id": "flores-val-240-fo",
+      "row": 860,
+      "flores_id": 861,
+      "text_sha256": "47fca1ae8335f11fef4437aed5c0ae35e654d9ef9822328f24c8b37be66dce39"
+    },
+    {
+      "id": "flores-val-241-fo",
+      "row": 212,
+      "flores_id": 213,
+      "text_sha256": "5cbeb8131d62386e21a3ff1ed8e4e3766e290a752c03ba2606083157a54b624e"
+    },
+    {
+      "id": "flores-val-242-fo",
+      "row": 915,
+      "flores_id": 916,
+      "text_sha256": "363df96cf9e1600c32b7a07349f779c9f01c3008d376fa72321ca773be47d1e9"
+    },
+    {
+      "id": "flores-val-243-fo",
+      "row": 37,
+      "flores_id": 38,
+      "text_sha256": "444667ae417ea5a5d52f4b647d8cb7ae1a6353debf4df8fd03fb6c9dfb956f21"
+    },
+    {
+      "id": "flores-val-244-fo",
+      "row": 312,
+      "flores_id": 313,
+      "text_sha256": "2447917f189621776524fd7a49c30451220615b6c4751f12f730b31f9b8ae15c"
+    },
+    {
+      "id": "flores-val-245-fo",
+      "row": 715,
+      "flores_id": 716,
+      "text_sha256": "51ab9df40a221a42de89a9256c0ff48e95f388167019d5bb687db1c706e9a2f7"
+    },
+    {
+      "id": "flores-val-246-fo",
+      "row": 125,
+      "flores_id": 126,
+      "text_sha256": "f8d0312889456ebd3ab962f97393c0af585a5c9952998e08224f4e45a7cfbaca"
+    },
+    {
+      "id": "flores-val-247-fo",
+      "row": 23,
+      "flores_id": 24,
+      "text_sha256": "2357dde6ac89189d39d57cd2d49101dcf6e71e824a7a32848700bbcdf0ffb3f6"
+    },
+    {
+      "id": "flores-val-248-fo",
+      "row": 561,
+      "flores_id": 562,
+      "text_sha256": "5afa9dfd2ace57021fb6b58b1b95ba2f384653b4434d886f4691c56e5734d577"
+    },
+    {
+      "id": "flores-val-249-fo",
+      "row": 594,
+      "flores_id": 595,
+      "text_sha256": "4534055a79acb5ddcff701a52f8888ac7c3934cd26e66d0b7ed178effca8b83d"
+    },
+    {
+      "id": "flores-val-250-fo",
+      "row": 101,
+      "flores_id": 102,
+      "text_sha256": "2f85df09e35e4e6fbf788f9864b7870a5b88aff362598479ae3536fa15fbbac4"
+    },
+    {
+      "id": "flores-val-251-fo",
+      "row": 115,
+      "flores_id": 116,
+      "text_sha256": "0f27c17d1b418c7367a3b44f84a1aa465ba2b03fb6253b0626b74c6330d02895"
+    },
+    {
+      "id": "flores-val-252-fo",
+      "row": 485,
+      "flores_id": 486,
+      "text_sha256": "1699bad9b936b28df71b52ddc293c528ae39a34adbf7c2cb67de1350d1809a33"
+    },
+    {
+      "id": "flores-val-253-fo",
+      "row": 947,
+      "flores_id": 948,
+      "text_sha256": "4946ad87b1841695083dca28b5840e08af9063ffd40aab2c6864d7a85f935c5e"
+    },
+    {
+      "id": "flores-val-254-fo",
+      "row": 120,
+      "flores_id": 121,
+      "text_sha256": "7cd7edfcf5a66ae5d166ad31e0e41e38d6153dd2a6ef2b17b742a025ea239bb6"
+    },
+    {
+      "id": "flores-val-255-fo",
+      "row": 47,
+      "flores_id": 48,
+      "text_sha256": "eee2736e797bb7992d1094c2b66df454a3f67c8e04ad992a34b1dbde8705cf4e"
+    }
+  ]
+}

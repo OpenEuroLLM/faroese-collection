@@ -54,8 +54,31 @@ The machine-readable suite manifest [`configs/base-cpt-suite-v1.json`](../config
 | **FLORES-200 (EN→FO & FO→EN)** | LumiOpen `lm-eval@ae57daf4` (`configs/flores200-reference-v1/`) | `devtest` / 1,012 pairs per direction | 5-shot from `dev`, seed `4242`, newline stop, 256-token cap, no chat template; **corpus chrF** (primary; `beta=2`, `word_order=0`), plus BLEU, spBLEU, TER | Already standardized on pure character-level **corpus chrF**. Translation specialists run the exact same 1,012 EN→FO pairs and corpus chrF scorer through their native zero-shot interfaces. |
 | **BOUQuET (EN→FO)** | Native publisher `bouquet_eval` | `dev` / 504 sentences, 120 paragraphs | 5 fixed FLORES-train demos, 1,024-token cap for base models; native publisher **sentence-mean chrF++** (`word_order=2`) | Paragraph-level translation is especially informative for coherence and naturalness. Note this currently reports BOUQuET's native **chrF++** (not `chrF`); corpus **chrF** (`word_order=0`) can also be computed from the saved generations if standardizing on `chrF` across all translation evals. |
 | **GSM-Symbolic (`fao`)** | LumiOpen `lm-eval@ae57daf4` (`configs/gsm-symbolic-cot-8shot-v1/`) | `test_original` (100) + `test_synthetic` (2,000 = 20×100 groups) | **8-shot Faroese CoT** (`Spurningur:/Svar:`, ending in `Svarið er <N>.`), greedy 1,024-token cap, `Spurningur:`/`Q:`/EOS stops, native BOS; **strict-match exact match %** | Replaces 0-shot Inspect base fallback (see §2 below). Requires >2,356-token context (`CTX` on 2,048-context models). Draft 8-shot demos await native-speaker polish. |
-| **FLORES FO BPB ↓** | Standalone FP32 likelihood | 256 frozen Faroese FLORES sentences | FP32 eager, context 2,048, UTF-8 byte denominator | Tokenizer-agnostic language modeling signal. |
-| **HPLT4 FO Holdout BPB ↓** | Standalone FP32 likelihood | 3,103 held-out HPLT4 docs (5.91M UTF-8 bytes) | FP32 eager, context 2,048, stride 256, per-doc reset | Shared-text holdout excluded from our CPT runs (not guaranteed unseen by external baselines). |
+| **FLORES FO BPB ↓** | Standalone FP32 likelihood (`configs/bpb-holdouts/flores-fo-lm-v1-index.json`) | 256 frozen Faroese FLORES sentences (35,552 UTF-8 bytes) | FP32 eager, context 2,048, UTF-8 byte denominator | Tokenizer-agnostic language modeling signal; reconstructed directly from public `facebook/flores` (`dev`) via zero-text index. |
+| **HPLT4 FO Holdout BPB ↓** | Standalone FP32 likelihood (`configs/bpb-holdouts/hplt4-fo-lm-v1-index.json`) | 3,103 held-out HPLT4 docs (5,909,732 UTF-8 bytes) | FP32 eager, context 2,048, stride 256, per-doc reset | Shared-text holdout excluded from our CPT runs (not guaranteed unseen by external baselines); reconstructed locally from public HPLT 4.0 clean shards via zero-text index. |
+
+### Reconstructing the Shared-Text BPB Holdouts (Zero-Text Indexes)
+
+No raw corpus text is stored or redistributed in this repository. Instead, [`configs/bpb-holdouts/`](../configs/bpb-holdouts/) contains two zero-text index manifests pinning exact upstream revisions, shard checksums, row indices, and per-document SHA-256 hashes:
+
+- [`flores-fo-lm-v1-index.json`](../configs/bpb-holdouts/flores-fo-lm-v1-index.json) — 256 row indices into public `facebook/flores@71abf77d` (`eng_Latn-fao_Latn`, `dev`), matching the exact 256 Faroese sentences from `EuroEval/flores-en-fo` (`val`) without needing gated credentials (`35,552` UTF-8 bytes).
+- [`hplt4-fo-lm-v1-index.json`](../configs/bpb-holdouts/hplt4-fo-lm-v1-index.json) — 3,103 `(shard, row, hplt_id, record_id, text_sha256)` pointers into the 6 public HPLT 4.0 clean `fao_Latn` shards (`https://data.hplt-project.org/four/clean/fao_Latn/{5,6,7,8,9,10}_1.jsonl.zst`), verifying byte-for-byte reconstruction (`5,909,732` UTF-8 bytes, JSONL SHA-256 `855c910a5999fcf755bc100a13f62abe7665468d928a33a57cadf7029877bd9a`).
+
+Reconstruct locally with [`scripts/reconstruct_bpb_holdouts.py`](../scripts/reconstruct_bpb_holdouts.py):
+
+```bash
+# Reconstruct both splits (downloads public HPLT4 clean fao_Latn shards if --hplt4-dir is omitted)
+python scripts/reconstruct_bpb_holdouts.py --dataset all --output-dir data/bpb-holdouts
+
+# Or point to existing local HPLT4 clean fao_Latn *.jsonl.zst shards (no network download)
+python scripts/reconstruct_bpb_holdouts.py \
+  --dataset hplt4 \
+  --hplt4-dir /path/to/hplt4/fao_Latn \
+  --no-download \
+  --output-dir data/bpb-holdouts
+```
+
+`scripts/run_pretraining_eval.sh` automatically uses `flores-fo-lm-v1-index.json` for FLORES BPB, and will score `hplt4-fo-lm-v1` automatically when given `HOLDOUT_JSONL=/path/to/documents.jsonl`, `HPLT4_SHARDS_DIR=/path/to/fao_Latn`, or `RECONSTRUCT_HPLT4=1`.
 
 ---
 

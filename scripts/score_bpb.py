@@ -5,18 +5,19 @@ sliding windows with stride, an unscored BOS/EOS prefix token, and a UTF-8 byte
 denominator so scores are directly comparable across models and tokenizers.
 
 Supports either:
-  - `--flores-devtest` (loads first N Faroese sentences from `facebook/flores`
-    `devtest`, default N=256, zero local preparation required), or
-  - `--input-jsonl <path>` (one JSON object per line with `--text-field`).
+  - `--flores-index <path>` (loads exact frozen Faroese sentences indexed in
+    `configs/bpb-holdouts/flores-fo-lm-v1-index.json` directly from public
+    `facebook/flores` and verifies every per-sentence SHA-256), or
+  - `--input-jsonl <path>` (one JSON object per line with `--text-field`, e.g.,
+    the reconstructed `hplt4-fo-lm-v1/documents.jsonl`; verifies `text_sha256`
+    when present).
 """
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
-
-FLORES_REPO = "facebook/flores"
-FLORES_REV = "71abf77d8b7beb5cfef59898d6b24d92ab7654fc"
 
 
 def score_document_nll(
@@ -57,24 +58,38 @@ def score_document_nll(
 
 
 def load_texts(args) -> tuple[list[str], str]:
-    if args.flores_devtest:
+    if args.flores_index:
         from datasets import load_dataset
 
+        index = json.loads(args.flores_index.read_text(encoding="utf-8"))
+        src = index["source"]
         ds = load_dataset(
-            FLORES_REPO,
-            "eng_Latn-fao_Latn",
-            split="devtest",
-            revision=FLORES_REV,
-            trust_remote_code=True,
+            src["dataset"],
+            src["config"],
+            split=src["split"],
+            revision=src["revision"],
         )
-        limit = args.limit if args.limit is not None else 256
-        texts = [ds[i]["sentence_fao_Latn"] for i in range(min(limit, len(ds)))]
-        return texts, f"{FLORES_REPO}@{FLORES_REV}:devtest[:{len(texts)}]"
+        field = src["text_field"]
+        records = index["records"][: args.limit] if args.limit is not None else index["records"]
+        texts = []
+        for rec in records:
+            text = ds[rec["row"]][field]
+            sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            if sha != rec["text_sha256"]:
+                raise ValueError(f"FLORES text_sha256 mismatch for {rec['id']}")
+            texts.append(text)
+        return texts, f"{index['id']} ({src['dataset']}@{src['revision']}:{src['split']})"
 
     texts = []
     for line in args.input_jsonl.read_text(encoding="utf-8").splitlines():
         if line.strip():
-            texts.append(json.loads(line)[args.text_field])
+            obj = json.loads(line)
+            text = obj[args.text_field]
+            if "text_sha256" in obj:
+                sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+                if sha != obj["text_sha256"]:
+                    raise ValueError(f"Input text_sha256 mismatch for {obj.get('id')}")
+            texts.append(text)
     if args.limit is not None:
         texts = texts[: args.limit]
     return texts, str(args.input_jsonl)
@@ -105,7 +120,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", required=True)
     src = p.add_mutually_exclusive_group(required=True)
-    src.add_argument("--flores-devtest", action="store_true")
+    src.add_argument("--flores-index", type=Path)
     src.add_argument("--input-jsonl", type=Path)
     p.add_argument("--text-field", default="text")
     p.add_argument("--limit", type=int, default=None)

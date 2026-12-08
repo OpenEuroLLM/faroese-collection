@@ -17,7 +17,9 @@
 #
 # Optional filters:
 #   STAGES="public sib200 gsm flores bouquet bpb euroeval"   # default: all 7
-#   HOLDOUT_JSONL=/path/to/hplt4_holdout.jsonl               # optional extra BPB split
+#   HOLDOUT_JSONL=/path/to/hplt4_holdout.jsonl               # pre-reconstructed HPLT4 holdout
+#   HPLT4_SHARDS_DIR=/path/to/hplt4/fao_Latn                 # or local HPLT4 shards to reconstruct from
+#   RECONSTRUCT_HPLT4=1                                      # or auto-download + reconstruct HPLT4 holdout
 #   LANGUAGE_MODEL_ONLY=1                                    # set for Qwen3.5 / Gemma 4
 #   EUROEVAL_BACKEND=vllm                                    # "vllm" (in-process) or "api"
 #   API_BASE=http://127.0.0.1:8000/v1                        # used when EUROEVAL_BACKEND=api
@@ -36,6 +38,8 @@ TP_SIZE="${TP_SIZE:-1}"
 LANGUAGE_MODEL_ONLY="${LANGUAGE_MODEL_ONLY:-0}"
 EXTRA_VLLM_ARGS="${EXTRA_VLLM_ARGS:-}"
 HOLDOUT_JSONL="${HOLDOUT_JSONL:-}"
+HPLT4_SHARDS_DIR="${HPLT4_SHARDS_DIR:-}"
+RECONSTRUCT_HPLT4="${RECONSTRUCT_HPLT4:-0}"
 
 # Environment executables (override if EuroEval / lm-eval / PyTorch live in separate venvs)
 LMEVAL_PYTHON="${LMEVAL_PYTHON:-python3}"
@@ -149,20 +153,30 @@ stage_bouquet() {
 stage_bpb() {
   local out="${OUTPUT_DIR}/bpb"
   mkdir -p "$out"
-  echo "=== [bpb] Scoring FP32 UTF-8 BPB on FLORES-200 FO (256 sentences) ==="
+  echo "=== [bpb] Scoring FP32 UTF-8 BPB on FLORES-200 FO (frozen 256-sentence index) ==="
   "$BPB_PYTHON" "${REPO_ROOT}/scripts/score_bpb.py" \
     --model "$MODEL_PATH" \
-    --flores-devtest \
-    --limit 256 \
+    --flores-index "${REPO_ROOT}/configs/bpb-holdouts/flores-fo-lm-v1-index.json" \
     --max-length 2048 \
     --stride 256 \
     --output "${out}/flores_bpb.json"
 
-  if [[ -n "$HOLDOUT_JSONL" ]]; then
-    echo "=== [bpb] Scoring FP32 UTF-8 BPB on holdout: ${HOLDOUT_JSONL} ==="
+  local holdout_path="$HOLDOUT_JSONL"
+  if [[ -z "$holdout_path" && ( -n "$HPLT4_SHARDS_DIR" || "$RECONSTRUCT_HPLT4" == "1" ) ]]; then
+    echo "=== [bpb] Reconstructing frozen HPLT4 FO holdout (3,103 docs) from zero-text index ==="
+    local recon_args=(--dataset hplt4 --output-dir "${out}/reconstructed")
+    if [[ -n "$HPLT4_SHARDS_DIR" ]]; then
+      recon_args+=(--hplt4-dir "$HPLT4_SHARDS_DIR" --no-download)
+    fi
+    "$BPB_PYTHON" "${REPO_ROOT}/scripts/reconstruct_bpb_holdouts.py" "${recon_args[@]}"
+    holdout_path="${out}/reconstructed/hplt4-fo-lm-v1/documents.jsonl"
+  fi
+
+  if [[ -n "$holdout_path" ]]; then
+    echo "=== [bpb] Scoring FP32 UTF-8 BPB on HPLT4 holdout: ${holdout_path} ==="
     "$BPB_PYTHON" "${REPO_ROOT}/scripts/score_bpb.py" \
       --model "$MODEL_PATH" \
-      --input-jsonl "$HOLDOUT_JSONL" \
+      --input-jsonl "$holdout_path" \
       --max-length 2048 \
       --stride 256 \
       --output "${out}/holdout_bpb.json"

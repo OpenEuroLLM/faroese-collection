@@ -9,8 +9,8 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 - **[Results (`docs/results.md`)](docs/results.md)** — Base-model baselines, Prelude 9B CPT learning-rate/epoch sweep, and translation-specialist scores ([machine-readable snapshot](results/base-cpt-scores-20261208.json)).
 - **[CPT Experiments (`docs/cpt-experiments.md`)](docs/cpt-experiments.md)** — Human-first log of CPT runs (HPLT4 LR × epoch sweep and the upcoming `OpenEuroLLM-faroese` merged-corpus comparison) plus our lightweight [`experiments/`](experiments/_template.yaml) YAML run-card convention for future hyperparameter studies.
 - **[SFT Data & Post-Training Notes (`docs/sft-notes.md`)](docs/sft-notes.md)** — Survey of Faroese instruction datasets, human-answer-first mixing strategy, handling missing `<think>` traces, and post-training evaluation options.
-- **[Configs (`configs/`)](configs/)** — Exact `lm-evaluation-harness` task YAMLs and profile manifests (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`).
-- **[Unified Pretraining Eval Runner (`scripts/run_pretraining_eval.sh`)](scripts/run_pretraining_eval.sh)** — Single one-shot script that runs all 7 components of the base/CPT suite (`lm-eval` public/SIB-200/GSM/FLORES, BOUQuET, FP32 UTF-8 BPB, and EuroEval) and writes a consolidated `summary.json`.
+- **[Configs (`configs/`)](configs/)** — Canonical suite manifest (`base-cpt-suite-v1.json`), exact `lm-evaluation-harness` task YAMLs (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`), and zero-text BPB holdout indexes (`bpb-holdouts/`).
+- **[Unified Pretraining Eval Runner (`scripts/run_pretraining_eval.sh`)](scripts/run_pretraining_eval.sh)** — Single one-shot script that runs all 7 components of the base/CPT suite (`lm-eval` public/SIB-200/GSM/FLORES, BOUQuET, FP32 UTF-8 BPB, and EuroEval) and writes a consolidated `summary.json` (plus [`scripts/reconstruct_bpb_holdouts.py`](scripts/reconstruct_bpb_holdouts.py) to reconstruct both shared-text BPB holdouts locally from public sources without redistributing corpus text).
 
 ## Quickstart: run the full base/CPT suite
 
@@ -22,7 +22,7 @@ OUTPUT_DIR=./outputs/my-model \
 
 Useful environment overrides:
 - `STAGES="public sib200 gsm flores bouquet bpb euroeval"` — run any subset of stages
-- `HOLDOUT_JSONL=/path/to/holdout.jsonl` — also compute holdout UTF-8 BPB alongside FLORES BPB
+- `HOLDOUT_JSONL=/path/to/documents.jsonl` — score pre-reconstructed `hplt4-fo-lm-v1` holdout BPB (or set `HPLT4_SHARDS_DIR=/path/to/fao_Latn` / `RECONSTRUCT_HPLT4=1` to reconstruct it automatically from [`configs/bpb-holdouts/hplt4-fo-lm-v1-index.json`](configs/bpb-holdouts/hplt4-fo-lm-v1-index.json))
 - `LANGUAGE_MODEL_ONLY=1` — for multimodal-backbone models (e.g., Qwen3.5, Gemma 4)
 - `EUROEVAL_BACKEND=api` — auto-launches a temporary local vLLM server if EuroEval runs in a separate CPU client venv (default: `vllm` in-process)
 
