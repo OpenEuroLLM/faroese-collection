@@ -27,8 +27,11 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_PATH = REPO_ROOT / "results" / "sft-v0-baselines-20261208.json"
+SWEEP_PATH = REPO_ROOT / "results" / "sft-v0-prelude-sweeps-20261208.json"
 FIG_OVERVIEW = REPO_ROOT / "figures" / "faroese-sft-overview.png"
 FIG_THINKING = REPO_ROOT / "figures" / "faroese-sft-thinking-vs-nonthinking.png"
+FIG_MIX_CURVE = REPO_ROOT / "figures" / "faroese-sft-en-fo-mix-curve.png"
+FIG_MONO_GRID = REPO_ROOT / "figures" / "faroese-sft-mono-grid.png"
 
 COLS = [
     ("core3_avg", "Core v0\nAvg", "3-task ↑", False),
@@ -422,11 +425,267 @@ def render_thinking_comparison(data: dict, out_path: Path) -> None:
     plt.close(fig)
 
 
+def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) -> None:
+    """Render 3-panel graphical curve for the uniform Silo-SFT EN + FO mixing sweep."""
+    mono_by_arm = {r["arm"]: r for r in sweep_data["mono_grid"]}
+    mix_by_arm = {r["arm"]: r for r in sweep_data["en_fo_mix"]}
+    base_by_lbl = {r["label"]: r for r in base_data["rows"]}
+
+    # Ordered from 100% FO -> 0% FO (100% EN control)
+    ordered_specs = [
+        ("100%\n(Mono)", mono_by_arm["fo-std-lr1e5-ep3-gbs8-lin"]),
+        ("50%", mix_by_arm["mix-en50-fo50-lr1e5"]),
+        ("25%", mix_by_arm["mix-en75-fo25-lr1e5"]),
+        ("10%", mix_by_arm["mix-en90-fo10-lr1e5"]),
+        ("5%", mix_by_arm["mix-en95-fo05-lr1e5"]),
+        ("2.5%", mix_by_arm["mix-en97p5-fo2p5-lr1e5"]),
+        ("1.25%", mix_by_arm["mix-en98p75-fo1p25-lr1e5"]),
+        ("0.5%", mix_by_arm["mix-en99p5-fo0p5-lr1e5"]),
+        ("0%\n(100% EN)", mix_by_arm["mix-en100-ctrl-lr1e5"]),
+    ]
+    # Keep only arms with complete core v0 scores for plotting
+    pts = [
+        (lbl, row)
+        for lbl, row in ordered_specs
+        if get_val(row, "core3_avg") is not None
+    ]
+    if len(pts) < 2:
+        return
+
+    x = np.arange(len(pts))
+    xlabels = [lbl for lbl, _ in pts]
+
+    core_avg = [get_val(r, "core3_avg") for _, r in pts]
+    ifeval = [get_val(r, "multi-ifeval-fo") for _, r in pts]
+    bfcl = [get_val(r, "multi-bfcl-fo") for _, r in pts]
+    foqa = [get_val(r, "foqa") for _, r in pts]
+    rag = [get_val(r, "ragtruth-fo") for _, r in pts]
+    fone = [get_val(r, "fone") for _, r in pts]
+    diac = [
+        r["scores"].get("ragtruth-fo", {}).get("diagnostics", {}).get("fo_diacritics_pct", np.nan)
+        for _, r in pts
+    ]
+
+    mb = [r.get("base_regression", {}).get("multiblimp", np.nan) for _, r in pts]
+    piqa_np = [r.get("base_regression", {}).get("piqa_nonp", np.nan) for _, r in pts]
+    sib = [r.get("base_regression", {}).get("sib200", np.nan) for _, r in pts]
+
+    qwen = base_by_lbl["Qwen3.5-9B · no-think (greedy)"]
+    gemma = base_by_lbl["Gemma 4 12B IT · no-think (greedy)"]
+    apertus = base_by_lbl["Apertus 8B Instruct (greedy)"]
+    cpt_reg = sweep_data["parent_checkpoint"]["base_regression"]
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.2), dpi=220)
+    fig.patch.set_facecolor("#ffffff")
+
+    # Panel A: Core SFT Capabilities
+    ax1.plot(x, core_avg, "-o", lw=2.6, ms=7, color="#14202b", label="Core v0 Avg")
+    ax1.plot(x, foqa, "-s", lw=2.0, ms=6, color="#1e7d53", label="FoQA F1")
+    ax1.plot(x, bfcl, "-^", lw=2.0, ms=6, color="#1f6aa5", label="MultiBFCL AST")
+    ax1.plot(x, ifeval, "-D", lw=2.0, ms=5.5, color="#c96a2b", label="MultiIFEval P-S")
+    for xi, yv in zip(x, core_avg):
+        ax1.text(xi, yv + 2.2, f"{yv:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#14202b")
+    for ref_val, ref_lbl, col, dy in [
+        (get_val(qwen, "core3_avg"), "Qwen3.5 (68.1)", "#4c5b6a", 0.9),
+        (get_val(gemma, "core3_avg"), "Gemma 4 (65.4)", "#6f7d8b", -1.4),
+        (get_val(apertus, "core3_avg"), "Apertus (47.6)", "#8c97a2", 0.9),
+    ]:
+        ax1.axhline(ref_val, ls="--", lw=1.0, color=col, alpha=0.8)
+        ax1.text(x[-1] + 0.14, ref_val + dy, ref_lbl, fontsize=6.9, color=col, va="center", ha="left")
+    ax1.set_xlim(-0.35, len(pts) - 0.65 + 1.55)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(xlabels, fontsize=8.0)
+    ax1.set_ylim(15, 92)
+    ax1.set_xlabel("Faroese Loss-Token Share in SFT Mix", fontsize=8.8)
+    ax1.set_ylabel("Score (% · higher ↑)", fontsize=8.8)
+    ax1.set_title("A. Core Faroese Chat Capabilities (↑)", fontsize=10.2, fontweight="bold", pad=8)
+    ax1.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(frameon=False, fontsize=7.4, loc="upper left", ncol=2)
+
+    # Panel B: Grounding (RAGTruth ↓) & FoNE F1 (↑)
+    ax2_r = ax2.twinx()
+    l1 = ax2.plot(x, rag, "-o", lw=2.4, ms=6.5, color="#b83b3b", label="RAGTruth Halluc % (↓ left)")
+    for xi, yv in zip(x, rag):
+        ax2.text(xi, yv + 0.45, f"{yv:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#b83b3b")
+    ax2.axhline(get_val(gemma, "ragtruth-fo"), ls="--", lw=1.0, color="#b83b3b", alpha=0.45)
+    ax2.text(x[-1], get_val(gemma, "ragtruth-fo") + 0.35, "Gemma 4 (5.2%)", fontsize=6.8, color="#b83b3b", alpha=0.85, ha="right")
+    ax2.axhline(get_val(qwen, "ragtruth-fo"), ls=":", lw=1.0, color="#b83b3b", alpha=0.55)
+    ax2.text(x[-1], get_val(qwen, "ragtruth-fo") - 0.75, "Qwen3.5 (1.6%)", fontsize=6.8, color="#b83b3b", alpha=0.85, ha="right")
+
+    l2 = ax2_r.plot(x, fone, "-s", lw=2.0, ms=6, color="#6c4f99", label="FoNE Micro-F1 (↑ right)")
+    l3 = ax2_r.plot(x, diac, "--^", lw=1.6, ms=5.5, color="#2a8f7b", label="RAGTruth FO Diacritics % (↑ right)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(xlabels, fontsize=8.0)
+    ax2.set_ylim(0, 15.5)
+    ax2_r.set_ylim(15, 108)
+    ax2.set_xlabel("Faroese Loss-Token Share in SFT Mix", fontsize=8.8)
+    ax2.set_ylabel("RAGTruth Hallucination (% · lower ↓)", fontsize=8.6, color="#b83b3b")
+    ax2_r.set_ylabel("FoNE F1 / FO Diacritics (% · higher ↑)", fontsize=8.4, color="#3b4b5c")
+    ax2.set_title("B. Grounding, NER & Faroese Diacritics", fontsize=10.2, fontweight="bold", pad=8)
+    ax2.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax2.spines["top"].set_visible(False)
+    ax2_r.spines["top"].set_visible(False)
+    lines = l1 + l2 + l3
+    ax2.legend(lines, [l.get_label() for l in lines], frameon=False, fontsize=7.2, loc="upper right")
+
+    # Panel C: Base-Regression Faroese Retention
+    ax3.plot(x, mb, "-o", lw=2.2, ms=6.5, color="#1f6aa5", label="MultiBLiMP-fo")
+    ax3.plot(x, sib, "-s", lw=2.2, ms=6, color="#c96a2b", label="SIB-200 7-shot")
+    ax3.plot(x, piqa_np, "-^", lw=2.2, ms=6, color="#1e7d53", label="Global PIQA Nonparallel")
+    ax3.axhline(cpt_reg["multiblimp"], ls="--", lw=1.0, color="#1f6aa5", alpha=0.45)
+    ax3.axhline(cpt_reg["sib200"], ls="--", lw=1.0, color="#c96a2b", alpha=0.45)
+    ax3.axhline(cpt_reg["piqa_nonp"], ls="--", lw=1.0, color="#1e7d53", alpha=0.45)
+    for xi, yv in zip(x, sib):
+        if not np.isnan(yv):
+            ax3.text(xi, yv + 0.55, f"{yv:.1f}", ha="center", va="bottom", fontsize=7.3, color="#a8521b")
+    for xi, yv in zip(x, mb):
+        if not np.isnan(yv):
+            ax3.text(xi, yv + 0.55, f"{yv:.1f}", ha="center", va="bottom", fontsize=7.3, color="#1f6aa5")
+    ax3.set_xticks(x)
+    ax3.set_xticklabels(xlabels, fontsize=8.0)
+    ax3.set_ylim(74, 103)
+    ax3.set_xlabel("Faroese Loss-Token Share in SFT Mix", fontsize=8.8)
+    ax3.set_ylabel("Accuracy (% · higher ↑)", fontsize=8.8)
+    ax3.set_title("C. Completion-Mode Faroese Retention (↑)", fontsize=10.2, fontweight="bold", pad=8)
+    ax3.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.legend(frameon=False, fontsize=7.5, loc="lower left")
+
+    fig.suptitle(
+        "Prelude 9B SFT: Uniform Silo-SFT English + Faroese Mixing Ratio Sweep (LR 1e-5, Linear Decay)",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#14202b",
+        y=1.01,
+    )
+    fig.text(
+        0.01,
+        -0.03,
+        "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Dashed lines in Panel C show Parent CPT anchors (MultiBLiMP 97.4%, SIB-200 87.8%, PIQA nonp 83.0%). Remaining ultra-low FO arms update automatically on completion.",
+        fontsize=7.5,
+        color="#566573",
+    )
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight", pad_inches=0.18, facecolor="#ffffff")
+    plt.close(fig)
+
+
+def render_mono_grid(sweep_data: dict, out_path: Path) -> None:
+    """Render 3-panel graphical ablation of the 17-arm monolingual Faroese SFT grid."""
+    by_arm = {r["arm"]: r for r in sweep_data["mono_grid"]}
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.0), dpi=220)
+    fig.patch.set_facecolor("#ffffff")
+
+    # Panel A: LR sweep at 3 epochs (fo-standard-v1, GBS 8, linear)
+    lr_arms = [
+        ("3e-6", "fo-std-lr3e6-ep3-gbs8-lin"),
+        ("1e-5", "fo-std-lr1e5-ep3-gbs8-lin"),
+        ("3e-5", "fo-std-lr3e5-ep3-gbs8-lin"),
+        ("1e-4", "fo-std-lr1e4-ep3-gbs8-lin"),
+    ]
+    xlr = np.arange(len(lr_arms))
+    ax1.plot(xlr, [get_val(by_arm[a], "core3_avg") for _, a in lr_arms], "-o", lw=2.5, ms=7, color="#14202b", label="Core v0 Avg (↑)")
+    ax1.plot(xlr, [get_val(by_arm[a], "multi-ifeval-fo") for _, a in lr_arms], "-D", lw=1.9, ms=5.5, color="#c96a2b", label="IFEval P-S (↑)")
+    ax1.plot(xlr, [get_val(by_arm[a], "multi-bfcl-fo") for _, a in lr_arms], "-^", lw=1.9, ms=6, color="#1f6aa5", label="BFCL AST (↑)")
+    ax1.plot(xlr, [get_val(by_arm[a], "foqa") for _, a in lr_arms], "-s", lw=1.9, ms=6, color="#1e7d53", label="FoQA F1 (↑)")
+    ax1.plot(xlr, [get_val(by_arm[a], "ragtruth-fo") for _, a in lr_arms], "--x", lw=2.0, ms=6.5, color="#b83b3b", label="RAGTruth Halluc % (↓)")
+    ax1.set_xticks(xlr)
+    ax1.set_xticklabels([lbl for lbl, _ in lr_arms], fontsize=8.5)
+    ax1.set_ylim(0, 72)
+    ax1.set_xlabel("Peak Learning Rate (3 epochs, linear decay)", fontsize=8.6)
+    ax1.set_ylabel("Score (%)", fontsize=8.6)
+    ax1.set_title("A. Learning-Rate Sweep (fo-standard-v1)", fontsize=10.0, fontweight="bold", pad=8)
+    ax1.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(frameon=False, fontsize=7.2, loc="upper right", ncol=2)
+
+    # Panel B: Epoch sweep at LR 1e-5 vs 3e-5 (Core v0 Avg & Val Loss)
+    ep_1e5 = [
+        (1, "fo-std-lr1e5-ep1-gbs8-lin"),
+        (2, "fo-std-lr1e5-ep2-gbs8-lin"),
+        (3, "fo-std-lr1e5-ep3-gbs8-lin"),
+        (5, "fo-std-lr1e5-ep5-gbs8-lin"),
+    ]
+    ep_3e5 = [
+        (1, "fo-std-lr3e5-ep1-gbs8-lin"),
+        (2, "fo-std-lr3e5-ep2-gbs8-lin"),
+        (3, "fo-std-lr3e5-ep3-gbs8-lin"),
+    ]
+    ax2_r = ax2.twinx()
+    l1 = ax2.plot([e for e, _ in ep_1e5], [get_val(by_arm[a], "core3_avg") for _, a in ep_1e5], "-o", lw=2.4, ms=6.5, color="#1f6aa5", label="LR 1e-5 Core Avg (↑)")
+    l2 = ax2.plot([e for e, _ in ep_3e5], [get_val(by_arm[a], "core3_avg") for _, a in ep_3e5], "-s", lw=2.0, ms=6, color="#c96a2b", label="LR 3e-5 Core Avg (↑)")
+    l3 = ax2_r.plot([e for e, _ in ep_1e5], [by_arm[a]["final_val_loss"] for _, a in ep_1e5], "--o", lw=1.7, ms=5.5, color="#1f6aa5", alpha=0.65, label="LR 1e-5 Val Loss (↓)")
+    l4 = ax2_r.plot([e for e, _ in ep_3e5], [by_arm[a]["final_val_loss"] for _, a in ep_3e5], "--s", lw=1.7, ms=5.5, color="#c96a2b", alpha=0.65, label="LR 3e-5 Val Loss (↓)")
+    ax2.set_xticks([1, 2, 3, 5])
+    ax2.set_ylim(28, 49)
+    ax2_r.set_ylim(1.3, 2.15)
+    ax2.set_xlabel("Epochs (fo-standard-v1, GBS 8, linear)", fontsize=8.6)
+    ax2.set_ylabel("Core v0 Avg (% · higher ↑)", fontsize=8.6)
+    ax2_r.set_ylabel("Held-out Val Loss (lower ↓)", fontsize=8.4, color="#566573")
+    ax2.set_title("B. Epochs vs. Quality & Overfitting", fontsize=10.0, fontweight="bold", pad=8)
+    ax2.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax2.spines["top"].set_visible(False)
+    ax2_r.spines["top"].set_visible(False)
+    ls = l1 + l2 + l3 + l4
+    ax2.legend(ls, [l.get_label() for l in ls], frameon=False, fontsize=7.0, loc="upper left", ncol=2)
+
+    # Panel C: Dataset, Schedule & Batch Size Ablation (LR 1e-5, 3 epochs)
+    comp_arms = [
+        ("fo-std\nlin GBS8", "fo-std-lr1e5-ep3-gbs8-lin"),
+        ("fo-std\nconst GBS8", "fo-std-lr1e5-ep3-gbs8-const"),
+        ("fo-std\nGBS16", "fo-std-lr1e5-ep3-gbs16-lin"),
+        ("fo-std\nGBS32", "fo-std-lr1e5-ep3-gbs32-lin"),
+        ("fo-human\ncore", "fo-human-lr1e5-ep3-gbs8-lin"),
+        ("fo-ext\n3 ep", "fo-ext-lr1e5-ep3-gbs8-lin"),
+    ]
+    xc = np.arange(len(comp_arms))
+    w = 0.25
+    b1 = ax3.bar(xc - w, [get_val(by_arm[a], "core3_avg") for _, a in comp_arms], w, color="#1f6aa5", label="Core v0 Avg (↑)")
+    b2 = ax3.bar(xc, [get_val(by_arm[a], "multi-ifeval-fo") for _, a in comp_arms], w, color="#c96a2b", label="IFEval P-S (↑)")
+    b3 = ax3.bar(xc + w, [get_val(by_arm[a], "ragtruth-fo") for _, a in comp_arms], w, color="#b83b3b", label="RAGTruth Halluc (↓)")
+    for bar in b1:
+        h = bar.get_height()
+        ax3.text(bar.get_x() + bar.get_width() / 2, h + 0.8, f"{h:.1f}", ha="center", va="bottom", fontsize=7.0, color="#14202b")
+    ax3.set_xticks(xc)
+    ax3.set_xticklabels([lbl for lbl, _ in comp_arms], fontsize=7.4)
+    ax3.set_ylim(0, 48)
+    ax3.set_ylabel("Score (%)", fontsize=8.6)
+    ax3.set_title("C. Dataset, Schedule & GBS Ablation (LR 1e-5)", fontsize=10.0, fontweight="bold", pad=8)
+    ax3.grid(axis="y", ls="--", alpha=0.35, color="#9aa8b6")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.legend(frameon=False, fontsize=7.3, loc="upper right")
+
+    fig.suptitle(
+        "Prelude 9B Monolingual Faroese SFT Grid — Hyperparameter & Dataset Ablations (17/17 Complete)",
+        fontsize=13.0,
+        fontweight="bold",
+        color="#14202b",
+        y=1.01,
+    )
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight", pad_inches=0.18, facecolor="#ffffff")
+    plt.close(fig)
+
+
 def main() -> None:
     data = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
     render_overview(data, FIG_OVERVIEW)
     render_thinking_comparison(data, FIG_THINKING)
-    print(f"Rendered {FIG_OVERVIEW} and {FIG_THINKING}")
+    rendered = [FIG_OVERVIEW, FIG_THINKING]
+    if SWEEP_PATH.exists():
+        sweep_data = json.loads(SWEEP_PATH.read_text(encoding="utf-8"))
+        render_en_fo_mix_curve(data, sweep_data, FIG_MIX_CURVE)
+        render_mono_grid(sweep_data, FIG_MONO_GRID)
+        rendered.extend([FIG_MIX_CURVE, FIG_MONO_GRID])
+    print("Rendered:", ", ".join(str(p) for p in rendered))
 
 
 if __name__ == "__main__":

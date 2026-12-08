@@ -459,7 +459,223 @@
       }
     },
     {
-      "label": "Prelude 9B SFT \u00b7 90% EN / 10% FO (lr 1e-5)",
+      "label": "Prelude 9B SFT \u00b7 97.5% EN / 2.5% FO",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en97p5-fo2p5-lr1e5",
+      "revision": "c01abc0e4eca",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 51.36,
+          "secondary": {
+            "instruction_strict": 61.77,
+            "instruction_loose": 63.69,
+            "prompt_loose": 53.17
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 64.88,
+          "diagnostics": {
+            "raw_json_pct": 100.0,
+            "fence_json_pct": 100.0,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 80.91,
+          "secondary": {
+            "em": 63.17
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.5
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 2.38,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 72.8,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 97.3
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 33.0,
+          "secondary": {
+            "micro_f1": 22.43
+          },
+          "diagnostics": {
+            "raw_json_pct": 93.4
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 36.89,
+        "piqa_nonp": 85.0,
+        "sib200": 83.82
+      },
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (74.4k) + 2x fo-standard-v1 (8.7k)."
+    },
+    {
+      "label": "Prelude 9B SFT \u00b7 100% EN / 0% FO (ctrl)",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en100-ctrl-lr1e5",
+      "revision": "9f3de4e2c824",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 51.82,
+          "secondary": {
+            "instruction_strict": 61.98,
+            "instruction_loose": 63.69,
+            "prompt_loose": 53.65
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.84,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 78.49,
+          "secondary": {
+            "em": 61.02
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.5
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 2.21,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 77.8,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 98.8
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 26.74,
+          "secondary": {
+            "micro_f1": 18.16
+          },
+          "diagnostics": {
+            "raw_json_pct": 74.6
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 97.84,
+        "piqa_par": 30.1,
+        "piqa_nonp": 82.0,
+        "sib200": 84.31
+      },
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN-only control."
+    },
+    {
+      "label": "Prelude 9B SFT \u00b7 95% EN / 5% FO",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en95-fo05-lr1e5",
+      "revision": "9f946acc839c",
+      "group": "prelude_sft_mix",
+      "mode": "non_thinking_greedy",
+      "sampling": "temp=0.0, enable_thinking=false",
+      "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 49.08,
+          "secondary": {
+            "instruction_strict": 61.18,
+            "instruction_loose": 63.17,
+            "prompt_loose": 51.22
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 61.64,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 76.14,
+          "secondary": {
+            "em": 57.02
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.8
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 2.03,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 57.9,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 98.4
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 30.52,
+          "secondary": {
+            "micro_f1": 20.36
+          },
+          "diagnostics": {
+            "raw_json_pct": 85.5
+          }
+        },
+        "zebra-puzzles-easy-fo": {
+          "status": "not_run"
+        },
+        "zebra-puzzles-hard-fo": {
+          "status": "not_run"
+        }
+      },
+      "base_regression": {
+        "multiblimp": 98.28,
+        "piqa_par": 32.04,
+        "piqa_nonp": 84.0,
+        "sib200": 84.8
+      },
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN + 2x fo-standard-v1."
+    },
+    {
+      "label": "Prelude 9B SFT \u00b7 90% EN / 10% FO",
       "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en90-fo10-lr1e5",
       "revision": "68f97f70e1fc",
       "group": "prelude_sft_mix",
@@ -531,7 +747,7 @@
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN + 2x fo-standard-v1."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 75% EN / 25% FO (lr 1e-5)",
+      "label": "Prelude 9B SFT \u00b7 75% EN / 25% FO",
       "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en75-fo25-lr1e5",
       "revision": "a0e4628b852a",
       "group": "prelude_sft_mix",
@@ -603,7 +819,7 @@
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN + 2x fo-standard-v1."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 50% EN / 50% FO (lr 1e-5)",
+      "label": "Prelude 9B SFT \u00b7 50% EN / 50% FO",
       "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en50-fo50-lr1e5",
       "revision": "b23294e4f9fb",
       "group": "prelude_sft_mix",
@@ -675,7 +891,7 @@
       "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN + 2x fo-standard-v1."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 Mono fo-std (lr 1e-5, 3 ep)",
+      "label": "Prelude 9B SFT \u00b7 Mono fo-std (1e-5, 3ep)",
       "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep3-gbs8-lin",
       "revision": "485e9fc40cd9",
       "group": "prelude_sft_mono",
@@ -747,7 +963,7 @@
       "provenance_note": "Monolingual fo-standard-v1 (4,371 rows), 3 epochs, GBS 8, linear decay."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 Mono fo-std (lr 1e-5, 2 ep)",
+      "label": "Prelude 9B SFT \u00b7 Mono fo-std (1e-5, 2ep)",
       "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr1e5-ep2-gbs8-lin",
       "revision": "1b1769aa9e9a",
       "group": "prelude_sft_mono",
@@ -819,7 +1035,7 @@
       "provenance_note": "Monolingual fo-standard-v1, 2 epochs, lowest val loss (1.434), top mono FoNE."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 Mono fo-std (lr 3e-6, 3 ep)",
+      "label": "Prelude 9B SFT \u00b7 Mono fo-std (3e-6, 3ep)",
       "model_id": "local/prelude-cpt1e5-3ep-sft-fo-std-lr3e6-ep3-gbs8-lin",
       "revision": "de718f112a84",
       "group": "prelude_sft_mono",
@@ -891,7 +1107,7 @@
       "provenance_note": "Monolingual fo-standard-v1, 3 epochs, gentler LR 3e-6."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 Mono fo-human (lr 1e-5, 3 ep)",
+      "label": "Prelude 9B SFT \u00b7 Mono fo-human (1e-5, 3ep)",
       "model_id": "local/prelude-cpt1e5-3ep-sft-fo-human-lr1e5-ep3-gbs8-lin",
       "revision": "36fc3c7713d5",
       "group": "prelude_sft_mono",
@@ -963,7 +1179,7 @@
       "provenance_note": "Monolingual fo-human-core-v1 (12 bins / 5 steps)."
     },
     {
-      "label": "Prelude 9B SFT \u00b7 Mono fo-ext (lr 1e-5, 3 ep)",
+      "label": "Prelude 9B SFT \u00b7 Mono fo-ext (1e-5, 3ep)",
       "model_id": "local/prelude-cpt1e5-3ep-sft-fo-ext-lr1e5-ep3-gbs8-lin",
       "revision": "a4da21b51497",
       "group": "prelude_sft_mono",

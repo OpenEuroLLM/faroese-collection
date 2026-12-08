@@ -2,30 +2,32 @@
 
 ![Faroese post-training overview](../figures/faroese-sft-overview.png)
 
-This page documents our post-training (SFT / instruct) evaluation baselines, our first **Prelude 9B CPT → SFT** results (17-arm monolingual Faroese hyperparameter/data grid + uniform `LumiOpen/Silo-SFT-v1` EN + `fo-standard-v1` mixing sweep), and our provisional screening suite ([`configs/sft-suite-v0.json`](../configs/sft-suite-v0.json)), developed for [Issue #4](https://github.com/OpenEuroLLM/faroese-collection/issues/4). All runs use 0-shot chat prompts, 10 bootstrap iterations, and our patched EuroEval fork (`faroese/sft-scorer-fixes@ecb90d5f4`) correcting four upstream scorer bugs.
+![Prelude 9B SFT EN+FO Mixing Curve](../figures/faroese-sft-en-fo-mix-curve.png)
+
+This page documents our post-training (SFT / instruct) evaluation baselines, our first **Prelude 9B CPT → SFT** results (17-arm monolingual Faroese hyperparameter/data grid + uniform `LumiOpen/Silo-SFT-v1` EN + `fo-standard-v1` mixing sweep), and our provisional screening suite ([`configs/sft-suite-v0.json`](../configs/sft-suite-v0.json)), developed for [Issue #4](https://github.com/OpenEuroLLM/faroese-collection/issues/4). All runs use 0-shot chat prompts, 10 bootstrap iterations, and our patched EuroEval fork (`faroese/sft-scorer-fixes@ecb90d5f4`).
 
 - **Structured overview data (baselines + Prelude SFT highlights):** [`results/sft-v0-baselines-20261208.json`](../results/sft-v0-baselines-20261208.json)
 - **Complete unfiltered Prelude SFT sweep data (17 mono + 8 EN+FO mix + base-regression):** [`results/sft-v0-prelude-sweeps-20261208.json`](../results/sft-v0-prelude-sweeps-20261208.json)
 - **Provisional `v0` suite manifest:** [`configs/sft-suite-v0.json`](../configs/sft-suite-v0.json)
-- **Step 1 broad sweep config:** [`configs/sft-sweep-v1.json`](../configs/sft-sweep-v1.json)
 - **Chart & table tools:** [`scripts/render_sft_results.py`](../scripts/render_sft_results.py), [`scripts/summarize_sft_v0.py`](../scripts/summarize_sft_v0.py), [`scripts/analyze_sft_sweep.py`](../scripts/analyze_sft_sweep.py)
 
 ---
 
 ## Key Takeaways
 
-1. **First Prelude 9B EN+FO SFT mixes beat Apertus 8B Instruct across the board and match Qwen3.5-9B on FoQA (non-thinking greedy):**
-   - Starting from **Prelude CPT · LR 1e-5 · 3 passes** (step 7441), monolingual Faroese SFT (`fo-std-lr1e5-ep3-gbs8-lin`) establishes a clean Faroese baseline (**`40.7`** Core v0 Avg: IFEval `20.6%`, BFCL `57.3%`, FoQA `44.2`, RAGTruth `12.40%`, FoNE `38.8%`) while preserving all base-regression scores (`MultiBLiMP 97.8%`, `PIQA 33.0% / 83.0%`, `SIB-200 86.8%`).
-   - Mixing uniform `LumiOpen/Silo-SFT-v1` English (`<think>` stripped, decontaminated) with 2× `fo-standard-v1` at `lr=1e-5` (linear decay) produces a **+20.2 pt** Core v0 Avg jump from `40.7` (100% FO) → `54.7` (50/50) → `59.4` (75/25) → **`60.9`** (90% EN / 10% FO):
-     - **`mix-en90-fo10-lr1e5`** reaches **`45.2%`** MultiIFEval Prompt-Strict (`+3.4` over Apertus 8B Instruct), **`61.4%`** MultiBFCL Fixed AST (`+29.1` over Apertus), **`76.0 / 59.8`** FoQA F1 / EM (virtually tied with Qwen3.5-9B `76.4` F1 and `+5.2` pts higher EM), and **`3.12%`** RAGTruth hallucination (beating both Apertus `3.86%` and Gemma 4 12B IT `5.18%`, with `0.0%` empty answers and `97.7%` Faroese diacritics).
-   - Completion-mode Faroese regression remains intact through 10% FO (`MultiBLiMP 98.71%`, `PIQA nonp 83.0%`), with a modest dip on `SIB-200 7-shot` (`87.75%` CPT → `86.27%` → `85.29%` → `84.31%`). Lower-FO arms (`5%`, `2.5%`, `1.25%`, `0.5%`, and `0%` EN-only control) are currently finishing training/evaluation to locate the exact Faroese degradation knee.
-2. **Monolingual SFT hyperparameter lessons (`17/17` complete):**
-   - **`lr=1e-5` with linear decay to 10%** is the clear sweet spot on `fo-standard-v1`. Higher LRs (`3e-5`, `1e-4`) and constant schedules degrade IFEval, RAGTruth, and SIB-200 (`1e-4` collapses to `7.6%` IFEval / `34.3%` RAGTruth).
-   - `fo-human-core-v1` alone (12 bins / 5 steps) barely leaves CPT and fails `<|im_end|>` stopping on short Faroese chat probes; `fo-extended-v1` degrades IFEval (`14.7%`), FoQA (`16.0`), and RAGTruth (`29.0%`).
-3. **Fast `v0` core tasks separate instruct models cleanly in ~12–15 min/checkpoint (non-thinking greedy), while 32K thinking transforms Zebra logic and IFEval:**
-   - On `zebra-puzzles-easy-fo`, whole-puzzle accuracy jumps from `0.7% → 87.2%` (`Qwen3.5-9B`) and `18.2% → 90.4%` (`Gemma 4 12B IT`); on `multi-ifeval-fo` Prompt-Strict, `+24.1` pts (`Qwen3.5-9B`) and `+19.5` pts (`Gemma 4 12B IT`). We keep non-thinking greedy for fast sweep screening and reserve 32K thinking + Zebra for finalists.
-4. **Diagnostic pairing caught a real caveat on `ragtruth-fo`:**
-   - Pairing `ragtruth-fo` with `empty%` and `avgWords` caught that `Gemma 4 12B IT` (32K thinking) had **10.2% empty answers** (vs. `0.0%` across all Prelude SFT and non-thinking baselines). All Prelude EN+FO mixes maintain `0.0%` empty rate and `97.3%–99.6%` Faroese diacritics rate.
+1. **Prelude 9B SFT at 97.5% EN / 2.5% FO (`mix-en97p5-fo2p5-lr1e5`) surpasses Gemma 4 12B IT (no-think) on Core v0 Avg (`65.7` vs `65.4`) and sets the top FoQA score across all tested models (`80.9` F1):**
+   - Starting from **Prelude CPT · LR 1e-5 · 3 passes** (step 7441), monolingual Faroese SFT (`fo-std-lr1e5-ep3-gbs8-lin`) scores **`40.7`** Core v0 Avg (`20.6%` IFEval, `57.3%` BFCL, `44.2` FoQA, `12.40%` RAGTruth).
+   - Adding uniform `LumiOpen/Silo-SFT-v1` English (`<think>` stripped, decontaminated) alongside 2× `fo-standard-v1` (`lr=1e-5`, linear decay) drives a smooth, monotonic **+25.0 pt** Core v0 Avg jump: `40.7` (100% FO) → `54.7` (50% FO) → `59.4` (25% FO) → `60.9` (10% FO) → `62.3` (5% FO) → **`65.7`** (2.5% FO), beating the 100% English-only control (**`64.1`**):
+     - **`mix-en97p5-fo2p5-lr1e5`** achieves **`51.4%`** MultiIFEval Prompt-Strict (`+9.6` over Apertus 8B IT), **`64.9%`** MultiBFCL Fixed AST (`+3.0` over the 100% EN control, `100.0%` raw JSON), **`80.9 / 63.2`** FoQA F1 / EM (beating Qwen3.5-9B `76.4 / 54.6` and Gemma 4 12B IT `70.4 / 44.0` — and even beating both 32K thinking baselines), and **`2.38%`** RAGTruth hallucination (`0.0%` empty, `97.3%` Faroese diacritics).
+   - **Design note (EN-extended, not token-matched):** Each EN+FO mix holds Faroese fixed at **2× `fo-standard-v1`** (8,742 conversations) and expands the uniform `LumiOpen/Silo-SFT-v1` English sample (no repeats) to hit the target FO loss-token share (e.g., ~17.1k EN at 90/10, ~36k EN at 95/5, 74.4k EN at 97.5/2.5, 150.8k EN at 98.75/1.25, 380k EN at 99.5/0.5). The `100% EN / 0% FO` control (`mix-en100-ctrl-lr1e5`, Core v0 Avg **`64.1`**) uses the exact **17,100 EN rows** from the 90/10 mix (so it is EN-volume-matched to `90/10`, not to `97.5/2.5`).
+   - Completion-mode Faroese retention stays remarkably strong all the way down to 2.5% FO (`MultiBLiMP 97.84%`, `Global PIQA nonparallel 85.0%` — highest in the sweep, `SIB-200 7-shot 83.82%`). The final two ultra-low-FO arms (`1.25%` and `0.5%` FO) are training now to map the rest of the tail.
+2. **Monolingual SFT hyperparameter ablations (`17/17` complete):**
+   - **`lr=1e-5` with linear decay to 10%** is the clear optimum on `fo-standard-v1`; `3e-5`, `1e-4`, and constant LR schedules all degrade IFEval, RAGTruth, and SIB-200.
+   - `fo-human-core-v1` alone (12 bins / 5 steps) barely leaves CPT and fails `<|im_end|>` stopping on short Faroese probes; `fo-extended-v1` alone hurts IFEval (`14.7%`), FoQA (`16.0`), and RAGTruth (`29.0%`).
+3. **32K thinking mode vs. fast non-thinking screening:**
+   - On `Qwen3.5-9B` and `Gemma 4 12B IT`, 32K thinking unlocks `zebra-puzzles-easy-fo` (`0.7% → 87.2%` and `18.2% → 90.4%`) and adds `+20–24` pts on `multi-ifeval-fo`. We keep non-thinking greedy for fast sweep screening and reserve 32K thinking + Zebra for finalists.
+
+![Prelude 9B Monolingual SFT Grid Ablations](../figures/faroese-sft-mono-grid.png)
 
 ![Thinking vs Non-Thinking comparison](../figures/faroese-sft-thinking-vs-nonthinking.png)
 
@@ -41,14 +43,17 @@ This page documents our post-training (SFT / instruct) evaluation baselines, our
 | **Gemma 4 12B IT · no-think (greedy)** | **65.4** | 54.8 / 66.4 / 61.4 | 70.9% | 70.4 / 44.0 | 5.18% | 46.4% | 18.2% / 45.0% | 0.0% / 31.2% |
 | **Apertus 8B Instruct (greedy)** | **47.6** | 41.8 / 52.9 / 44.3 | 32.3% | 68.9 / 45.5 | 3.86% | 32.3% | 0.0% / 0.0% | 0.0% / 0.0% |
 | **Llama-3.2-3B Faroese Instruct (exploratory)** | **22.7** | 16.8 / 27.7 / 18.3 | 23.1% | 28.3 / 5.2 | 6.96% | 26.0% | 0.0% / 0.0% | 0.0% / 0.0% |
-| **Prelude 9B SFT · 90% EN / 10% FO (lr 1e-5)** | **60.9** | 45.2 / 56.7 / 47.9 | 61.4% | 76.0 / 59.8 | 3.12% | 32.8% | — | — |
-| **Prelude 9B SFT · 75% EN / 25% FO (lr 1e-5)** | **59.4** | 44.8 / 56.0 / 46.8 | 58.3% | 75.1 / 58.6 | 4.17% | 29.1% | — | — |
-| **Prelude 9B SFT · 50% EN / 50% FO (lr 1e-5)** | **54.7** | 40.4 / 51.2 / 42.5 | 57.9% | 66.0 / 44.7 | 5.83% | 33.9% | — | — |
-| **Prelude 9B SFT · Mono fo-std (lr 1e-5, 3 ep)** | **40.7** | 20.6 / 31.8 / 21.1 | 57.3% | 44.2 / 17.8 | 12.40% | 38.8% | — | — |
-| **Prelude 9B SFT · Mono fo-std (lr 1e-5, 2 ep)** | **33.8** | 21.7 / 33.3 / 22.7 | 56.6% | 23.1 / 1.9 | 10.92% | 41.5% | — | — |
-| **Prelude 9B SFT · Mono fo-std (lr 3e-6, 3 ep)** | **35.1** | 24.1 / 36.8 / 25.3 | 55.4% | 25.8 / 6.9 | 10.59% | 36.8% | — | — |
-| **Prelude 9B SFT · Mono fo-human (lr 1e-5, 3 ep)** | **35.3** | 24.6 / 36.3 / 27.0 | 56.8% | 24.4 / 0.9 | 8.04% | 40.4% | — | — |
-| **Prelude 9B SFT · Mono fo-ext (lr 1e-5, 3 ep)** | **29.4** | 14.7 / 26.1 / 15.4 | 57.4% | 16.0 / 1.2 | 29.01% | 34.4% | — | — |
+| **Prelude 9B SFT · 97.5% EN / 2.5% FO** | **65.7** | 51.4 / 61.8 / 53.2 | 64.9% | 80.9 / 63.2 | 2.38% | 33.0% | — | — |
+| **Prelude 9B SFT · 100% EN / 0% FO (ctrl)** | **64.0** | 51.8 / 62.0 / 53.6 | 61.8% | 78.5 / 61.0 | 2.21% | 26.7% | — | — |
+| **Prelude 9B SFT · 95% EN / 5% FO** | **62.3** | 49.1 / 61.2 / 51.2 | 61.6% | 76.1 / 57.0 | 2.03% | 30.5% | — | — |
+| **Prelude 9B SFT · 90% EN / 10% FO** | **60.9** | 45.2 / 56.7 / 47.9 | 61.4% | 76.0 / 59.8 | 3.12% | 32.8% | — | — |
+| **Prelude 9B SFT · 75% EN / 25% FO** | **59.4** | 44.8 / 56.0 / 46.8 | 58.3% | 75.1 / 58.6 | 4.17% | 29.1% | — | — |
+| **Prelude 9B SFT · 50% EN / 50% FO** | **54.7** | 40.4 / 51.2 / 42.5 | 57.9% | 66.0 / 44.7 | 5.83% | 33.9% | — | — |
+| **Prelude 9B SFT · Mono fo-std (1e-5, 3ep)** | **40.7** | 20.6 / 31.8 / 21.1 | 57.3% | 44.2 / 17.8 | 12.40% | 38.8% | — | — |
+| **Prelude 9B SFT · Mono fo-std (1e-5, 2ep)** | **33.8** | 21.7 / 33.3 / 22.7 | 56.6% | 23.1 / 1.9 | 10.92% | 41.5% | — | — |
+| **Prelude 9B SFT · Mono fo-std (3e-6, 3ep)** | **35.1** | 24.1 / 36.8 / 25.3 | 55.4% | 25.8 / 6.9 | 10.59% | 36.8% | — | — |
+| **Prelude 9B SFT · Mono fo-human (1e-5, 3ep)** | **35.3** | 24.6 / 36.3 / 27.0 | 56.8% | 24.4 / 0.9 | 8.04% | 40.4% | — | — |
+| **Prelude 9B SFT · Mono fo-ext (1e-5, 3ep)** | **29.4** | 14.7 / 26.1 / 15.4 | 57.4% | 16.0 / 1.2 | 29.01% | 34.4% | — | — |
 
 *Notes:*
 - **Core v0 Avg** = unweighted mean of `multi-ifeval-fo` Prompt-Strict, `multi-bfcl-fo` Fixed AST, and `FoQA` F1.
@@ -68,14 +73,17 @@ This page documents our post-training (SFT / instruct) evaluation baselines, our
 | **Gemma 4 12B IT · no-think (greedy)** | 100.0% / 100.0% | 96.5% | 0.8% / 3.1 w | 0.0% / 99.2 w | 96.9% |
 | **Apertus 8B Instruct (greedy)** | 99.6% / 99.6% | 98.4% | 0.0% / 3.0 w | 3.1% / 117.6 w | 96.9% |
 | **Llama-3.2-3B Faroese Instruct (exploratory)** | 99.2% / 99.2% | 91.0% | 21.1% / 7.3 w | 0.0% / 49.2 w | 98.8% |
-| **Prelude 9B SFT · 90% EN / 10% FO (lr 1e-5)** | 99.6% / 99.6% | 82.8% | 0.0% / 2.5 w | 0.0% / 61.9 w | 97.7% |
-| **Prelude 9B SFT · 75% EN / 25% FO (lr 1e-5)** | 99.6% / 99.6% | 79.7% | 0.0% / 2.3 w | 0.0% / 54.5 w | 97.3% |
-| **Prelude 9B SFT · 50% EN / 50% FO (lr 1e-5)** | 99.6% / 99.6% | 87.9% | 0.0% / 4.5 w | 0.0% / 86.1 w | 99.6% |
-| **Prelude 9B SFT · Mono fo-std (lr 1e-5, 3 ep)** | 99.2% / 99.2% | 99.6% | 0.0% / 8.4 w | 0.0% / 160.9 w | 99.6% |
-| **Prelude 9B SFT · Mono fo-std (lr 1e-5, 2 ep)** | 98.4% / 98.4% | 99.6% | 0.0% / 13.7 w | 0.0% / 222.0 w | 100.0% |
-| **Prelude 9B SFT · Mono fo-std (lr 3e-6, 3 ep)** | 98.8% / 98.8% | 95.7% | 0.0% / 12.6 w | 0.0% / 215.5 w | 98.8% |
-| **Prelude 9B SFT · Mono fo-human (lr 1e-5, 3 ep)** | 98.8% / 98.8% | 96.1% | 0.0% / 14.0 w | 0.0% / 138.9 w | 99.2% |
-| **Prelude 9B SFT · Mono fo-ext (lr 1e-5, 3 ep)** | 98.8% / 98.8% | 89.8% | 0.0% / 12.0 w | 0.0% / 125.4 w | 99.6% |
+| **Prelude 9B SFT · 97.5% EN / 2.5% FO** | 100.0% / 100.0% | 93.4% | 0.0% / 2.5 w | 0.0% / 72.8 w | 97.3% |
+| **Prelude 9B SFT · 100% EN / 0% FO (ctrl)** | 99.6% / 99.6% | 74.6% | 0.0% / 2.5 w | 0.0% / 77.8 w | 98.8% |
+| **Prelude 9B SFT · 95% EN / 5% FO** | 99.6% / 99.6% | 85.5% | 0.0% / 2.8 w | 0.0% / 57.9 w | 98.4% |
+| **Prelude 9B SFT · 90% EN / 10% FO** | 99.6% / 99.6% | 82.8% | 0.0% / 2.5 w | 0.0% / 61.9 w | 97.7% |
+| **Prelude 9B SFT · 75% EN / 25% FO** | 99.6% / 99.6% | 79.7% | 0.0% / 2.3 w | 0.0% / 54.5 w | 97.3% |
+| **Prelude 9B SFT · 50% EN / 50% FO** | 99.6% / 99.6% | 87.9% | 0.0% / 4.5 w | 0.0% / 86.1 w | 99.6% |
+| **Prelude 9B SFT · Mono fo-std (1e-5, 3ep)** | 99.2% / 99.2% | 99.6% | 0.0% / 8.4 w | 0.0% / 160.9 w | 99.6% |
+| **Prelude 9B SFT · Mono fo-std (1e-5, 2ep)** | 98.4% / 98.4% | 99.6% | 0.0% / 13.7 w | 0.0% / 222.0 w | 100.0% |
+| **Prelude 9B SFT · Mono fo-std (3e-6, 3ep)** | 98.8% / 98.8% | 95.7% | 0.0% / 12.6 w | 0.0% / 215.5 w | 98.8% |
+| **Prelude 9B SFT · Mono fo-human (1e-5, 3ep)** | 98.8% / 98.8% | 96.1% | 0.0% / 14.0 w | 0.0% / 138.9 w | 99.2% |
+| **Prelude 9B SFT · Mono fo-ext (1e-5, 3ep)** | 98.8% / 98.8% | 89.8% | 0.0% / 12.0 w | 0.0% / 125.4 w | 99.6% |
 
 ---
 
@@ -88,18 +96,18 @@ All Prelude SFT checkpoints start from **Prelude CPT · LR 1e-5 · 3 passes** (s
 
 ### 3a. Uniform `LumiOpen/Silo-SFT-v1` EN + 2× `fo-standard-v1` Mixing Sweep (`prelude-sft-en-fo-mix-v1`)
 
-Fixed `lr=1e-5`, linear decay to 10%, 1 epoch over each mix (`<think>` stripped, decontaminated against `cpt-prelude-megacrawl-v1/exclusion`). `PEND` marks arms currently training or evaluating on TensorWave.
+Fixed `lr=1e-5`, linear decay to 10%, 1 epoch over each mix (`<think>` stripped, decontaminated against `cpt-prelude-megacrawl-v1/exclusion`). `PEND` marks the two remaining ultra-low-FO arms currently training on TensorWave.
 
 | Arm | Target Mix | Status | Core v0 Avg ↑ | IFEval (P-S / I-S / P-L) ↑ | BFCL AST ↑ | FoQA (F1 / EM) ↑ | RAGTruth ↓ (avgW / empty%) | FoNE F1 ↑ (JSON%) | MultiBLiMP ↑ | PIQA par / nonp ↑ | SIB-200 ↑ |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `mix-en50-fo50-lr1e5` | 50% EN / 50% FO | Complete | 54.7 | 40.44 / 51.22 / 42.45 | 57.85% | 65.95 / 44.67 | 5.83% (86.1w / 0.0%) | 33.89% (87.9%) | 98.71% | 29.13% / 81.00% | 86.27% |
 | `mix-en75-fo25-lr1e5` | 75% EN / 25% FO | Complete | 59.4 | 44.78 / 55.97 / 46.81 | 58.32% | 75.09 / 58.62 | 4.17% (54.5w / 0.0%) | 29.11% (79.7%) | 98.71% | 32.04% / 84.00% | 85.29% |
 | `mix-en90-fo10-lr1e5` | 90% EN / 10% FO | Complete | 60.9 | 45.18 / 56.72 / 47.90 | 61.41% | 76.04 / 59.79 | 3.12% (61.9w / 0.0%) | 32.78% (82.8%) | 98.71% | 32.04% / 83.00% | 84.31% |
-| `mix-en95-fo05-lr1e5` | 95% EN / 5% FO | Evals running | PEND | PEND | 61.64% | PEND | PEND | PEND | 98.28% | 32.04% / 84.00% | 84.80% |
-| `mix-en97p5-fo2p5-lr1e5` | 97.5% EN / 2.5% FO | Evals running | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND |
+| `mix-en95-fo05-lr1e5` | 95% EN / 5% FO | Complete | 62.3 | 49.08 / 61.18 / 51.22 | 61.64% | 76.14 / 57.02 | 2.03% (57.9w / 0.0%) | 30.52% (85.5%) | 98.28% | 32.04% / 84.00% | 84.80% |
+| `mix-en97p5-fo2p5-lr1e5` | 97.5% EN / 2.5% FO | Complete | 65.7 | 51.36 / 61.77 / 53.17 | 64.88% | 80.91 / 63.17 | 2.38% (72.8w / 0.0%) | 33.00% (93.4%) | 97.84% | 36.89% / 85.00% | 83.82% |
 | `mix-en98p75-fo1p25-lr1e5` | 98.75% EN / 1.25% FO | Training | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND |
 | `mix-en99p5-fo0p5-lr1e5` | 99.5% EN / 0.5% FO | Training | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND | PEND |
-| `mix-en100-ctrl-lr1e5` | 100% EN / 0% FO (ctrl) | Evals running | PEND | PEND | 61.84% | PEND | PEND | PEND | 97.84% | 30.10% / 82.00% | PEND |
+| `mix-en100-ctrl-lr1e5` | 100% EN / 0% FO (ctrl) | Complete | 64.0 | 51.82 / 61.98 / 53.65 | 61.84% | 78.49 / 61.02 | 2.21% (77.8w / 0.0%) | 26.74% (74.6%) | 97.84% | 30.10% / 82.00% | 84.31% |
 
 ### 3b. Complete Monolingual Faroese SFT Grid (`prelude-sft-fo-mono-grid-v1`, 17/17 Complete)
 
@@ -127,22 +135,14 @@ Fixed `lr=1e-5`, linear decay to 10%, 1 epoch over each mix (`<think>` stripped,
 
 ## 4. Upstream EuroEval Scorer Fixes Applied (`faroese/sft-scorer-fixes@ecb90d5f4`)
 
-Before locking baselines, we fixed four bugs in our local EuroEval fork (all unit-tested and candidates for upstream PRs):
-
-1. **`multi-bfcl-fo` metadata alignment + strict AST validation + markdown-fence stripping:**
-   - Aligned `scoring_dataset` order with fresh-then-cached predictions (`generation.py`).
-   - Enforced official BFCL AST semantics (`tool_calling.py`): reject unexpected/invented arguments, validate all supplied optional arguments, and apply case-insensitive string normalization (dropping `Qwen3.5-9B` no-think from `72.46%` native to `67.46%` strict).
-   - Stripped markdown code fences (```` ```json ... ``` ````) before `json.loads()` — required for reasoning models where EuroEval disables structured decoding (`Gemma 4 12B IT` thinking jumped from `0.00%` to `72.30%`; `Qwen3.5-9B` thinking from `55.39%` to `70.00%`).
-2. **`multi-ifeval-fo` canonical 4-metric parity:**
-   - Switched word counting from `nltk.word_tokenize` (which counted punctuation, affecting 50/711 constraints) to `RegexpTokenizer(r"\w+")` matching Google IFEval / `lm-eval`, and emitted all 4 canonical metrics (`instruction_accuracy`, `prompt_strict_accuracy`, `instruction_loose_accuracy`, `prompt_loose_accuracy`).
-3. **`zebra-puzzles-easy/hard-fo` exact house-key matching, overcomplete-set penalty & nested-list safety:**
-   - Required exact house-key matching instead of sorting values blindly, penalized overcomplete attribute lists (eliminating the bug where listing all attributes in every house scored 100% cell accuracy; `Qwen3.5-9B` no-think cell accuracy dropped from `34.90%` to `14.96%`), and coerced malformed nested JSON lists safely instead of crashing.
-4. **Reasoning-mode budget & sampling overrides:**
-   - Added `EUROEVAL_REASONING_MAX_TOKENS` (default `8,192`; set to `32,768` for thinking sweeps) and `EUROEVAL_TEMPERATURE` / `EUROEVAL_TOP_P`, paired with vLLM `--reasoning-parser qwen3` / `gemma4` and `--generative-type reasoning` so `<think>` blocks do not leak into downstream scorers like `ragtruth-fo`.
+1. **`multi-bfcl-fo`:** Aligned `scoring_dataset` order, enforced official BFCL strict AST optional/extra-arg validation, and stripped markdown fences for reasoning models.
+2. **`multi-ifeval-fo`:** Switched word counting to `RegexpTokenizer(r"\w+")` and emitted all 4 canonical IFEval metrics.
+3. **`zebra-puzzles-easy/hard-fo`:** Required exact house-key matching, penalized overcomplete attribute sets, and handled nested JSON lists safely.
+4. **Reasoning-mode overrides:** Added `EUROEVAL_REASONING_MAX_TOKENS`, `EUROEVAL_TEMPERATURE`, and `EUROEVAL_TOP_P` paired with vLLM `--reasoning-parser`.
 
 ---
 
 ## 5. Next Steps Toward `sft-suite-v1`
 
-- Complete the remaining 5 low-FO arms (`5%`, `2.5%`, `1.25%`, `0.5%`, and `0%` EN-only control) of `prelude-sft-en-fo-mix-v1` to map the full EN+FO capability vs. Faroese retention Pareto frontier.
-- Test adding `fo-extended-v1` on top of the optimal EN+FO mix ratio, and run finalist evaluations (including `sib200-7shot-v2`, chat-mode `GSM-Symbolic` / `BOUQuET` / `FLORES-200`, and 32K thinking + Zebra for thinking-trained variants).
+- Finish the remaining 2 ultra-low-FO arms (`1.25%` and `0.5%` FO) to complete the EN+FO Pareto curve.
+- Test adding `fo-extended-v1` at the optimal EN+FO ratio (~2.5%–5% FO), and run finalist evaluations (chat-mode `GSM-Symbolic` / `BOUQuET` / `FLORES-200`, `sib200-7shot-v2`, and 32K thinking + Zebra for thinking-trained variants).
