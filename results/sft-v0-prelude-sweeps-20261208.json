@@ -1440,7 +1440,7 @@
         "sib200": 86.27
       },
       "arm": "mix-en50-fo50-lr1e5",
-      "target_mix": "50% EN / 50% FO",
+      "target_mix": "50% EN / 50% FO (1.9k EN)",
       "exported": true,
       "v0_completed": true
     },
@@ -1515,7 +1515,7 @@
         "sib200": 85.29
       },
       "arm": "mix-en75-fo25-lr1e5",
-      "target_mix": "75% EN / 25% FO",
+      "target_mix": "75% EN / 25% FO (5.7k EN)",
       "exported": true,
       "v0_completed": true
     },
@@ -1590,7 +1590,7 @@
         "sib200": 84.31
       },
       "arm": "mix-en90-fo10-lr1e5",
-      "target_mix": "90% EN / 10% FO",
+      "target_mix": "90% EN / 10% FO (17.1k EN)",
       "exported": true,
       "v0_completed": true
     },
@@ -1665,7 +1665,7 @@
         "sib200": 84.8
       },
       "arm": "mix-en95-fo05-lr1e5",
-      "target_mix": "95% EN / 5% FO",
+      "target_mix": "95% EN / 5% FO (36.2k EN)",
       "exported": true,
       "v0_completed": true
     },
@@ -1740,7 +1740,7 @@
         "sib200": 83.82
       },
       "arm": "mix-en97p5-fo2p5-lr1e5",
-      "target_mix": "97.5% EN / 2.5% FO",
+      "target_mix": "97.5% EN / 2.5% FO (74.4k EN)",
       "exported": true,
       "v0_completed": true
     },
@@ -1815,18 +1815,67 @@
         "sib200": 83.33
       },
       "arm": "mix-en98p75-fo1p25-lr1e5",
-      "target_mix": "98.75% EN / 1.25% FO",
+      "target_mix": "98.75% EN / 1.25% FO (150.8k EN)",
       "exported": true,
       "v0_completed": true
     },
     {
       "label": "mix-en99p5-fo0p5-lr1e5",
-      "model_id": "local/mix-en99p5-fo0p5-lr1e5",
-      "revision": "local",
+      "model_id": "local/prelude-cpt1e5-3ep-sft-mix-en99p5-fo0p5-lr1e5",
+      "revision": "004ecb6c6ee9",
       "group": "prelude_sft_mix",
       "mode": "non_thinking_greedy",
       "sampling": "temp=0.0, enable_thinking=false",
       "scores": {
+        "multi-ifeval-fo": {
+          "status": "complete",
+          "value": 55.45,
+          "secondary": {
+            "instruction_strict": 65.74,
+            "instruction_loose": 68.16,
+            "prompt_loose": 58.09
+          }
+        },
+        "multi-bfcl-fo": {
+          "status": "complete",
+          "value": 68.52,
+          "diagnostics": {
+            "raw_json_pct": 99.6,
+            "fence_json_pct": 99.6,
+            "empty_pct": 0.0
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "value": 80.9,
+          "secondary": {
+            "em": 62.89
+          },
+          "diagnostics": {
+            "preamble_pct": 0.0,
+            "avg_words": 2.7
+          }
+        },
+        "ragtruth-fo": {
+          "status": "complete",
+          "value": 1.91,
+          "lower_is_better": true,
+          "diagnostics": {
+            "avg_words": 69.8,
+            "empty_pct": 0.0,
+            "fo_diacritics_pct": 98.4
+          }
+        },
+        "fone": {
+          "status": "complete",
+          "value": 35.67,
+          "secondary": {
+            "micro_f1": 22.12
+          },
+          "diagnostics": {
+            "raw_json_pct": 89.5
+          }
+        },
         "zebra-puzzles-easy-fo": {
           "status": "not_run"
         },
@@ -1835,15 +1884,15 @@
         }
       },
       "base_regression": {
-        "multiblimp": null,
-        "piqa_par": null,
-        "piqa_nonp": null,
-        "sib200": null
+        "multiblimp": 98.28,
+        "piqa_par": 34.95,
+        "piqa_nonp": 84.0,
+        "sib200": 83.33
       },
       "arm": "mix-en99p5-fo0p5-lr1e5",
-      "target_mix": "99.5% EN / 0.5% FO",
-      "exported": false,
-      "v0_completed": false
+      "target_mix": "99.5% EN / 0.5% FO (380k EN)",
+      "exported": true,
+      "v0_completed": true
     },
     {
       "label": "mix-en100-ctrl-lr1e5",
@@ -1916,7 +1965,7 @@
         "sib200": 84.31
       },
       "arm": "mix-en100-ctrl-lr1e5",
-      "target_mix": "100% EN / 0% FO (17.1k ctrl)",
+      "target_mix": "100% EN / 0% FO (17.1k EN ctrl)",
       "exported": true,
       "v0_completed": true
     }
