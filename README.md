@@ -10,7 +10,21 @@ Concise, shareable working notes on Faroese language-model datasets, base/CPT ev
 - **[CPT Experiments (`docs/cpt-experiments.md`)](docs/cpt-experiments.md)** — Human-first log of CPT runs (HPLT4 LR × epoch sweep and the upcoming `OpenEuroLLM-faroese` merged-corpus comparison) plus our lightweight [`experiments/`](experiments/_template.yaml) YAML run-card convention for future hyperparameter studies.
 - **[SFT Data & Post-Training Notes (`docs/sft-notes.md`)](docs/sft-notes.md)** — Survey of Faroese instruction datasets, human-answer-first mixing strategy, handling missing `<think>` traces, and post-training evaluation options.
 - **[Configs (`configs/`)](configs/)** — Exact `lm-evaluation-harness` task YAMLs and profile manifests (`public-harness-v2`, `sib200-7shot-v1`, `gsm-symbolic-cot-8shot-v1`, `flores200-reference-v1`).
-- **[Reference Runner (`scripts/run_eval_suite.sh`)](scripts/run_eval_suite.sh)** — End-to-end reference script capturing the exact CLI invocations for running the full base/CPT suite.
+- **[Unified Pretraining Eval Runner (`scripts/run_pretraining_eval.sh`)](scripts/run_pretraining_eval.sh)** — Single one-shot script that runs all 7 components of the base/CPT suite (`lm-eval` public/SIB-200/GSM/FLORES, BOUQuET, FP32 UTF-8 BPB, and EuroEval) and writes a consolidated `summary.json`.
+
+## Quickstart: run the full base/CPT suite
+
+```bash
+MODEL_PATH=/path/to/hf-checkpoint \
+OUTPUT_DIR=./outputs/my-model \
+  bash scripts/run_pretraining_eval.sh
+```
+
+Useful environment overrides:
+- `STAGES="public sib200 gsm flores bouquet bpb euroeval"` — run any subset of stages
+- `HOLDOUT_JSONL=/path/to/holdout.jsonl` — also compute holdout UTF-8 BPB alongside FLORES BPB
+- `LANGUAGE_MODEL_ONLY=1` — for multimodal-backbone models (e.g., Qwen3.5, Gemma 4)
+- `EUROEVAL_BACKEND=api` — auto-launches a temporary local vLLM server if EuroEval runs in a separate CPU client venv (default: `vllm` in-process)
 
 ## At a glance: selected base/CPT evaluation suite
 

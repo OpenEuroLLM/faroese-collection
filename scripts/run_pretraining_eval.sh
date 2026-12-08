@@ -1,0 +1,249 @@
+#!/usr/bin/env bash
+# Unified one-shot runner for the full Faroese base/CPT pretraining eval suite.
+#
+# Runs all 7 components in a single invocation and writes a consolidated
+# `${OUTPUT_DIR}/summary.json`:
+#   1. public   — MultiBLiMP-fo + Global PIQA (parallel & nonparallel) [lm-eval, 0-shot]
+#   2. sib200   — SIB-200 Faroese [lm-eval, 7-shot balanced]
+#   3. gsm      — GSM-Symbolic Faroese (100 orig + 2,000 synth) [lm-eval, 8-shot CoT]
+#   4. flores   — FLORES-200 EN<->FO (1,012 devtest) [lm-eval, 5-shot, corpus chrF]
+#   5. bouquet  — BOUQuET EN->FO dev (504 sent + 120 para) [vLLM, 5-shot, chrF & chrF++]
+#   6. bpb      — FP32 UTF-8 BPB on FLORES-200 FO (256 sents) + optional HOLDOUT_JSONL
+#   7. euroeval — FoQA (gen) + FoSent, Semantic Relations, Metaphors (candidate loglikelihood)
+#
+# Usage:
+#   MODEL_PATH=/path/to/hf-model OUTPUT_DIR=./outputs/my-model \
+#     bash scripts/run_pretraining_eval.sh
+#
+# Optional filters:
+#   STAGES="public sib200 gsm flores bouquet bpb euroeval"   # default: all 7
+#   HOLDOUT_JSONL=/path/to/hplt4_holdout.jsonl               # optional extra BPB split
+#   LANGUAGE_MODEL_ONLY=1                                    # set for Qwen3.5 / Gemma 4
+#   EUROEVAL_BACKEND=vllm                                    # "vllm" (in-process) or "api"
+#   API_BASE=http://127.0.0.1:8000/v1                        # used when EUROEVAL_BACKEND=api
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+: "${MODEL_PATH:?Set MODEL_PATH to a local HF checkpoint or Hub model ID}"
+OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/outputs/$(basename "$MODEL_PATH")}"
+STAGES="${STAGES:-public sib200 gsm flores bouquet bpb euroeval}"
+
+SEED="${SEED:-4242}"
+MAX_MODEL_LEN="${MAX_MODEL_LEN:-8192}"
+GPU_MEM_UTIL="${GPU_MEM_UTIL:-0.8}"
+TP_SIZE="${TP_SIZE:-1}"
+LANGUAGE_MODEL_ONLY="${LANGUAGE_MODEL_ONLY:-0}"
+EXTRA_VLLM_ARGS="${EXTRA_VLLM_ARGS:-}"
+HOLDOUT_JSONL="${HOLDOUT_JSONL:-}"
+
+# Environment executables (override if EuroEval / lm-eval / PyTorch live in separate venvs)
+LMEVAL_PYTHON="${LMEVAL_PYTHON:-python3}"
+BOUQUET_PYTHON="${BOUQUET_PYTHON:-$LMEVAL_PYTHON}"
+BPB_PYTHON="${BPB_PYTHON:-$LMEVAL_PYTHON}"
+EUROEVAL_BIN="${EUROEVAL_BIN:-euroeval}"
+EUROEVAL_BACKEND="${EUROEVAL_BACKEND:-vllm}"   # "vllm" (default) or "api"
+API_BASE="${API_BASE:-}"
+API_KEY="${API_KEY:-local}"
+MODEL_ID="${MODEL_ID:-$(basename "$MODEL_PATH")}"
+
+if [[ "$LANGUAGE_MODEL_ONLY" == "1" && "$EXTRA_VLLM_ARGS" != *"language_model_only"* ]]; then
+  EXTRA_VLLM_ARGS="${EXTRA_VLLM_ARGS},language_model_only=True"
+fi
+
+MODEL_ARGS="pretrained=${MODEL_PATH},dtype=bfloat16,tensor_parallel_size=${TP_SIZE},gpu_memory_utilization=${GPU_MEM_UTIL},max_model_len=${MAX_MODEL_LEN},seed=${SEED}${EXTRA_VLLM_ARGS}"
+
+mkdir -p "$OUTPUT_DIR"
+
+run_lmeval_profile() {
+  local name="$1"
+  local profile_dir="$2"
+  local tasks="$3"
+  local num_fewshot="$4"
+  local include_dir="$5"
+  local out="${OUTPUT_DIR}/${name}"
+  mkdir -p "$out"
+
+  echo "=== [${name}] Context audit ==="
+  "$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/audit_context.py" \
+    --profile "${profile_dir}/profile.json" \
+    --tasks "$include_dir" \
+    --model "$MODEL_PATH" \
+    --context-limit "$MAX_MODEL_LEN" \
+    --output "${out}/context-audit.json"
+
+  echo "=== [${name}] Running lm-eval (${tasks}, ${num_fewshot}-shot) ==="
+  "$LMEVAL_PYTHON" -m lm_eval \
+    --model vllm \
+    --model_args "$MODEL_ARGS" \
+    --tasks "$tasks" \
+    --num_fewshot "$num_fewshot" \
+    --include_path "$include_dir" \
+    --batch_size auto \
+    --seed "$SEED" \
+    --output_path "$out" \
+    --log_samples
+}
+
+stage_public() {
+  run_lmeval_profile \
+    "public-harness-v2" \
+    "${REPO_ROOT}/configs/public-harness-v2" \
+    "global_piqa_parallel_cloze_fao_latn,global_piqa_nonparallel_cloze_fao_latn,multiblimp_fao" \
+    0 \
+    "${REPO_ROOT}/configs/public-harness-v2/tasks"
+}
+
+stage_sib200() {
+  run_lmeval_profile \
+    "sib200-7shot-v1" \
+    "${REPO_ROOT}/configs/sib200-7shot-v1" \
+    "sib200_fao_Latn_7shot" \
+    7 \
+    "${REPO_ROOT}/configs/sib200-7shot-v1/tasks"
+}
+
+stage_gsm() {
+  local out="${OUTPUT_DIR}/gsm-symbolic-cot-8shot-v1"
+  mkdir -p "$out"
+  if (( MAX_MODEL_LEN <= 2048 )); then
+    echo "=== [gsm] Skipping: MAX_MODEL_LEN=${MAX_MODEL_LEN} cannot fit 8-shot prompt + 1,024 gen cap (recording CTX) ==="
+    echo "context_limit=${MAX_MODEL_LEN}" > "${out}/CTX"
+    return 0
+  fi
+  run_lmeval_profile \
+    "gsm-symbolic-cot-8shot-v1" \
+    "${REPO_ROOT}/configs/gsm-symbolic-cot-8shot-v1" \
+    "gsm_symbolic_fao_orig_cot,gsm_symbolic_fao_synth_cot" \
+    8 \
+    "${REPO_ROOT}/configs/gsm-symbolic-cot-8shot-v1/tasks"
+}
+
+stage_flores() {
+  run_lmeval_profile \
+    "flores200-reference-v1" \
+    "${REPO_ROOT}/configs/flores200-reference-v1" \
+    "reference_flores200_eng_Latn_fao_Latn,reference_flores200_fao_Latn_eng_Latn" \
+    5 \
+    "${REPO_ROOT}/configs/flores200-reference-v1"
+}
+
+stage_bouquet() {
+  local out="${OUTPUT_DIR}/bouquet"
+  mkdir -p "$out"
+  local extra_flags=()
+  if [[ "$LANGUAGE_MODEL_ONLY" == "1" ]]; then
+    extra_flags+=(--language-model-only)
+  fi
+  echo "=== [bouquet] Running 5-shot BOUQuET EN->FO dev (sentence + paragraph) ==="
+  "$BOUQUET_PYTHON" "${REPO_ROOT}/scripts/run_bouquet.py" \
+    --model "$MODEL_PATH" \
+    --max-model-len "$MAX_MODEL_LEN" \
+    --gpu-memory-utilization "$GPU_MEM_UTIL" \
+    --tensor-parallel-size "$TP_SIZE" \
+    --seed "$SEED" \
+    "${extra_flags[@]}" \
+    --output "${out}/scores.json"
+}
+
+stage_bpb() {
+  local out="${OUTPUT_DIR}/bpb"
+  mkdir -p "$out"
+  echo "=== [bpb] Scoring FP32 UTF-8 BPB on FLORES-200 FO (256 sentences) ==="
+  "$BPB_PYTHON" "${REPO_ROOT}/scripts/score_bpb.py" \
+    --model "$MODEL_PATH" \
+    --flores-devtest \
+    --limit 256 \
+    --max-length 2048 \
+    --stride 256 \
+    --output "${out}/flores_bpb.json"
+
+  if [[ -n "$HOLDOUT_JSONL" ]]; then
+    echo "=== [bpb] Scoring FP32 UTF-8 BPB on holdout: ${HOLDOUT_JSONL} ==="
+    "$BPB_PYTHON" "${REPO_ROOT}/scripts/score_bpb.py" \
+      --model "$MODEL_PATH" \
+      --input-jsonl "$HOLDOUT_JSONL" \
+      --max-length 2048 \
+      --stride 256 \
+      --output "${out}/holdout_bpb.json"
+  fi
+}
+
+stage_euroeval() {
+  local out="${OUTPUT_DIR}/euroeval-fork-v5-rstrip"
+  mkdir -p "$out"
+  echo "=== [euroeval] Running 4 base tasks (FoQA gen + 3 candidate-loglikelihood classifiers) ==="
+
+  local backend_args=()
+  local model_arg="$MODEL_PATH"
+  local server_pid=""
+
+  if [[ "$EUROEVAL_BACKEND" == "api" ]]; then
+    model_arg="$MODEL_ID"
+    if [[ -z "$API_BASE" ]]; then
+      local port="${VLLM_PORT:-31080}"
+      API_BASE="http://127.0.0.1:${port}/v1"
+      local srv_extra=()
+      [[ "$LANGUAGE_MODEL_ONLY" == "1" ]] && srv_extra+=(--language-model-only)
+      echo "=== [euroeval] Starting temporary local vLLM server on ${API_BASE} ==="
+      "$LMEVAL_PYTHON" -m vllm.entrypoints.openai.api_server \
+        --model "$MODEL_PATH" --served-model-name "$MODEL_ID" \
+        --host 127.0.0.1 --port "$port" --dtype bfloat16 \
+        --tensor-parallel-size "$TP_SIZE" --gpu-memory-utilization "$GPU_MEM_UTIL" \
+        --max-model-len "$MAX_MODEL_LEN" --seed "$SEED" \
+        "${srv_extra[@]}" > "${out}/vllm-server.log" 2>&1 &
+      server_pid=$!
+      trap '[[ -n "$server_pid" ]] && kill "$server_pid" 2>/dev/null || true' EXIT
+      for _ in $(seq 1 120); do
+        if curl --silent --fail "${API_BASE}/models" >/dev/null; then break; fi
+        sleep 3
+      done
+    fi
+    backend_args=(--api-base "$API_BASE" --api-key "$API_KEY" --device cpu)
+  fi
+
+  (
+    cd "$out"
+    "$EUROEVAL_BIN" \
+      --model "$model_arg" \
+      "${backend_args[@]}" \
+      --generative-type base \
+      --use-candidate-loglikelihood \
+      --few-shot \
+      --evaluate-val-split \
+      --num-iterations 10 \
+      --max-context-length "$MAX_MODEL_LEN" \
+      --debug \
+      --raise-errors \
+      --no-progress-bar \
+      --cache-dir "${out}/euroeval-cache" \
+      --dataset foqa \
+      --dataset fosent \
+      --dataset faroese-semantic-relations \
+      --dataset faroese-metaphorical-explanations
+  )
+
+  if [[ -n "$server_pid" ]]; then
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    trap - EXIT
+  fi
+}
+
+for stage in $STAGES; do
+  case "$stage" in
+    public)   stage_public ;;
+    sib200)   stage_sib200 ;;
+    gsm)      stage_gsm ;;
+    flores)   stage_flores ;;
+    bouquet)  stage_bouquet ;;
+    bpb)      stage_bpb ;;
+    euroeval) stage_euroeval ;;
+    *)
+      echo "Unknown stage: $stage (expected subset of: public sib200 gsm flores bouquet bpb euroeval)" >&2
+      exit 2
+      ;;
+  esac
+done
+
+"$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/summarize_run.py" --output-dir "$OUTPUT_DIR"
