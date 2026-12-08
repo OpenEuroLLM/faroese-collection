@@ -1,0 +1,193 @@
+{
+  "suite_id": "sft-suite-v0",
+  "status": "provisional-screening-suite",
+  "description": "Fast (~12-15 min/checkpoint on 1x MI325X) automated Faroese SFT screening suite for iterating on SFT hyperparameter/data grids before locking sft-suite-v1. Uses patched EuroEval (faroese/sft-scorer-fixes@ecb90d5f4) in 0-shot chat mode with enable_thinking=false (greedy) as the primary grid screen, plus optional 32K thinking finalists check.",
+  "runtime_pins": {
+    "euroeval_branch": "faroese/sft-scorer-fixes",
+    "euroeval_commit": "ecb90d5f4",
+    "tensorwave_client_env": "/shared_silo/scratch/jonathan.burdge/faroese/client-env-sft-sweep-v1",
+    "tensorwave_sbatch": "/shared_silo/scratch/jonathan.burdge/faroese/sft-sweep-euroeval.sbatch",
+    "default_container": "/shared_silo/scratch/containers/vllm-dev_nightly_main_20260514_20260515.sif",
+    "gemma4_container": "/shared_silo/scratch/containers/vllm-openai-rocm-nightly-3f5a1e1733200760169ff31ebe60a271072b199e.sif"
+  },
+  "default_mode": {
+    "name": "non_thinking_greedy",
+    "generative_type": "instruction_tuned",
+    "zero_shot": true,
+    "temperature": 0.0,
+    "max_model_len": 16384,
+    "chat_template_kwargs": {"enable_thinking": false},
+    "iterations": 10
+  },
+  "finalist_thinking_mode": {
+    "name": "thinking_32k_recommended",
+    "generative_type": "reasoning",
+    "reasoning_max_tokens": 32768,
+    "max_model_len": 40960,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "chat_template_kwargs": {"enable_thinking": true},
+    "note": "Requires model-matched vLLM --reasoning-parser (e.g., qwen3 or gemma4). Use on finalists only (~1.5-4h/model)."
+  },
+  "core_v0_tasks": [
+    {
+      "task": "multi-ifeval-fo",
+      "split": "test",
+      "primary_metric": "test_prompt_strict_accuracy",
+      "secondary_metrics": [
+        "test_instruction_accuracy",
+        "test_instruction_loose_accuracy",
+        "test_prompt_loose_accuracy"
+      ],
+      "lower_is_better": false,
+      "note": "Primary instruction-following metric (fixed RegexpTokenizer(\\w+) word count + all 4 canonical IFEval metrics). Test-only split: track for checkpoint screening without overfitting to test prompts."
+    },
+    {
+      "task": "multi-bfcl-fo",
+      "split": "val",
+      "primary_metric": "test_tool_calling_accuracy",
+      "lower_is_better": false,
+      "diagnostics": ["raw_json_valid_rate", "fence_json_valid_rate"],
+      "note": "Fixed metadata alignment + strict BFCL AST argument validation + markdown-fence stripping for reasoning models."
+    },
+    {
+      "task": "foqa",
+      "split": "val",
+      "primary_metric": "test_f1",
+      "secondary_metrics": ["test_em"],
+      "lower_is_better": false,
+      "diagnostics": ["chatty_preamble_rate", "mean_answer_words"],
+      "note": "Faroese reading comprehension in 0-shot chat; also detects verbosity / chatty-preamble drift."
+    },
+    {
+      "task": "ragtruth-fo",
+      "split": "val",
+      "primary_metric": "test_hallucination_rate",
+      "lower_is_better": true,
+      "diagnostics": ["empty_answer_rate", "mean_answer_words", "fo_diacritics_rate"],
+      "note": "Token-level hallucination rate from mmBERT-small-...-ragtruth-fo (lower is better; always pair with empty rate and mean answer words to rule out vacuous refusals)."
+    },
+    {
+      "task": "fone",
+      "split": "val",
+      "primary_metric": "test_micro_f1_no_misc",
+      "secondary_metrics": ["test_micro_f1"],
+      "lower_is_better": false,
+      "diagnostics": ["raw_json_valid_rate"],
+      "note": "Diagnostic NER + JSON schema adherence probe (fast, <1 min); keep separate from headline average while JSON coupling is under review."
+    }
+  ],
+  "deferred_finalist_tasks": [
+    {
+      "task": "zebra-puzzles-easy-fo",
+      "split": "val",
+      "primary_metric": "test_puzzle_level_accuracy",
+      "secondary_metrics": ["test_cell_wise_accuracy"],
+      "reason": "Near-0% without thinking; strong signal only in thinking mode (run on finalists, not fast non-thinking grids)."
+    },
+    {
+      "task": "zebra-puzzles-hard-fo",
+      "split": "val",
+      "primary_metric": "test_puzzle_level_accuracy",
+      "secondary_metrics": ["test_cell_wise_accuracy"],
+      "reason": "0% without thinking; takes ~1.5-2h in 32K thinking mode (run on finalists only)."
+    }
+  ],
+  "optional_base_regression_check": {
+    "command": "STAGES='public sib200' bash scripts/run_pretraining_eval.sh",
+    "tasks": ["multiblimp_fao", "global_piqa_parallel_cloze_fao_latn", "global_piqa_nonparallel_cloze_fao_latn", "sib200_fao_Latn_7shot"],
+    "note": "Completion-mode log-likelihood check (~3 min/checkpoint) to detect Faroese catastrophic forgetting."
+  },
+  "reference_baselines": [
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "mode": "non_thinking_greedy",
+      "multi_ifeval_inst_strict": 70.79,
+      "multi_ifeval_prompt_strict": 60.31,
+      "multi_ifeval_inst_loose": 75.76,
+      "multi_ifeval_prompt_loose": 66.65,
+      "multi_bfcl_ast": 67.46,
+      "foqa_f1": 76.40,
+      "foqa_em": 54.60,
+      "ragtruth_halluc_pct": 1.55,
+      "fone_f1_no_misc": 29.28,
+      "zebra_easy_puzzle": 0.70,
+      "zebra_hard_puzzle": 0.00
+    },
+    {
+      "model": "Qwen/Qwen3.5-9B",
+      "mode": "thinking_32k_recommended",
+      "multi_ifeval_inst_strict": 86.58,
+      "multi_ifeval_prompt_strict": 84.44,
+      "multi_ifeval_inst_loose": 88.54,
+      "multi_ifeval_prompt_loose": 86.81,
+      "multi_bfcl_ast": 70.00,
+      "foqa_f1": 66.95,
+      "foqa_em": 49.27,
+      "ragtruth_halluc_pct": 1.57,
+      "fone_f1_no_misc": 60.68,
+      "zebra_easy_puzzle": 87.19,
+      "zebra_hard_puzzle": 28.12
+    },
+    {
+      "model": "google/gemma-4-12b-it",
+      "mode": "non_thinking_greedy",
+      "multi_ifeval_inst_strict": 66.43,
+      "multi_ifeval_prompt_strict": 54.82,
+      "multi_ifeval_inst_loose": 71.91,
+      "multi_ifeval_prompt_loose": 61.43,
+      "multi_bfcl_ast": 70.94,
+      "foqa_f1": 70.40,
+      "foqa_em": 44.02,
+      "ragtruth_halluc_pct": 5.18,
+      "fone_f1_no_misc": 46.37,
+      "zebra_easy_puzzle": 18.20,
+      "zebra_hard_puzzle": 0.00
+    },
+    {
+      "model": "google/gemma-4-12b-it",
+      "mode": "thinking_32k_recommended",
+      "multi_ifeval_inst_strict": 79.53,
+      "multi_ifeval_prompt_strict": 74.34,
+      "multi_ifeval_inst_loose": 82.17,
+      "multi_ifeval_prompt_loose": 77.48,
+      "multi_bfcl_ast": 72.30,
+      "foqa_f1": 74.00,
+      "foqa_em": 52.14,
+      "ragtruth_halluc_pct": 0.78,
+      "fone_f1_no_misc": 59.23,
+      "zebra_easy_puzzle": 90.39,
+      "zebra_hard_puzzle": 35.31
+    },
+    {
+      "model": "swiss-ai/Apertus-8B-Instruct-2509",
+      "mode": "non_thinking_greedy",
+      "multi_ifeval_inst_strict": 52.87,
+      "multi_ifeval_prompt_strict": 41.80,
+      "multi_ifeval_inst_loose": 55.29,
+      "multi_ifeval_prompt_loose": 44.32,
+      "multi_bfcl_ast": 32.27,
+      "foqa_f1": 68.88,
+      "foqa_em": 45.52,
+      "ragtruth_halluc_pct": 3.86,
+      "fone_f1_no_misc": 32.32,
+      "zebra_easy_puzzle": 0.00,
+      "zebra_hard_puzzle": 0.00
+    },
+    {
+      "model": "OpenGenerativeAI/Llama-3.2-3B-Faroese-Instruct-16bit",
+      "mode": "non_thinking_greedy",
+      "multi_ifeval_inst_strict": 27.67,
+      "multi_ifeval_prompt_strict": 16.79,
+      "multi_ifeval_inst_loose": 30.10,
+      "multi_ifeval_prompt_loose": 18.32,
+      "multi_bfcl_ast": 23.09,
+      "foqa_f1": 28.31,
+      "foqa_em": 5.25,
+      "ragtruth_halluc_pct": 6.96,
+      "fone_f1_no_misc": 25.99,
+      "zebra_easy_puzzle": 0.00,
+      "zebra_hard_puzzle": 0.00
+    }
+  ]
+}

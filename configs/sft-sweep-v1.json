@@ -1,0 +1,236 @@
+{
+  "sweep_id": "sft-sweep-v1",
+  "description": "Step 1 broad post-training (SFT/instruct) evaluation sweep and error-analysis manifest. Used to audit task signal, JSON/preamble format adherence, 0-shot chat vs. completion presentation, and thinking-token budget cutoffs before pruning to configs/sft-suite-v1.json.",
+  "framework_pins": {
+    "euroeval_branch": "faroese/sft-scorer-fixes",
+    "euroeval_fixes": [
+      "generation.py: align scoring_dataset metadata order with fresh-then-cached outputs",
+      "tool_calling.py: reject unexpected arguments, validate supplied optional arguments, case-insensitive string matching",
+      "ifeval/constraints.py & metric.py: RegexpTokenizer(\\w+) word counting + all 4 canonical metrics (prompt/inst x strict/loose)",
+      "logic_puzzles.py: exact house-key matching + overcomplete-set penalty + safe coercion of nested JSON attributes",
+      "constants.py & litellm.py: EUROEVAL_REASONING_MAX_TOKENS and EUROEVAL_TEMPERATURE/TOP_P env overrides"
+    ],
+    "lm_evaluation_harness": "LumiOpen/lm-evaluation-harness@ae57daf4afdf10aa4f174c87f7d70b02682aae51"
+  },
+  "models": [
+    {
+      "id": "Qwen/Qwen3.5-9B",
+      "label": "Qwen3.5-9B Instruct",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "supports_thinking": true,
+      "reasoning_parser": "qwen3",
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "chat_template_kwargs": {"enable_thinking": false},
+          "sampling": {"temperature": 0.0}
+        },
+        {
+          "mode": "non_thinking_recommended",
+          "chat_template_kwargs": {"enable_thinking": false},
+          "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20}
+        },
+        {
+          "mode": "thinking_recommended",
+          "chat_template_kwargs": {"enable_thinking": true},
+          "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
+          "thinking_max_tokens": 32768
+        }
+      ]
+    },
+    {
+      "id": "google/gemma-4-12b-it",
+      "label": "Gemma 4 12B IT",
+      "revision": "43c9d014b231",
+      "container": "/shared_silo/scratch/containers/vllm-openai-rocm-nightly-3f5a1e1733200760169ff31ebe60a271072b199e.sif",
+      "supports_thinking": true,
+      "reasoning_parser": "gemma4",
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "chat_template_kwargs": {"enable_thinking": false},
+          "sampling": {"temperature": 0.0}
+        },
+        {
+          "mode": "non_thinking_recommended",
+          "chat_template_kwargs": {"enable_thinking": false},
+          "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+        },
+        {
+          "mode": "thinking_recommended",
+          "chat_template_kwargs": {"enable_thinking": true},
+          "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+          "thinking_max_tokens": 32768
+        }
+      ]
+    },
+    {
+      "id": "swiss-ai/Apertus-8B-Instruct-2509",
+      "label": "Apertus 8B Instruct",
+      "revision": "b946d40447b2",
+      "supports_thinking": false,
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "sampling": {"temperature": 0.0}
+        },
+        {
+          "mode": "non_thinking_recommended",
+          "sampling": {"temperature": 0.8, "top_p": 0.9}
+        }
+      ]
+    },
+    {
+      "id": "utter-project/EuroLLM-9B-Instruct",
+      "label": "EuroLLM 9B Instruct",
+      "revision": "184b22a2fcf3",
+      "supports_thinking": false,
+      "gated": true,
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "sampling": {"temperature": 0.0}
+        }
+      ]
+    },
+    {
+      "id": "barbaroo/GPTFo_instruct_6.7B",
+      "label": "GPTFo Instruct 6.7B (exploratory)",
+      "revision": "2e4d0d226e69",
+      "supports_thinking": false,
+      "provenance_status": "needs-provenance",
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "sampling": {"temperature": 0.0}
+        }
+      ]
+    },
+    {
+      "id": "OpenGenerativeAI/Llama-3.2-3B-Faroese-Instruct-16bit",
+      "label": "Llama-3.2-3B Faroese Instruct (exploratory)",
+      "revision": "fdb3f7d2d205",
+      "supports_thinking": false,
+      "provenance_status": "needs-provenance",
+      "modes": [
+        {
+          "mode": "non_thinking_greedy",
+          "sampling": {"temperature": 0.0}
+        },
+        {
+          "mode": "non_thinking_recommended",
+          "sampling": {"temperature": 0.6, "top_p": 0.9}
+        }
+      ]
+    }
+  ],
+  "tasks": {
+    "euroeval_chat_0shot": [
+      {
+        "task": "multi-ifeval-fo",
+        "split": "test",
+        "primary_metric": "instruction_accuracy",
+        "secondary_metrics": [
+          "prompt_strict_accuracy",
+          "instruction_loose_accuracy",
+          "prompt_loose_accuracy"
+        ],
+        "thinking_cutoff_probe": true
+      },
+      {
+        "task": "multi-bfcl-fo",
+        "split": "val",
+        "primary_metric": "tool_calling_accuracy",
+        "diagnostics": ["json_parse_valid_rate", "cap_hit_rate"]
+      },
+      {
+        "task": "ragtruth-fo",
+        "split": "val",
+        "primary_metric": "hallucinated_token_rate",
+        "lower_is_better": true,
+        "diagnostics": ["mean_response_tokens", "empty_or_refusal_rate"]
+      },
+      {
+        "task": "zebra-puzzles-easy-fo",
+        "split": "val",
+        "primary_metric": "puzzle_level_accuracy",
+        "secondary_metrics": ["cell_wise_accuracy"],
+        "diagnostics": ["json_parse_valid_rate", "cap_hit_rate"],
+        "thinking_cutoff_probe": true
+      },
+      {
+        "task": "zebra-puzzles-hard-fo",
+        "split": "val",
+        "primary_metric": "puzzle_level_accuracy",
+        "secondary_metrics": ["cell_wise_accuracy"],
+        "diagnostics": ["json_parse_valid_rate", "cap_hit_rate"],
+        "thinking_cutoff_probe": true
+      },
+      {
+        "task": "foqa",
+        "split": "val",
+        "primary_metric": "test_f1",
+        "secondary_metrics": ["test_em"],
+        "diagnostics": ["chatty_preamble_rate"]
+      },
+      {
+        "task": "fone",
+        "split": "val",
+        "primary_metric": "test_micro_f1_no_misc",
+        "diagnostics": ["json_parse_valid_rate", "cap_hit_rate"],
+        "note": "JSON-format coupling probe; evaluate whether to retain or drop JSON requirement"
+      }
+    ],
+    "non_euroeval_chat_0shot": [
+      {
+        "task": "gsm_symbolic_fao_orig_chat",
+        "split": "test_original",
+        "primary_metric": "exact_match",
+        "thinking_cutoff_probe": true
+      },
+      {
+        "task": "bouquet_en_fo_chat",
+        "split": "dev",
+        "primary_metric": "sentence_mean_chrfpp",
+        "secondary_metrics": ["corpus_chrf"],
+        "diagnostics": ["chatty_preamble_rate"]
+      },
+      {
+        "task": "flores200_chat_0shot",
+        "split": "devtest",
+        "primary_metric": "chrf,none",
+        "diagnostics": ["chatty_preamble_rate"]
+      }
+    ],
+    "presentation_comparison": [
+      {
+        "task": "sib200_fao_Latn",
+        "presentations": ["completion_7shot", "chat_0shot"],
+        "note": "Compare completion-mode 7-shot vs. 0-shot chat instruction presentation on instruct models"
+      },
+      {
+        "task": "global_piqa_fao_latn",
+        "presentations": ["completion_0shot", "chat_0shot"],
+        "note": "Compare completion-mode cloze vs. 0-shot chat instruction presentation"
+      },
+      {
+        "task": "multiblimp_fao",
+        "presentations": ["completion_0shot"],
+        "note": "Morphosyntax log-likelihood regression check"
+      }
+    ],
+    "english_retention_optional": [
+      {
+        "task": "ifeval",
+        "framework": "lm_eval",
+        "primary_metric": "prompt_level_strict_acc,none"
+      },
+      {
+        "task": "gsm8k_cot",
+        "framework": "lm_eval",
+        "primary_metric": "exact_match,strict-match"
+      }
+    ]
+  },
+  "thinking_budget_cutoffs": [2048, 4096, 8192, 16384, 24576, 32768]
+}
