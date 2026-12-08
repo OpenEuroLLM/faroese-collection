@@ -69,7 +69,7 @@ def extract_task_score(root: Path, spec: dict, caches: dict) -> dict:
                 if sm in ee[task]:
                     secondary[sm] = round(float(ee[task][sm]) * scale, 4)
     elif stage in ("public", "sib200", "flores", "gsm"):
-        if stage == "gsm" and (root / "gsm-symbolic-cot-8shot-v1" / "CTX").exists():
+        if stage == "gsm" and (root / proto / "CTX").exists():
             return {"status": "context", "protocol": proto}
         res = caches[stage]
         if task in res and metric in res[task]:
@@ -118,7 +118,7 @@ def main() -> None:
     p.add_argument(
         "--suite",
         type=Path,
-        default=repo_root / "configs" / "base-cpt-suite-v1.json",
+        default=repo_root / "configs" / "base-cpt-suite-v2.json",
     )
     p.add_argument("--model-id", default=None)
     p.add_argument("--label", default=None)
@@ -128,13 +128,17 @@ def main() -> None:
     suite = json.loads(args.suite.read_text())
     root = args.output_dir
 
+    gsm_proto = next(
+        (t["protocol"] for t in suite["tasks"] if t["stage"] == "gsm"),
+        "gsm-symbolic-cot-8shot-v2",
+    )
     bq_file = root / "bouquet" / "scores.json"
     caches = {
         "euroeval": latest_euroeval_results(root / "euroeval-fork-v5-rstrip"),
         "public": latest_lmeval_results(root / "public-harness-v2"),
         "sib200": latest_lmeval_results(root / "sib200-7shot-v1"),
         "flores": latest_lmeval_results(root / "flores200-reference-v1"),
-        "gsm": latest_lmeval_results(root / "gsm-symbolic-cot-8shot-v1"),
+        "gsm": latest_lmeval_results(root / gsm_proto),
         "bouquet": json.loads(bq_file.read_text()).get("subsets", {}) if bq_file.exists() else {},
     }
 

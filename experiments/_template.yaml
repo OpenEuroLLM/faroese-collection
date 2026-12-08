@@ -39,8 +39,8 @@ training:
   seed: 4242
 
 eval_suite:
-  manifest: configs/base-cpt-suite-v1.json
-  suite_id: base-cpt-suite-v1
+  manifest: configs/base-cpt-suite-v2.json
+  suite_id: base-cpt-suite-v2
 
 results:
   snapshot_file: results/base-cpt-scores-YYYYMMDD.json

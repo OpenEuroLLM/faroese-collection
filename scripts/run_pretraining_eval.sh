@@ -17,6 +17,8 @@
 #
 # Optional filters:
 #   STAGES="public sib200 gsm flores bouquet bpb euroeval"   # default: all 7
+#   GSM_PROFILE=gsm-symbolic-cot-8shot-v2                    # default: native-reviewed v2
+#   SUITE_CONFIG=configs/base-cpt-suite-v2.json              # default: v2 manifest
 #   HOLDOUT_JSONL=/path/to/hplt4_holdout.jsonl               # pre-reconstructed HPLT4 holdout
 #   HPLT4_SHARDS_DIR=/path/to/hplt4/fao_Latn                 # or local HPLT4 shards to reconstruct from
 #   RECONSTRUCT_HPLT4=1                                      # or auto-download + reconstruct HPLT4 holdout
@@ -30,6 +32,8 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 : "${MODEL_PATH:?Set MODEL_PATH to a local HF checkpoint or Hub model ID}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/outputs/$(basename "$MODEL_PATH")}"
 STAGES="${STAGES:-public sib200 gsm flores bouquet bpb euroeval}"
+GSM_PROFILE="${GSM_PROFILE:-gsm-symbolic-cot-8shot-v2}"
+SUITE_CONFIG="${SUITE_CONFIG:-${REPO_ROOT}/configs/base-cpt-suite-v2.json}"
 
 SEED="${SEED:-4242}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-8192}"
@@ -113,7 +117,7 @@ stage_sib200() {
 }
 
 stage_gsm() {
-  local out="${OUTPUT_DIR}/gsm-symbolic-cot-8shot-v1"
+  local out="${OUTPUT_DIR}/${GSM_PROFILE}"
   mkdir -p "$out"
   if (( MAX_MODEL_LEN <= 2048 )); then
     echo "=== [gsm] Skipping: MAX_MODEL_LEN=${MAX_MODEL_LEN} cannot fit 8-shot prompt + 1,024 gen cap (recording CTX) ==="
@@ -121,11 +125,11 @@ stage_gsm() {
     return 0
   fi
   run_lmeval_profile \
-    "gsm-symbolic-cot-8shot-v1" \
-    "${REPO_ROOT}/configs/gsm-symbolic-cot-8shot-v1" \
+    "$GSM_PROFILE" \
+    "${REPO_ROOT}/configs/${GSM_PROFILE}" \
     "gsm_symbolic_fao_orig_cot,gsm_symbolic_fao_synth_cot" \
     8 \
-    "${REPO_ROOT}/configs/gsm-symbolic-cot-8shot-v1/tasks"
+    "${REPO_ROOT}/configs/${GSM_PROFILE}/tasks"
 }
 
 stage_flores() {
@@ -288,7 +292,7 @@ done
 
 "$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/summarize_run.py" \
   --output-dir "$OUTPUT_DIR" \
-  --suite "${REPO_ROOT}/configs/base-cpt-suite-v1.json" \
+  --suite "$SUITE_CONFIG" \
   --model-id "$MODEL_ID" \
   --label "${RUN_LABEL:-$(basename "$OUTPUT_DIR")}" \
   ${EXPERIMENT_CONFIG:+--experiment "$EXPERIMENT_CONFIG"}

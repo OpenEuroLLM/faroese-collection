@@ -1,0 +1,263 @@
+{
+  "suite_id": "base-cpt-suite-v2",
+  "description": "Canonical 16-metric Faroese base-model and CPT evaluation suite (v2: integrates native-speaker-reviewed 8-shot Faroese GSM-Symbolic CoT prompts in gsm-symbolic-cot-8shot-v2; all other 14 tasks unchanged from base-cpt-suite-v1).",
+  "framework_pins": {
+    "euroeval": "jonabur/EuroEval@e0d1ebcc7c7ff53fde513492e53f2fe00aa5f2da",
+    "lm_evaluation_harness": "LumiOpen/lm-evaluation-harness@ae57daf4afdf10aa4f174c87f7d70b02682aae51"
+  },
+  "top8_average_tasks": [
+    "fosent",
+    "foqa",
+    "faroese-semantic-relations",
+    "faroese-metaphorical-explanations",
+    "multiblimp_fao",
+    "global_piqa_parallel_cloze_fao_latn",
+    "global_piqa_nonparallel_cloze_fao_latn",
+    "sib200_fao_Latn_7shot"
+  ],
+  "tasks": [
+    {
+      "task": "fosent",
+      "label": "FoSent",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC x100",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_macro_f1"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "foqa",
+      "label": "FoQA",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_f1",
+      "primary_metric_label": "F1 %",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_em"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "faroese-semantic-relations",
+      "label": "Semantic relations",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC x100",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_accuracy"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "faroese-metaphorical-explanations",
+      "label": "Metaphor explanations",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC x100",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_accuracy"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "multiblimp_fao",
+      "label": "MultiBLiMP",
+      "stage": "public",
+      "config": "configs/public-harness-v2/profile.json",
+      "protocol": "faroese-public-harness-v2",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "Accuracy % (raw)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "acc_norm,none"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "global_piqa_parallel_cloze_fao_latn",
+      "label": "PIQA parallel",
+      "stage": "public",
+      "config": "configs/public-harness-v2/profile.json",
+      "protocol": "faroese-public-harness-v2",
+      "primary_metric": "acc_bytes,none",
+      "primary_metric_label": "Accuracy % (UTF-8 byte-norm)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "acc,none",
+        "acc_norm,none"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "global_piqa_nonparallel_cloze_fao_latn",
+      "label": "PIQA nonparallel",
+      "stage": "public",
+      "config": "configs/public-harness-v2/profile.json",
+      "protocol": "faroese-public-harness-v2",
+      "primary_metric": "acc_bytes,none",
+      "primary_metric_label": "Accuracy % (UTF-8 byte-norm)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "acc,none",
+        "acc_norm,none"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "sib200_fao_Latn_7shot",
+      "label": "SIB-200 7-shot",
+      "stage": "sib200",
+      "config": "configs/sib200-7shot-v1/profile.json",
+      "protocol": "sib200-7shot-v1",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "Accuracy % (unnormalized)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "macro_f1,none",
+        "weighted_f1,none"
+      ],
+      "in_top8_average": true
+    },
+    {
+      "task": "reference_flores200_eng_Latn_fao_Latn",
+      "label": "FLORES-200 EN->FO",
+      "stage": "flores",
+      "config": "configs/flores200-reference-v1/profile.json",
+      "protocol": "flores200-reference-v1",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "Corpus chrF (word_order=0, beta=2)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "bleu,none",
+        "spbleu,none",
+        "ter,none"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "reference_flores200_fao_Latn_eng_Latn",
+      "label": "FLORES-200 FO->EN",
+      "stage": "flores",
+      "config": "configs/flores200-reference-v1/profile.json",
+      "protocol": "flores200-reference-v1",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "Corpus chrF (word_order=0, beta=2)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "bleu,none",
+        "spbleu,none",
+        "ter,none"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "bouquet-sentence",
+      "label": "BOUQuET sentence",
+      "stage": "bouquet",
+      "protocol": "bouquet-base-five-shot-en-fo-v1",
+      "primary_metric": "sentence_mean_chrfpp",
+      "primary_metric_label": "Sentence-mean chrF++ (native)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "corpus_chrf",
+        "corpus_chrfpp"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "bouquet-paragraph",
+      "label": "BOUQuET paragraph",
+      "stage": "bouquet",
+      "protocol": "bouquet-base-five-shot-en-fo-v1",
+      "primary_metric": "sentence_mean_chrfpp",
+      "primary_metric_label": "Sentence-mean chrF++ (native)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "corpus_chrf",
+        "corpus_chrfpp"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "gsm_symbolic_fao_orig_cot",
+      "label": "GSM 8-shot original",
+      "stage": "gsm",
+      "config": "configs/gsm-symbolic-cot-8shot-v2/profile.json",
+      "protocol": "gsm-symbolic-cot-8shot-v2",
+      "primary_metric": "exact_match,strict-match",
+      "primary_metric_label": "Strict-match exact match %",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "exact_match,flexible-extract"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "gsm_symbolic_fao_synth_cot",
+      "label": "GSM 8-shot synthetic",
+      "stage": "gsm",
+      "config": "configs/gsm-symbolic-cot-8shot-v2/profile.json",
+      "protocol": "gsm-symbolic-cot-8shot-v2",
+      "primary_metric": "exact_match,strict-match",
+      "primary_metric_label": "Strict-match exact match %",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "exact_match,flexible-extract"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "lm-bpb",
+      "label": "FLORES FO BPB",
+      "stage": "bpb",
+      "config": "configs/bpb-holdouts/flores-fo-lm-v1-index.json",
+      "protocol": "flores-fo-lm-v1",
+      "primary_metric": "utf8_bpb",
+      "primary_metric_label": "UTF-8 bits per byte",
+      "scale": 1.0,
+      "lower_is_better": true,
+      "secondary_metrics": [
+        "token_perplexity"
+      ],
+      "in_top8_average": false
+    },
+    {
+      "task": "holdout-hplt4-bpb",
+      "label": "HPLT4 FO holdout BPB",
+      "stage": "bpb",
+      "config": "configs/bpb-holdouts/hplt4-fo-lm-v1-index.json",
+      "protocol": "hplt4-fo-lm-v1",
+      "primary_metric": "utf8_bpb",
+      "primary_metric_label": "UTF-8 bits per byte",
+      "scale": 1.0,
+      "lower_is_better": true,
+      "secondary_metrics": [
+        "token_perplexity"
+      ],
+      "in_top8_average": false
+    }
+  ]
+}
