@@ -32,12 +32,7 @@
       ]
     }
   ],
-  "pending_placeholders": [
-    {
-      "label": "Prelude CPT · OpenEuroLLM-faroese · 3 epochs",
-      "status": "pending"
-    }
-  ],
+  "pending_placeholders": [],
   "highlight_labels": [
     "Prelude base · 9B",
     "Prelude CPT · LR 1e-5 · 1 epoch",

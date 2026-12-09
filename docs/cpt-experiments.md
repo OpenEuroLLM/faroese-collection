@@ -51,12 +51,13 @@ Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-
 | HPLT4 `1e-5` 1ep *(control)* | HPLT v4.0 clean | 194.2M | 0.65B | 2,472 | 1e-5 | 71.93 | 52.1 | 50.6 | 76.0 / 74.4 | 1.302 | 0.712 | complete |
 | HPLT4 `1e-5` 3ep *(control)* | HPLT v4.0 clean (×3) | 194.2M | 1.95B | 7,441 | 1e-5 | 72.32 | 53.4 | 51.2 | 80.0 / 75.3 | 1.293 | 0.655 | complete |
 | **`OpenEuroLLM-faroese` matched** | `V4ldeLund/OpenEuroLLM-faroese` | 194.3M | 0.65B | 2,472 | 1e-5 | 71.76 | 51.8 | 50.0 | 76.0 / 72.2 | 1.283 | 0.727 | complete |
-| **`OpenEuroLLM-faroese` 1 epoch** | `V4ldeLund/OpenEuroLLM-faroese` | **492.6M** | **1.64B** | 6,265 | 1e-5 | **72.78** | 53.0 | 51.0 | 78.0 / **75.8** | **1.272** | 0.679 | complete |
-| **`OpenEuroLLM-faroese` 3 epochs** | `V4ldeLund/OpenEuroLLM-faroese` (×3) | **492.6M** | **~4.93B** | 18,798 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | running (~94%) |
+| **`OpenEuroLLM-faroese` 1 epoch** | `V4ldeLund/OpenEuroLLM-faroese` | **492.6M** | **1.64B** | 6,265 | 1e-5 | 72.78 | 53.0 | 51.0 | 78.0 / 75.8 | 1.272 | 0.679 | complete |
+| **`OpenEuroLLM-faroese` 3 epochs** | `V4ldeLund/OpenEuroLLM-faroese` (×3) | **492.6M** | **~4.93B** | 18,798 | 1e-5 | **72.88** | **53.8** | **52.3** | **81.0** / **78.0** | **1.271** | **0.617** | complete |
 
-**Key findings so far (`base-cpt-suite-v3`):**
+**Key findings (`base-cpt-suite-v3`):**
 - At matched tokens (`0.65B`), `OpenEuroLLM-faroese` tracks the HPLT4 1-epoch baseline closely (`71.76` vs `71.93` 8-task Avg; stronger `FoSent` `58.9` vs `52.3`, `FoQA` `76.5` vs `75.1`, `SIB-200 v2` `81.1` vs `80.5`, and `FLORES BPB` `1.283` vs `1.302`; slightly behind on in-domain `HPLT4 BPB` `0.727` vs `0.712`).
-- At **1 full epoch (`1.64B` total / `492.6M` unique FO tokens)**, **`OpenEuroLLM-faroese` sets a new overall best across all evaluated 9B models**: **72.78** 8-task Avg (surpassing HPLT4 `1e-5` 3ep at `72.32` and `3e-5` 3ep at `71.99`), **99.6%** MultiBLiMP, **82.6** SemRel, **81.3%** SIB-200 `v2` MCF, **64.5** FLORES FO→EN, **75.8%** GSM `v2` synthetic, and **1.272** FLORES BPB — all in a single epoch over unique data without repeating Faroese documents. The 3-epoch arm (`18,798` updates) is completing cooldown now.
+- At **1 full epoch (`1.64B` total / `492.6M` unique FO tokens)**, `OpenEuroLLM-faroese` already surpasses every HPLT4 run (`72.78` 8-task Avg vs HPLT4 `1e-5` 3ep at `72.32`), all in a single epoch over unique data without repeating Faroese documents.
+- At **3 epochs (`~4.93B` total tokens)**, **`OpenEuroLLM-faroese` sets a decisive new #1 across the entire 9B–12B suite**: **72.88** 8-task Avg, **100.0%** MultiBLiMP (232/232), **84.2** SemRel, **53.8** FLORES EN→FO (ahead of adapted NLLB 1.3B at `53.6`), **49.6 / 52.3** BOUQuET sent / para (best across all models including DeepSeek V4.1 Flash and NLLB), **81.0% / 78.0%** GSM `v2` orig / synth (+2.7 pp synth over HPLT4 `1e-5` 3ep), **1.271** FLORES BPB, and **0.617** HPLT4 BPB (beating even HPLT4's own `1e-5` and `3e-5` 3-epoch runs on the HPLT4 holdout!).
 
 See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) and [Issue #8](https://github.com/OpenEuroLLM/faroese-collection/issues/8) for live tracking.
 

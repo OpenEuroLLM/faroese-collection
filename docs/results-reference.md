@@ -7,9 +7,9 @@ While [`docs/results.md`](results.md) and [`figures/faroese-cpt-overview.png`](.
 ## 1. Active View Configuration & Sources
 
 - **Suite ID:** `base-cpt-suite-v3`
-- **Models in view:** `25`
+- **Models in view:** `26`
 - **Excluded labels:** `0`
-- **Included source files:** `results/base-cpt-scores-v3-20261208.json`, `results/runs/prelude-hplt4-mix45-1ep-lr-1e-5.json`, `results/runs/prelude-openeurollm-1ep-lr-1e-5.json`, `results/runs/prelude-openeurollm-matched-lr-1e-5.json`
+- **Included source files:** `results/base-cpt-scores-v3-20261208.json`, `results/runs/prelude-hplt4-mix45-1ep-lr-1e-5.json`, `results/runs/prelude-openeurollm-1ep-lr-1e-5.json`, `results/runs/prelude-openeurollm-3ep-lr-1e-5.json`, `results/runs/prelude-openeurollm-matched-lr-1e-5.json`
 
 ## 2. Canonical Suite Metrics (`base-cpt-suite-v3`)
 
@@ -88,6 +88,7 @@ While [`docs/results.md`](results.md) and [`figures/faroese-cpt-overview.png`](.
 |---|---|---|---:|---|
 | Prelude CPT · HPLT4 · 45% FO · 1 epoch | `results/runs/prelude-hplt4-mix45-1ep-lr-1e-5.json` | `experiments/prelude-9b-hplt4-mix-sweep.yaml` | 71.56 | 16 tasks |
 | Prelude CPT · OpenEuroLLM-faroese · 1 epoch | `results/runs/prelude-openeurollm-1ep-lr-1e-5.json` | `experiments/prelude-9b-openeurollm-faroese-v1.yaml` | 72.78 | 16 tasks |
+| Prelude CPT · OpenEuroLLM-faroese · 3 epochs | `results/runs/prelude-openeurollm-3ep-lr-1e-5.json` | `experiments/prelude-9b-openeurollm-faroese-v1.yaml` | 72.88 | 16 tasks |
 | Prelude CPT · OpenEuroLLM-faroese · matched | `results/runs/prelude-openeurollm-matched-lr-1e-5.json` | `experiments/prelude-9b-openeurollm-faroese-v1.yaml` | 71.76 | 16 tasks |
 
 ## 6. Tracked Experiment Cards (`experiments/*.yaml`)
@@ -96,4 +97,4 @@ While [`docs/results.md`](results.md) and [`figures/faroese-cpt-overview.png`](.
 |---|---|---|---|---|
 | [`experiments/prelude-9b-hplt4-lr-epoch-sweep.yaml`](../experiments/prelude-9b-hplt4-lr-epoch-sweep.yaml) | `complete` | `openeurollm/prelude-base` | `base-cpt-suite-v1` | Baseline peak-LR (1e-5, 3e-5, 1e-4, 3e-4) and duration (1, 2, 3 Faroese epochs) sweep on HPLT v4.0 clean (30% FO / 70% FLAG). |
 | [`experiments/prelude-9b-hplt4-mix-sweep.yaml`](../experiments/prelude-9b-hplt4-mix-sweep.yaml) | `partial` | `openeurollm/prelude-base` | `base-cpt-suite-v3` | Controlled single-epoch HPLT v4.0 clean Faroese/FLAG data-mix sweep (15% FO / 85% FLAG and 45% FO / 55% FLAG vs. 30% FO / 70% FLAG baseline) on Prelude 9B at peak LR 1e-5. |
-| [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) | `running` | `openeurollm/prelude-base` | `base-cpt-suite-v3` | Compare the merged Faroese pretraining corpus (V4ldeLund/OpenEuroLLM-faroese: MegaCrawl hplt_filtered + HPLT4 + FineWeb2, HPLT-MinHash deduplicated) against the HPLT4 baseline across three compute/epoch arms (token-matched, 1 epoch, 3 epochs) at peak LR 1e-5 (30% FO / 70% FLAG). |
+| [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) | `complete` | `openeurollm/prelude-base` | `base-cpt-suite-v3` | Compare the merged Faroese pretraining corpus (V4ldeLund/OpenEuroLLM-faroese: MegaCrawl hplt_filtered + HPLT4 + FineWeb2, HPLT-MinHash deduplicated) against the HPLT4 baseline across three compute/epoch arms (token-matched, 1 epoch, 3 epochs) at peak LR 1e-5 (30% FO / 70% FLAG). |

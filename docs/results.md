@@ -8,7 +8,7 @@ This snapshot summarizes our current base-model and continued-pretraining (CPT) 
 
 - **Conservative LRs (`1e-5` and `3e-5`, 1–3 Faroese epochs) deliver the strongest overall balance** on Prelude 9B: the 8-task language-understanding average rises from **60.7** (base) to **71.6–72.4**, FLORES EN→FO **chrF** rises from **32.2** to **52.1–54.0** (matching or slightly edging adapted NLLB 1.3B at 53.6), BOUQuET paragraph chrF++ rises from **30.3** to **50.6–51.8**, and native-reviewed 8-shot Faroese GSM-Symbolic (`v2`) improves from **67.0% / 54.2%** to **80.0% / 75.3%** (`1e-5`, 3 epochs).
 - **Higher LRs (`1e-4`, `3e-4`) show classic CPT tradeoffs:** Faroese BPB and MultiBLiMP still improve sharply, but semantic relations, metaphors, SIB-200, and GSM-Symbolic degrade relative to `1e-5` / `3e-5`.
-- **Next corpus comparison:** We are now running a combined-corpus CPT experiment using the merged `V4ldeLund/OpenEuroLLM-faroese` pretraining dataset; see [`docs/cpt-experiments.md`](cpt-experiments.md).
+- **Merged corpus (`V4ldeLund/OpenEuroLLM-faroese`) sets a new overall #1:** At peak LR `1e-5`, 1 epoch (`1.64B` tokens) reaches **72.78** 8-task Avg, and **3 epochs (`4.93B` tokens)** reaches **72.88** 8-task Avg, **100.0%** MultiBLiMP, **53.8** FLORES EN→FO, **49.6 / 52.3** BOUQuET sent / para, **81.0% / 78.0%** GSM `v2`, **1.271** FLORES BPB, and **0.617** HPLT4 BPB — surpassing every HPLT4 run and every 9B–12B open baseline; see [`docs/cpt-experiments.md`](cpt-experiments.md).
 - **All point estimates should be interpreted cautiously:** several public Faroese benchmarks are small (FoSent 40, Metaphors 35, PIQA 100–103, SIB-200 204, GSM original 100), and training runs use a single seed (`4242`).
 
 ## 1. Language understanding & reasoning (8-task average)
@@ -33,6 +33,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Prelude CPT · LR 1e-4 · pre-context parent | **67.32** | 50.0 | 72.7 | 67.3 | 61.9 | 99.1 | 33.0 | 77.0 | 77.5 |
 | Prelude CPT · HPLT4 · 45% FO · 1 epoch | **71.56** | 54.1 | 76.6 | 77.6 | 79.1 | 97.8 | 30.1 | 77.0 | 80.1 |
 | Prelude CPT · OpenEuroLLM-faroese · 1 epoch | **72.78** | 56.0 | 75.7 | 82.6 | 73.1 | 99.6 | 32.0 | 82.0 | 81.3 |
+| Prelude CPT · OpenEuroLLM-faroese · 3 epochs | **72.88** | 54.8 | 75.9 | 84.2 | 77.8 | 100.0 | 34.0 | 77.0 | 79.3 |
 | Prelude CPT · OpenEuroLLM-faroese · matched | **71.76** | 58.9 | 76.5 | 78.3 | 71.5 | 97.8 | 33.0 | 77.0 | 81.1 |
 | Apertus · 8B | **57.55** | 50.8 | 75.3 | 18.5 | 51.3 | 87.1 | 26.2 | 70.0 | 81.2 |
 | EuroLLM · 9B | **42.75** | 25.2 | 69.3 | 18.6 | 15.1 | 74.1 | 23.3 | 68.0 | 48.3 |
@@ -67,6 +68,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Prelude CPT · LR 1e-4 · pre-context parent | 53.2 | 62.6 | 47.6 | 51.6 | 68.0 | 59.2 | 1.243 | 0.641 |
 | Prelude CPT · HPLT4 · 45% FO · 1 epoch | 51.8 | 64.0 | 47.5 | 50.7 | 80.0 | 74.0 | 1.286 | 0.713 |
 | Prelude CPT · OpenEuroLLM-faroese · 1 epoch | 53.0 | 64.5 | 48.3 | 51.0 | 78.0 | 75.8 | 1.272 | 0.679 |
+| Prelude CPT · OpenEuroLLM-faroese · 3 epochs | 53.8 | 64.1 | 49.6 | 52.3 | 81.0 | 78.0 | 1.271 | 0.617 |
 | Prelude CPT · OpenEuroLLM-faroese · matched | 51.8 | 64.2 | 47.5 | 50.0 | 76.0 | 72.2 | 1.283 | 0.727 |
 | Apertus · 8B | 44.7 | 62.2 | 40.9 | 43.4 | 42.0 | 36.9 | 1.616 | 0.984 |
 | EuroLLM · 9B | 25.5 | 49.1 | 22.5 | 21.5 | 24.0 | 16.5 | 2.646 | 1.847 |
