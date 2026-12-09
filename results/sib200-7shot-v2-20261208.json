@@ -143,7 +143,7 @@
       "delta_mcf_vs_v1": -8.0392
     },
     {
-      "label": "Prelude CPT · LR 1e-4",
+      "label": "Prelude CPT · LR 1e-4 · 1 epoch",
       "slug": "prelude-cpt-lr-1e-4",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 75.1961,
@@ -170,7 +170,7 @@
       "delta_mcf_vs_v1": -5.6863
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 2 passes",
+      "label": "Prelude CPT · LR 1e-4 · 2 epochs",
       "slug": "prelude-cpt-lr-1e-4-2ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 71.9608,
@@ -197,7 +197,7 @@
       "delta_mcf_vs_v1": -2.549
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 3 passes",
+      "label": "Prelude CPT · LR 1e-4 · 3 epochs",
       "slug": "prelude-cpt-lr-1e-4-3ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 72.3529,
@@ -224,7 +224,7 @@
       "delta_mcf_vs_v1": 1.7647
     },
     {
-      "label": "Prelude CPT · LR 1e-5",
+      "label": "Prelude CPT · LR 1e-5 · 1 epoch",
       "slug": "prelude-cpt-lr-1e-5",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 80.4902,
@@ -251,7 +251,7 @@
       "delta_mcf_vs_v1": -5.2941
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 2 passes",
+      "label": "Prelude CPT · LR 1e-5 · 2 epochs",
       "slug": "prelude-cpt-lr-1e-5-2ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 79.902,
@@ -278,7 +278,7 @@
       "delta_mcf_vs_v1": -5.8823
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 3 passes",
+      "label": "Prelude CPT · LR 1e-5 · 3 epochs",
       "slug": "prelude-cpt-lr-1e-5-3ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 80.2941,
@@ -305,7 +305,7 @@
       "delta_mcf_vs_v1": -7.451
     },
     {
-      "label": "Prelude CPT · LR 3e-4",
+      "label": "Prelude CPT · LR 3e-4 · 1 epoch",
       "slug": "prelude-cpt-lr-3e-4",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 64.7059,
@@ -332,7 +332,7 @@
       "delta_mcf_vs_v1": -5.8823
     },
     {
-      "label": "Prelude CPT · LR 3e-5",
+      "label": "Prelude CPT · LR 3e-5 · 1 epoch",
       "slug": "prelude-cpt-lr-3e-5",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 78.9216,
@@ -359,7 +359,7 @@
       "delta_mcf_vs_v1": -6.8627
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 2 passes",
+      "label": "Prelude CPT · LR 3e-5 · 2 epochs",
       "slug": "prelude-cpt-lr-3e-5-2ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 80.5882,
@@ -386,7 +386,7 @@
       "delta_mcf_vs_v1": 0.196
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 3 passes",
+      "label": "Prelude CPT · LR 3e-5 · 3 epochs",
       "slug": "prelude-cpt-lr-3e-5-3ep",
       "protocol": "sib200-7shot-v2",
       "mcf_acc_mean": 80.7843,

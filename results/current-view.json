@@ -289,7 +289,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-5",
+      "label": "Prelude CPT · LR 1e-5 · 1 epoch",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-step2472",
       "revision": "96b68bf040772c5021487ba6d7760415e0ee2c1e",
       "kind": "cpt",
@@ -428,7 +428,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 2 passes",
+      "label": "Prelude CPT · LR 1e-5 · 2 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-2epochs-step4949",
       "revision": "d371a67c86190c0906b51521238caca0a7756e13",
       "kind": "cpt",
@@ -567,7 +567,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 3 passes",
+      "label": "Prelude CPT · LR 1e-5 · 3 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-3epochs-step7441",
       "revision": "44a2d94c2cba47772a8b3f16bef75f806fea22ae",
       "kind": "cpt",
@@ -706,7 +706,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 3e-5",
+      "label": "Prelude CPT · LR 3e-5 · 1 epoch",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-step2472",
       "revision": "4194f81382f19471e8c40f54a0b34beed7b6bab9",
       "kind": "cpt",
@@ -845,7 +845,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 2 passes",
+      "label": "Prelude CPT · LR 3e-5 · 2 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-2epochs-step4949",
       "revision": "b6acb561af8d47cb7a310d100d3613da868e81dc",
       "kind": "cpt",
@@ -984,7 +984,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 3 passes",
+      "label": "Prelude CPT · LR 3e-5 · 3 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-5-3epochs-step7441",
       "revision": "120e7ca8468a00968f4dc5c603b0ead2901cdbe0",
       "kind": "cpt",
@@ -1123,7 +1123,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-4",
+      "label": "Prelude CPT · LR 1e-4 · 1 epoch",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-step2472",
       "revision": "007944586955b8f5f427a7e2cbd6d9d673a4dbf3",
       "kind": "cpt",
@@ -1262,7 +1262,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 2 passes",
+      "label": "Prelude CPT · LR 1e-4 · 2 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-2epochs-step4949",
       "revision": "5195a88bd45419d9d8c4d3f25c36a681f4b3e1b6",
       "kind": "cpt",
@@ -1401,7 +1401,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 3 passes",
+      "label": "Prelude CPT · LR 1e-4 · 3 epochs",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-4-3epochs-step7441",
       "revision": "5f85dfe932bdbb47a88e348fb1f842a7864486d8",
       "kind": "cpt",
@@ -1540,7 +1540,7 @@
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
-      "label": "Prelude CPT · LR 3e-4",
+      "label": "Prelude CPT · LR 3e-4 · 1 epoch",
       "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-3e-4-step2472",
       "revision": "0bc9ffa949c63ebd870517e7070c23753018cc87",
       "kind": "cpt",

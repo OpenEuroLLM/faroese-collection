@@ -71,7 +71,7 @@
       "delta_synth_vs_v1": 0.65
     },
     {
-      "label": "Prelude CPT · LR 1e-4",
+      "label": "Prelude CPT · LR 1e-4 · 1 epoch",
       "slug": "prelude-cpt-lr-1e-4",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 65.0,
@@ -84,7 +84,7 @@
       "delta_synth_vs_v1": 1.2
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 2 passes",
+      "label": "Prelude CPT · LR 1e-4 · 2 epochs",
       "slug": "prelude-cpt-lr-1e-4-2ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 68.0,
@@ -97,7 +97,7 @@
       "delta_synth_vs_v1": -1.65
     },
     {
-      "label": "Prelude CPT · LR 1e-4 · 3 passes",
+      "label": "Prelude CPT · LR 1e-4 · 3 epochs",
       "slug": "prelude-cpt-lr-1e-4-3ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 63.0,
@@ -110,7 +110,7 @@
       "delta_synth_vs_v1": -0.35
     },
     {
-      "label": "Prelude CPT · LR 1e-5",
+      "label": "Prelude CPT · LR 1e-5 · 1 epoch",
       "slug": "prelude-cpt-lr-1e-5",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 76.0,
@@ -123,7 +123,7 @@
       "delta_synth_vs_v1": -0.25
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 2 passes",
+      "label": "Prelude CPT · LR 1e-5 · 2 epochs",
       "slug": "prelude-cpt-lr-1e-5-2ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 73.0,
@@ -136,7 +136,7 @@
       "delta_synth_vs_v1": 0.15
     },
     {
-      "label": "Prelude CPT · LR 1e-5 · 3 passes",
+      "label": "Prelude CPT · LR 1e-5 · 3 epochs",
       "slug": "prelude-cpt-lr-1e-5-3ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 80.0,
@@ -149,7 +149,7 @@
       "delta_synth_vs_v1": -0.45
     },
     {
-      "label": "Prelude CPT · LR 3e-4",
+      "label": "Prelude CPT · LR 3e-4 · 1 epoch",
       "slug": "prelude-cpt-lr-3e-4",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 20.0,
@@ -162,7 +162,7 @@
       "delta_synth_vs_v1": 0.15
     },
     {
-      "label": "Prelude CPT · LR 3e-5",
+      "label": "Prelude CPT · LR 3e-5 · 1 epoch",
       "slug": "prelude-cpt-lr-3e-5",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 74.0,
@@ -175,7 +175,7 @@
       "delta_synth_vs_v1": 0.05
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 2 passes",
+      "label": "Prelude CPT · LR 3e-5 · 2 epochs",
       "slug": "prelude-cpt-lr-3e-5-2ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 71.0,
@@ -188,7 +188,7 @@
       "delta_synth_vs_v1": -1.05
     },
     {
-      "label": "Prelude CPT · LR 3e-5 · 3 passes",
+      "label": "Prelude CPT · LR 3e-5 · 3 epochs",
       "slug": "prelude-cpt-lr-3e-5-3ep",
       "protocol": "gsm-symbolic-cot-8shot-v2",
       "orig_strict": 75.0,

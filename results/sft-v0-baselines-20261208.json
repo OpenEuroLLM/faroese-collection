@@ -530,7 +530,7 @@
         "flores_bpb": 1.2884,
         "hplt4_bpb": 0.6611
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN-only control (17.1k EN, matched to 90/10)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN-only control (17.1k EN, matched to 90/10)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 99.5% EN / 0.5% FO",
@@ -604,7 +604,7 @@
         "flores_bpb": 1.3083,
         "hplt4_bpb": 0.6819
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (380k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (380k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 98.75% EN / 1.25% FO",
@@ -678,7 +678,7 @@
         "flores_bpb": 1.3055,
         "hplt4_bpb": 0.6753
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (150.8k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (150.8k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 97.5% EN / 2.5% FO",
@@ -752,7 +752,7 @@
         "flores_bpb": 1.3023,
         "hplt4_bpb": 0.6804
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (74.4k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (74.4k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 95% EN / 5% FO",
@@ -826,7 +826,7 @@
         "flores_bpb": 1.3005,
         "hplt4_bpb": 0.6778
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (36.2k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (36.2k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 90% EN / 10% FO",
@@ -900,7 +900,7 @@
         "flores_bpb": 1.3034,
         "hplt4_bpb": 0.6838
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (17.1k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (17.1k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 75% EN / 25% FO",
@@ -974,7 +974,7 @@
         "flores_bpb": 1.2906,
         "hplt4_bpb": 0.6801
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (5.7k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (5.7k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 50% EN / 50% FO",
@@ -1048,7 +1048,7 @@
         "flores_bpb": 1.2835,
         "hplt4_bpb": 0.676
       },
-      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-pass (step 7441). Uniform Silo-SFT EN (1.9k) + 2x fo-standard-v1 (8.7k)."
+      "provenance_note": "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441). Uniform Silo-SFT EN (1.9k) + 2x fo-standard-v1 (8.7k)."
     },
     {
       "label": "Prelude 9B SFT \u00b7 Mono fo-std (1e-5, 3ep)",

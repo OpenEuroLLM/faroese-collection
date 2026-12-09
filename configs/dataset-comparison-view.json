@@ -18,9 +18,9 @@
     {
       "title": "Control Corpus: HPLT v4.0 Clean (194.2M FO tokens / epoch · LR 1e-5)",
       "labels": [
-        "Prelude CPT · LR 1e-5",
-        "Prelude CPT · LR 1e-5 · 2 passes",
-        "Prelude CPT · LR 1e-5 · 3 passes"
+        "Prelude CPT · LR 1e-5 · 1 epoch",
+        "Prelude CPT · LR 1e-5 · 2 epochs",
+        "Prelude CPT · LR 1e-5 · 3 epochs"
       ]
     },
     {
@@ -40,8 +40,8 @@
   ],
   "highlight_labels": [
     "Prelude base · 9B",
-    "Prelude CPT · LR 1e-5",
-    "Prelude CPT · LR 1e-5 · 3 passes",
+    "Prelude CPT · LR 1e-5 · 1 epoch",
+    "Prelude CPT · LR 1e-5 · 3 epochs",
     "Prelude CPT · OpenEuroLLM-faroese · matched",
     "Prelude CPT · OpenEuroLLM-faroese · 1 epoch",
     "Prelude CPT · OpenEuroLLM-faroese · 3 epochs"

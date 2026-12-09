@@ -16,7 +16,7 @@ This page documents our post-training (SFT / instruct) evaluation baselines, our
 ## Key Takeaways
 
 1. **Prelude 9B SFT at 99.5% EN / 0.5% FO (`mix-en99p5-fo0p5-lr1e5`) surpasses every tested non-thinking baseline — including `Qwen/Qwen3.5-9B` (`68.3` vs `68.1` Core v0 Avg) and `google/gemma-4-12b-it` (`65.4`):**
-   - Starting from **Prelude CPT · LR 1e-5 · 3 passes** (step 7441), monolingual Faroese SFT (`fo-std-lr1e5-ep3-gbs8-lin`) scores **`40.7`** Core v0 Avg (`20.6%` IFEval, `57.3%` BFCL, `44.2` FoQA, `12.40%` RAGTruth).
+   - Starting from **Prelude CPT · LR 1e-5 · 3 epochs** (step 7441), monolingual Faroese SFT (`fo-std-lr1e5-ep3-gbs8-lin`) scores **`40.7`** Core v0 Avg (`20.6%` IFEval, `57.3%` BFCL, `44.2` FoQA, `12.40%` RAGTruth).
    - Holding Faroese fixed at **2× `fo-standard-v1`** (`8,742` rows) and expanding the uniform, no-repeat `LumiOpen/Silo-SFT-v1` English sample (`<think>` stripped, decontaminated) at `lr=1e-5` (linear decay) drives a **+27.6 pt** Core v0 Avg climb: `40.7` (100% FO) → `54.7` (50% FO) → `59.4` (25% FO) → `60.9` (10% FO) → `62.3` (5% FO) → `65.7` (2.5% FO) → `65.8` (1.25% FO) → **`68.3`** (0.5% FO, 380k EN):
      - **`mix-en99p5-fo0p5-lr1e5`** achieves **`55.5%`** MultiIFEval Prompt-Strict (beating Gemma 4 12B IT `54.8%` and Apertus 8B IT `41.8%`), **`68.5%`** MultiBFCL Fixed AST (beating Qwen3.5-9B `67.5%`, `99.6%` raw JSON), **`80.9 / 62.9`** FoQA F1 / EM (beating every baseline including Qwen3.5-9B `76.4 / 54.6` and both 32K thinking models), **`1.91%`** RAGTruth hallucination (`0.0%` empty, `98.4%` Faroese diacritics), and **`35.7%`** FoNE Micro-F1 (beating Qwen3.5-9B `29.3%` and Apertus `32.3%`).
    - **Design note (EN-extended, not token-matched):** Each EN+FO mix keeps 2× `fo-standard-v1` (`8,742` rows) and scales EN volume (`1.9k` at 50/50 up to `380k` at 99.5/0.5). The `100% EN / 0% FO` control (`mix-en100-ctrl-lr1e5`, Core v0 Avg **`64.1`**) uses the exact `17,100` EN rows from `90/10` (so it is EN-volume-matched to `90/10`, not to `99.5/0.5`); removing Faroese drops FoNE (`32.8% → 26.7%`, `74.6%` JSON) and PIQA nonp (`83.0% → 82.0%`).
@@ -95,10 +95,10 @@ This page documents our post-training (SFT / instruct) evaluation baselines, our
 
 ## 3. Prelude 9B SFT Sweep Results, Base-Regression & Faroese BPB Checks
 
-All Prelude SFT checkpoints start from **Prelude CPT · LR 1e-5 · 3 passes** (step 7441; `qwen3p5-tools-nothink`, `seq_len=4096`, `seed=4242`). Completion-mode base-regression (`public-harness-v2` + `sib200-7shot-v1`) and FP32 UTF-8 BPB (`flores-fo-lm-v1` + `hplt4-fo-lm-v1`, context 2048, stride 256, `bos_token_id=1`) anchors:
+All Prelude SFT checkpoints start from **Prelude CPT · LR 1e-5 · 3 epochs** (step 7441; `qwen3p5-tools-nothink`, `seq_len=4096`, `seed=4242`). Completion-mode base-regression (`public-harness-v2` + `sib200-7shot-v1`) and FP32 UTF-8 BPB (`flores-fo-lm-v1` + `hplt4-fo-lm-v1`, context 2048, stride 256, `bos_token_id=1`) anchors:
 
 - **Prelude base · 9B:** `MultiBLiMP 81.47%` · `PIQA par / nonp 25.24% / 67.00%` · `SIB-200 7-shot 86.27%` · `FLORES BPB 2.5328` · `HPLT4 BPB 1.6062`
-- **Prelude CPT · LR 1e-5 · 3 passes (SFT parent):** `MultiBLiMP 97.41%` · `PIQA par / nonp 33.01% / 83.00%` · `SIB-200 7-shot 87.75%` · `FLORES BPB 1.2932` · `HPLT4 BPB 0.6553`
+- **Prelude CPT · LR 1e-5 · 3 epochs (SFT parent):** `MultiBLiMP 97.41%` · `PIQA par / nonp 33.01% / 83.00%` · `SIB-200 7-shot 87.75%` · `FLORES BPB 1.2932` · `HPLT4 BPB 0.6553`
 
 ### 3a. Uniform `LumiOpen/Silo-SFT-v1` EN + 2× `fo-standard-v1` Mixing Sweep (`prelude-sft-en-fo-mix-v1`, 8/8 Complete)
 

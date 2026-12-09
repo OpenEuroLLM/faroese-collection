@@ -56,13 +56,27 @@ Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-
 
 **Key findings so far (`base-cpt-suite-v3`):**
 - At matched tokens (`0.65B`), `OpenEuroLLM-faroese` tracks the HPLT4 1-epoch baseline closely (`71.76` vs `71.93` 8-task Avg; stronger `FoSent` `58.9` vs `52.3`, `FoQA` `76.5` vs `75.1`, `SIB-200 v2` `81.1` vs `80.5`, and `FLORES BPB` `1.283` vs `1.302`; slightly behind on in-domain `HPLT4 BPB` `0.727` vs `0.712`).
-- At **1 full epoch (`1.64B` total / `492.6M` unique FO tokens)**, **`OpenEuroLLM-faroese` sets a new overall best across all evaluated 9B models**: **72.78** 8-task Avg (surpassing HPLT4 `1e-5` 3ep at `72.32` and `3e-5` 3ep at `71.99`), **99.6%** MultiBLiMP, **82.6** SemRel, **81.3%** SIB-200 `v2` MCF, **64.5** FLORES FO→EN, **75.8%** GSM `v2` synthetic, and **1.272** FLORES BPB — all in a single pass over unique data without repeating Faroese documents. The 3-epoch arm (`18,798` updates) is completing cooldown now.
+- At **1 full epoch (`1.64B` total / `492.6M` unique FO tokens)**, **`OpenEuroLLM-faroese` sets a new overall best across all evaluated 9B models**: **72.78** 8-task Avg (surpassing HPLT4 `1e-5` 3ep at `72.32` and `3e-5` 3ep at `71.99`), **99.6%** MultiBLiMP, **82.6** SemRel, **81.3%** SIB-200 `v2` MCF, **64.5** FLORES FO→EN, **75.8%** GSM `v2` synthetic, and **1.272** FLORES BPB — all in a single epoch over unique data without repeating Faroese documents. The 3-epoch arm (`18,798` updates) is completing cooldown now.
 
 See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelude-9b-openeurollm-faroese-v1.yaml) and [Issue #8](https://github.com/OpenEuroLLM/faroese-collection/issues/8) for live tracking.
 
 ---
 
-## 3. Recording Future CPT Experiments
+## 3. Data-Mix Sweep: 15% / 30% / 45% Faroese (1 Epoch HPLT4, Peak LR `1e-5`)
+
+**Goal:** Isolate the effect of the Faroese-to-English replay ratio while holding the Faroese corpus fixed at **1 epoch of HPLT v4.0 clean (`194.3M` FO tokens)** and peak LR **`1e-5` → `1e-6`** (WSD 2% warmup / 20% linear cooldown, batch 262,144 tokens, seed `4242`). Depending on whether **15%** or **45%** outperforms our **30%** baseline, we will either extend outward or fill in intermediate ratios.
+
+| Run | FO Share | FO Tokens | FLAG Tokens | Total Tokens | Updates | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | BOUQuET para | GSM orig / synth (v2) | FLORES BPB ↓ | HPLT4 BPB ↓ | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **HPLT4 `1e-5` · 15% FO · 1 epoch** | 15.0% | 194.3M | 1,101.3M | **1.30B** | 4,942 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | queued (`64957`→`64958`→`64959`) |
+| HPLT4 `1e-5` · 30% FO · 1 epoch *(control)* | 30.0% | 194.3M | 453.8M | **0.65B** | 2,472 | 1e-5 | 71.93 | 52.1 | 50.6 | 76.0 / 74.3 | 1.302 | 0.712 | complete |
+| **HPLT4 `1e-5` · 45% FO · 1 epoch** | 44.9% | 194.3M | 238.0M | **0.43B** | 1,649 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | queued (`64954`→`64955`→`64956`) |
+
+See [`experiments/prelude-9b-hplt4-mix-sweep.yaml`](../experiments/prelude-9b-hplt4-mix-sweep.yaml) for full recipe details.
+
+---
+
+## 4. Recording Future CPT Experiments
 
 To keep this repo human-first while still making future hyperparameter sweeps easy to compare and plot:
 

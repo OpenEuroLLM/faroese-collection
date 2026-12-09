@@ -597,7 +597,7 @@ def render_en_fo_mix_curve(base_data: dict, sweep_data: dict, out_path: Path) ->
     fig.text(
         0.01,
         -0.02,
-        "Parent: Prelude CPT LR 1e-5 3-pass (step 7441; MultiBLiMP 97.4%, SIB-200 87.8%, PIQA nonp 83.0%, FLORES BPB 1.293, HPLT4 BPB 0.655). EN-extended mixes hold 2× fo-standard-v1 fixed; 0% ctrl is EN-matched to 90/10 (17.1k EN).",
+        "Parent: Prelude CPT LR 1e-5 3-epoch (step 7441; MultiBLiMP 97.4%, SIB-200 87.8%, PIQA nonp 83.0%, FLORES BPB 1.293, HPLT4 BPB 0.655). EN-extended mixes hold 2× fo-standard-v1 fixed; 0% ctrl is EN-matched to 90/10 (17.1k EN).",
         fontsize=7.6,
         color="#566573",
     )

@@ -4,7 +4,7 @@
   "euroeval_branch": "faroese/sft-scorer-fixes",
   "euroeval_commit": "ecb90d5f4",
   "parent_checkpoint": {
-    "label": "Prelude CPT \u00b7 LR 1e-5 \u00b7 3 passes (step 7441)",
+    "label": "Prelude CPT \u00b7 LR 1e-5 \u00b7 3 epochs (step 7441)",
     "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-3epochs-step7441",
     "base_regression": {
       "multiblimp": 97.41,
