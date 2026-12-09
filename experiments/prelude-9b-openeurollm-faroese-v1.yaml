@@ -34,7 +34,7 @@ training:
 
 arms:
   - name: token_matched
-    status: running
+    status: complete
     faroese_tokens: 194297737
     flag_tokens: 453960809
     total_tokens: 648019968
@@ -43,31 +43,50 @@ arms:
     cooldown_updates: 495
     notes: "Equal-compute comparison against HPLT4 1-epoch LR 1e-5 control."
   - name: 1_epoch
-    status: running
+    status: complete
     faroese_tokens: 492646070
     flag_tokens: 1149745872
     total_tokens: 1642391942
     updates: 6265
     warmup_updates: 126
     cooldown_updates: 1253
-    notes: "Full single epoch of merged corpus (2.54x HPLT4 FO token budget); retains step 5,012 checkpoint."
+    notes: "Full single epoch of merged corpus (2.54x HPLT4 FO token budget); new overall best 8-task Avg (72.78), GSM synth (75.8), SIB-200 v2 (81.3), FLORES FO->EN (64.5), and FLORES BPB (1.272)."
   - name: 3_epochs
     status: running
     faroese_tokens_per_epoch: 492646070
     faroese_epochs: 3
+    updates: 18798
     total_tokens_approx: 4927000000
-    notes: "Multi-epoch scaling test on merged corpus (fresh FLAG each epoch)."
+    notes: "Multi-epoch scaling test on merged corpus (fresh FLAG each epoch); currently in final linear cooldown."
 
 eval_suite:
-  manifest: configs/base-cpt-suite-v1.json
-  suite_id: base-cpt-suite-v1
+  manifest: configs/base-cpt-suite-v3.json
+  suite_id: base-cpt-suite-v3
 
 results:
-  snapshot_file: null  # update once evaluations complete
+  snapshot_file: results/current-view.json
   arms:
-    token_matched: null
-    1_epoch: null
+    token_matched:
+      file: results/runs/prelude-openeurollm-matched-lr-1e-5.json
+      top8_avg: 71.76
+      flores_en_fo_chrf: 51.8
+      flores_fo_en_chrf: 64.2
+      bouquet_para_chrfpp: 50.0
+      gsm_orig_strict: 76.0
+      gsm_synth_strict: 72.2
+      flores_bpb: 1.283
+      hplt4_holdout_bpb: 0.727
+    1_epoch:
+      file: results/runs/prelude-openeurollm-1ep-lr-1e-5.json
+      top8_avg: 72.78
+      flores_en_fo_chrf: 53.0
+      flores_fo_en_chrf: 64.5
+      bouquet_para_chrfpp: 51.0
+      gsm_orig_strict: 78.0
+      gsm_synth_strict: 75.8
+      flores_bpb: 1.272
+      hplt4_holdout_bpb: 0.679
     3_epochs: null
 
 notes:
-  - "Evaluated on the full base-cpt-suite-v1 plus both the original HPLT4 holdout BPB and the new 5,502-doc joint holdout."
+  - "Evaluated on the full base-cpt-suite-v3 (sib200-7shot-v2 MCF + gsm-symbolic-cot-8shot-v2 native-reviewed)."

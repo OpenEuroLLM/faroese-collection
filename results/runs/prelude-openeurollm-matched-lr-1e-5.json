@@ -1,0 +1,184 @@
+{
+  "recorded_at": "2026-12-09T06:48:12.338482+00:00",
+  "suite_id": "base-cpt-suite-v3",
+  "experiment_config": "experiments/prelude-9b-openeurollm-faroese-v1.yaml",
+  "label": "Prelude CPT · OpenEuroLLM-faroese · matched",
+  "model_id": "prelude-openeurollm-matched-lr-1e-5",
+  "top8_average": 71.76,
+  "scores": {
+    "fosent": {
+      "status": "complete",
+      "metric": "test_mcc",
+      "value": 58.8939,
+      "lower_is_better": false,
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "secondary": {
+        "test_macro_f1": 62.5751
+      }
+    },
+    "foqa": {
+      "status": "complete",
+      "metric": "test_f1",
+      "value": 76.4872,
+      "lower_is_better": false,
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "secondary": {
+        "test_em": 61.0694
+      }
+    },
+    "faroese-semantic-relations": {
+      "status": "complete",
+      "metric": "test_mcc",
+      "value": 78.2749,
+      "lower_is_better": false,
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "secondary": {
+        "test_accuracy": 82.2989
+      }
+    },
+    "faroese-metaphorical-explanations": {
+      "status": "complete",
+      "metric": "test_mcc",
+      "value": 71.5021,
+      "lower_is_better": false,
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "secondary": {
+        "test_accuracy": 78.0
+      }
+    },
+    "multiblimp_fao": {
+      "status": "complete",
+      "metric": "acc,none",
+      "value": 97.8448,
+      "lower_is_better": false,
+      "protocol": "faroese-public-harness-v2",
+      "secondary": {
+        "acc_norm,none": 97.8448
+      }
+    },
+    "global_piqa_parallel_cloze_fao_latn": {
+      "status": "complete",
+      "metric": "acc_bytes,none",
+      "value": 33.0097,
+      "lower_is_better": false,
+      "protocol": "faroese-public-harness-v2",
+      "secondary": {
+        "acc,none": 27.1845,
+        "acc_norm,none": 30.0971
+      }
+    },
+    "global_piqa_nonparallel_cloze_fao_latn": {
+      "status": "complete",
+      "metric": "acc_bytes,none",
+      "value": 77.0,
+      "lower_is_better": false,
+      "protocol": "faroese-public-harness-v2",
+      "secondary": {
+        "acc,none": 75.0,
+        "acc_norm,none": 78.0
+      }
+    },
+    "sib200_fao_Latn_7shot_mcf": {
+      "status": "complete",
+      "metric": "acc,none",
+      "value": 81.0784,
+      "lower_is_better": false,
+      "protocol": "sib200-7shot-v2",
+      "secondary": {
+        "macro_f1,none": 79.7729,
+        "weighted_f1,none": 80.9309,
+        "per_prompt": {
+          "sib200_fao_Latn_7shot_mcf_p0": 81.8627,
+          "sib200_fao_Latn_7shot_mcf_p1": 77.9412,
+          "sib200_fao_Latn_7shot_mcf_p2": 84.3137,
+          "sib200_fao_Latn_7shot_mcf_p3": 79.902,
+          "sib200_fao_Latn_7shot_mcf_p4": 81.3725
+        }
+      }
+    },
+    "reference_flores200_eng_Latn_fao_Latn": {
+      "status": "complete",
+      "metric": "chrf,none",
+      "value": 51.7583,
+      "lower_is_better": false,
+      "protocol": "flores200-reference-v1",
+      "secondary": {
+        "bleu,none": 25.7861,
+        "ter,none": 61.0639
+      }
+    },
+    "reference_flores200_fao_Latn_eng_Latn": {
+      "status": "complete",
+      "metric": "chrf,none",
+      "value": 64.2051,
+      "lower_is_better": false,
+      "protocol": "flores200-reference-v1",
+      "secondary": {
+        "bleu,none": 40.7097,
+        "ter,none": 44.6966
+      }
+    },
+    "bouquet-sentence": {
+      "status": "complete",
+      "metric": "sentence_mean_chrfpp",
+      "value": 47.4573,
+      "lower_is_better": false,
+      "protocol": "bouquet-base-five-shot-en-fo-v1",
+      "secondary": {
+        "corpus_chrf": 48.8355,
+        "corpus_chrfpp": 47.2296
+      }
+    },
+    "bouquet-paragraph": {
+      "status": "complete",
+      "metric": "sentence_mean_chrfpp",
+      "value": 49.9921,
+      "lower_is_better": false,
+      "protocol": "bouquet-base-five-shot-en-fo-v1",
+      "secondary": {
+        "corpus_chrf": 50.0651,
+        "corpus_chrfpp": 48.3221
+      }
+    },
+    "gsm_symbolic_fao_orig_cot": {
+      "status": "complete",
+      "metric": "exact_match,strict-match",
+      "value": 76.0,
+      "lower_is_better": false,
+      "protocol": "gsm-symbolic-cot-8shot-v2",
+      "secondary": {
+        "exact_match,flexible-extract": 76.0
+      }
+    },
+    "gsm_symbolic_fao_synth_cot": {
+      "status": "complete",
+      "metric": "exact_match,strict-match",
+      "value": 72.15,
+      "lower_is_better": false,
+      "protocol": "gsm-symbolic-cot-8shot-v2",
+      "secondary": {
+        "exact_match,flexible-extract": 72.3
+      }
+    },
+    "lm-bpb": {
+      "status": "complete",
+      "metric": "utf8_bpb",
+      "value": 1.2834,
+      "lower_is_better": true,
+      "protocol": "flores-fo-lm-v1",
+      "secondary": {
+        "token_perplexity": 18.9439
+      }
+    },
+    "holdout-hplt4-bpb": {
+      "status": "complete",
+      "metric": "utf8_bpb",
+      "value": 0.7271,
+      "lower_is_better": true,
+      "protocol": "hplt4-fo-lm-v1",
+      "secondary": {
+        "token_perplexity": 4.8673
+      }
+    }
+  }
+}

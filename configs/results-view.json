@@ -16,6 +16,7 @@
     "Prelude base · 9B",
     "Prelude CPT · LR 1e-5 · 3 passes",
     "Prelude CPT · LR 3e-5 · 3 passes",
+    "Prelude CPT · OpenEuroLLM-faroese · 1 epoch",
     "Gemma 4 · 12B",
     "DeepSeek V4.1 Flash 1017 · chat"
   ],
