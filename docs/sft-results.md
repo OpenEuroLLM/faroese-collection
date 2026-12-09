@@ -65,7 +65,9 @@ All models run 0-shot chat prompts (`sft-gen-chat-0shot-v1`, `enable_thinking=fa
 | **Prelude SFT · 98.75% EN / 1.25% FO** | 45.6 | 48.8 | 52.2 | 78.0 / **77.8** | 99.5% / 0.0% | 1.306 | 0.675 |
 | **Prelude SFT · 99.5% EN / 0.5% FO** | **46.1** | **49.7** | 52.3 | 76.0 / 74.7 | 99.2% / 0.0% | 1.308 | 0.682 |
 | **Prelude SFT · 100% EN control** | 46.0 | 49.4 | **52.9** | 80.0 / 75.5 | 99.3% / 0.0% | 1.288 | **0.661** |
-| **Qwen3.5-9B · no-think (greedy)** | 35.1 | 39.0 | 40.4 | **85.0 / 80.0** | 99.8% / 0.0% | 1.807 | 1.148 |
+| **Qwen3.5-9B · 32K thinking** *(8K gen cap†)* | 23.8 | 20.4 | 22.9 | 89.0 / 62.6 | 65.2% / 0.0% | 1.807 | 1.148 |
+| **Gemma 4 12B IT · 32K thinking** *(8K gen cap†)* | 29.5 | 29.9 | 34.1 | **90.0 / 86.3** | 89.4% / 0.0% | —* | —* |
+| **Qwen3.5-9B · no-think (greedy)** | 35.1 | 39.0 | 40.4 | 85.0 / 80.0 | 99.8% / 0.0% | 1.807 | 1.148 |
 | **Gemma 4 12B IT · no-think (greedy)** | 32.7 | 36.3 | 33.0 | 77.0 / 72.8 | 97.0% / 0.0% | —* | —* |
 | **Apertus 8B Instruct (greedy)** | 34.8 | 39.0 | 40.1 | 40.0 / 41.3 | 99.7% / 0.0% | 1.749 | 1.107 |
 | **Llama-3.2-3B Faroese Instruct** *(exploratory)* | 24.9 | 23.3 | 28.9 | 0.0 / 0.0 | 93.5% / 0.0% | 2.126 | 1.662 |
@@ -73,7 +75,7 @@ All models run 0-shot chat prompts (`sft-gen-chat-0shot-v1`, `enable_thinking=fa
 | **GPT-SW3 Faroese translation · 6.7B** *(translation specialist)* | 45.5 | 35.3 | 52.3 | — | — | — | — |
 | **Tower-Plus · 9B** *(translation specialist)* | 42.7 | 46.5 | 47.5 | — | — | — | — |
 
-*\*`Gemma 4 12B IT` BPB is withheld pending BOS/dtype audit (`Gemma4Unified` instruct returned anomalous `5.393 / 4.344` in `score_bpb.py`, vs. `1.851 / 1.173` on Gemma 4 12B base).*
+*\*`Gemma 4 12B IT` BPB is withheld pending BOS/dtype audit (`Gemma4Unified` instruct returned anomalous `5.393 / 4.344` in `score_bpb.py`, vs. `1.851 / 1.173` on Gemma 4 12B base). `†`At an 8,192-token generation cap in thinking mode, `Qwen3.5-9B` failed to close `</think>` on `34.1%` of BOUQuET sentences, `47.5%` of BOUQuET paragraphs, `48.1%` of FLORES-200 sentences, and `31.7%` of GSM synthetic items (`Gemma 4 12B IT`: `6.2%–17.5%` on translation, `6.0%–7.0%` on GSM), depressing raw translation chrF/chrF++ relative to non-thinking mode while `Gemma 4 12B IT` thinking achieved the highest GSM-Symbolic score (`90.0% / 86.3%`).*
 
 ---
 

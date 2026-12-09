@@ -263,7 +263,7 @@ def render_overview(data: dict, out_path: Path) -> None:
     ax.text(
         0.08,
         -0.42,
-        "HPLT4 BPB uses the permanent frozen 3,103-doc holdout (excluded from both HPLT4 and OpenEuroLLM-faroese CPT mixes). Gemma 4 12B IT BPB is withheld (—) pending BOS/dtype audit; 32K thinking translation/GSM runs pending.",
+        "HPLT4 BPB uses the permanent frozen 3,103-doc holdout (excluded from both HPLT4 and OpenEuroLLM-faroese CPT mixes). Gemma 4 12B IT BPB is withheld (—) pending BOS/dtype audit; thinking translation/GSM used an 8K cap (Qwen3.5 had 34–48% unclosed </think> on translation).",
         fontsize=7.2,
         color="#566573",
         va="top",

@@ -51,18 +51,32 @@ BOXED_RE = re.compile(r"\\boxed\{([^{}]+)\}")
 LAST_NUM_RE = re.compile(r"-?\d[\d.,]*")
 
 
-def strip_reasoning(text: str) -> str:
-    m = THINK_RE.match(text.lstrip())
-    if m:
-        return m.group(2).strip()
-    m = GEMMA_THOUGHT_RE.match(text.lstrip())
-    if m:
-        return m.group(2).strip()
+SPECIAL_END_RE = re.compile(
+    r"(?:<\|im_end\|>|<\|endoftext\|>|<turn\|>|<eos>|</s>)+$"
+)
+
+
+def strip_reasoning(text: str, expect_thinking: bool = False) -> tuple[str, bool]:
+    """Return (clean_answer, think_closed).
+
+    When ``expect_thinking=True`` and ``skip_special_tokens=False`` is used,
+    splits strictly on ``</think>`` (Qwen3.5) or ``<channel|>`` (Gemma 4) and
+    strips trailing turn/EOS tokens from the post-thinking answer. If the model
+    exhausted ``max_tokens`` inside thinking without closing the tag, returns
+    ``("", False)`` rather than leaking the reasoning trace into the scorer.
+    """
     if "</think>" in text:
-        return text.split("</think>", 1)[1].strip()
+        ans = text.split("</think>", 1)[1].strip()
+        ans = SPECIAL_END_RE.sub("", ans).strip()
+        return ans, True
     if "<channel|>" in text:
-        return text.split("<channel|>", 1)[1].strip()
-    return text.strip()
+        ans = text.split("<channel|>", 1)[1].strip()
+        ans = SPECIAL_END_RE.sub("", ans).strip()
+        return ans, True
+    cleaned = SPECIAL_END_RE.sub("", text.strip()).strip()
+    if expect_thinking:
+        return "", False
+    return cleaned, True
 
 
 def normalize_number(raw: str | None) -> str | None:
@@ -238,7 +252,11 @@ def main() -> None:
             jf = args.output_dir / "generations" / f"{key}.jsonl"
             if jf.exists():
                 rows = [json.loads(l) for l in jf.read_text(encoding="utf-8").splitlines() if l.strip()]
-                summary["tasks"][key] = score_translation([r["prediction"] for r in rows], [r["ref"] for r in rows])
+                prev = summary["tasks"].get(key, {})
+                scored = score_translation([r["prediction"] for r in rows], [r["ref"] for r in rows])
+                if "think_unclosed_pct" in prev:
+                    scored["think_unclosed_pct"] = prev["think_unclosed_pct"]
+                summary["tasks"][key] = scored
         out_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(summary, indent=2))
         return
@@ -269,6 +287,7 @@ def main() -> None:
         top_p=args.top_p if args.temperature > 0 else 1.0,
         max_tokens=args.max_new_tokens,
         seed=args.seed,
+        skip_special_tokens=not args.enable_thinking,
     )
 
     summary: dict = {
@@ -286,13 +305,16 @@ def main() -> None:
             user_prompts = [TRANSLATE_PROMPT.format(src=r["src_text"].strip()) for r in rows]
             prompts = render_chat_prompts(tokenizer, user_prompts, args.enable_thinking)
             outputs = llm.generate(prompts, params)
-            preds = [strip_reasoning(o.outputs[0].text) for o in outputs]
+            parsed = [strip_reasoning(o.outputs[0].text, args.enable_thinking) for o in outputs]
+            preds = [p for p, _ in parsed]
+            unclosed_pct = round(sum(not ok for _, ok in parsed) / max(len(parsed), 1) * 100, 2)
             refs = [r["tgt_text"].strip() for r in rows]
             key = f"bouquet_{level}"
             try:
                 summary["tasks"][key] = score_translation(preds, refs)
+                summary["tasks"][key]["think_unclosed_pct"] = unclosed_pct
             except ImportError:
-                summary["tasks"][key] = {"n": len(preds), "status": "needs_host_sacrebleu"}
+                summary["tasks"][key] = {"n": len(preds), "think_unclosed_pct": unclosed_pct, "status": "needs_host_sacrebleu"}
             write_jsonl(
                 gen_dir / f"{key}.jsonl",
                 [
@@ -306,12 +328,15 @@ def main() -> None:
         user_prompts = [TRANSLATE_PROMPT.format(src=src) for src, _ in pairs]
         prompts = render_chat_prompts(tokenizer, user_prompts, args.enable_thinking)
         outputs = llm.generate(prompts, params)
-        preds = [strip_reasoning(o.outputs[0].text) for o in outputs]
+        parsed = [strip_reasoning(o.outputs[0].text, args.enable_thinking) for o in outputs]
+        preds = [p for p, _ in parsed]
+        unclosed_pct = round(sum(not ok for _, ok in parsed) / max(len(parsed), 1) * 100, 2)
         refs = [ref for _, ref in pairs]
         try:
             summary["tasks"]["flores200_en_fo"] = score_translation(preds, refs)
+            summary["tasks"]["flores200_en_fo"]["think_unclosed_pct"] = unclosed_pct
         except ImportError:
-            summary["tasks"]["flores200_en_fo"] = {"n": len(preds), "status": "needs_host_sacrebleu"}
+            summary["tasks"]["flores200_en_fo"] = {"n": len(preds), "think_unclosed_pct": unclosed_pct, "status": "needs_host_sacrebleu"}
         write_jsonl(
             gen_dir / "flores200_en_fo.jsonl",
             [
@@ -326,7 +351,9 @@ def main() -> None:
             user_prompts = [GSM_PROMPT.format(question=q) for q, _ in rows]
             prompts = render_chat_prompts(tokenizer, user_prompts, args.enable_thinking)
             outputs = llm.generate(prompts, params)
-            preds = [strip_reasoning(o.outputs[0].text) for o in outputs]
+            parsed = [strip_reasoning(o.outputs[0].text, args.enable_thinking) for o in outputs]
+            preds = [p for p, _ in parsed]
+            unclosed_pct = round(sum(not ok for _, ok in parsed) / max(len(parsed), 1) * 100, 2)
             strict_ok = 0
             flex_ok = 0
             strict_parsed = 0
@@ -358,6 +385,7 @@ def main() -> None:
                 "strict_em": round(strict_ok / max(n, 1) * 100, 2),
                 "flexible_em": round(flex_ok / max(n, 1) * 100, 2),
                 "strict_parse_rate": round(strict_parsed / max(n, 1) * 100, 2),
+                "think_unclosed_pct": unclosed_pct,
                 "avg_words": round(sum(len(p.split()) for p in preds) / max(n, 1), 1),
             }
             write_jsonl(gen_dir / f"{key}.jsonl", gen_rows)
