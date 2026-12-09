@@ -5,14 +5,14 @@ on:
     branches: [main]
     paths:
       - "results/**"
-      - "configs/results-view.json"
+      - "configs/*-view.json"
       - "configs/base-cpt-suite-*.json"
       - "experiments/*.yaml"
       - "scripts/render_results.py"
   pull_request:
     paths:
       - "results/**"
-      - "configs/results-view.json"
+      - "configs/*-view.json"
       - "configs/base-cpt-suite-*.json"
       - "experiments/*.yaml"
       - "scripts/render_results.py"
@@ -43,7 +43,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           git diff --exit-code \
-            figures/faroese-cpt-overview.png \
+            figures/ \
             docs/results.md \
             docs/results-reference.md \
             results/current-view.json || {
@@ -54,10 +54,10 @@ jobs:
       - name: Auto-commit refreshed results on push to main
         if: github.event_name != 'pull_request'
         run: |
-          if [[ -n "$(git status --porcelain figures/faroese-cpt-overview.png docs/results.md docs/results-reference.md results/current-view.json)" ]]; then
+          if [[ -n "$(git status --porcelain figures/ docs/results.md docs/results-reference.md results/current-view.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add figures/faroese-cpt-overview.png docs/results.md docs/results-reference.md results/current-view.json
+            git add figures/ docs/results.md docs/results-reference.md results/current-view.json
             git commit -m "Auto-render standardized results chart, tables, and reference [skip ci]"
             git push
           else

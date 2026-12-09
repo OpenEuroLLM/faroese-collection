@@ -12,7 +12,7 @@ cat > "$HOOK_PATH" <<'HOOK'
 set -euo pipefail
 
 staged=$(git diff --cached --name-only)
-if ! printf '%s\n' "$staged" | grep -Eq '^(results/|configs/results-view\.json|configs/base-cpt-suite-.*\.json|experiments/.*\.yaml|scripts/render_results\.py)'; then
+if ! printf '%s\n' "$staged" | grep -Eq '^(results/|configs/.*-view\.json|configs/base-cpt-suite-.*\.json|experiments/.*\.yaml|scripts/render_results\.py)'; then
   exit 0
 fi
 
@@ -32,7 +32,7 @@ fi
 
 echo "[pre-commit] Refreshing standardized results chart, tables, and reference..."
 "$PY" scripts/render_results.py --config configs/results-view.json
-git add figures/faroese-cpt-overview.png docs/results.md docs/results-reference.md results/current-view.json
+git add figures/ docs/results.md docs/results-reference.md results/current-view.json
 HOOK
 
 chmod +x "$HOOK_PATH"

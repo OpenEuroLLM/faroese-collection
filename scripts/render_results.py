@@ -108,6 +108,27 @@ def load_rows(view: dict, suite: dict, root: Path) -> tuple[list[dict], list[str
                     ordered_labels.append(label)
                 by_label[label] = rec
 
+    # Add optional pending placeholders only when not yet present in real results
+    for ph in view.get("pending_placeholders", []):
+        lbl = ph["label"]
+        if lbl not in by_label and lbl not in excluded:
+            st = ph.get("status", "pending")
+            by_label[lbl] = {
+                "label": lbl,
+                "top8_average": None,
+                "placeholder_status": st,
+                "scores": {t["task"]: {"status": st} for t in suite["tasks"]},
+            }
+            ordered_labels.append(lbl)
+
+    if view.get("groups"):
+        rows = []
+        for grp in view["groups"]:
+            for lbl in grp["labels"]:
+                if lbl in by_label:
+                    rows.append(by_label[lbl])
+        return rows, resolved_files
+
     rows = [by_label[lbl] for lbl in ordered_labels]
     # Keep group order stable: Prelude (0) -> Open/Reference (1) -> Specialists (2)
     rows.sort(key=lambda r: row_group(r["label"], r.get("group")))
@@ -141,7 +162,8 @@ def format_cell(col: str, row: dict) -> tuple[str, float | None, bool]:
     if col == "top8_average":
         val = row.get("top8_average")
         if val is None:
-            return "—", None, False
+            st = row.get("placeholder_status")
+            return STATUS_TEXT.get(st, "—") if st else "—", None, False
         return f"{val:.1f}", float(val), False
     entry = row["scores"].get(col, {})
     status = entry.get("status", "missing")
@@ -159,18 +181,27 @@ def render_chart(view: dict, suite: dict, rows: list[dict], out_path: Path) -> N
     highlights = set(view.get("highlight_labels", []))
 
     display_items: list[tuple[str, dict]] = []
-    prev_grp = None
-    group_titles = {
-        0: "Prelude 9B Base & CPT Runs",
-        1: "Open Base & Reference Models",
-        2: "Translation Specialists (Zero-Shot Native)",
-    }
-    for r in rows:
-        g = row_group(r["label"], r.get("group"))
-        if g != prev_grp:
-            display_items.append(("header", {"title": group_titles[g]}))
-            prev_grp = g
-        display_items.append(("row", r))
+    if view.get("groups"):
+        by_lbl = {r["label"]: r for r in rows}
+        for grp in view["groups"]:
+            grp_rows = [by_lbl[lbl] for lbl in grp["labels"] if lbl in by_lbl]
+            if grp_rows:
+                display_items.append(("header", {"title": grp["title"]}))
+                for r in grp_rows:
+                    display_items.append(("row", r))
+    else:
+        prev_grp = None
+        group_titles = {
+            0: "Prelude 9B Base & CPT Runs",
+            1: "Open Base & Reference Models",
+            2: "Translation Specialists (Zero-Shot Native)",
+        }
+        for r in rows:
+            g = row_group(r["label"], r.get("group"))
+            if g != prev_grp:
+                display_items.append(("header", {"title": group_titles[g]}))
+                prev_grp = g
+            display_items.append(("row", r))
 
     n_rows = len(display_items)
     n_cols = len(cols)
@@ -235,10 +266,14 @@ def render_chart(view: dict, suite: dict, rows: list[dict], out_path: Path) -> N
         va="top",
         ha="left",
     )
+    subtitle = view.get(
+        "subtitle",
+        f"Suite: {suite['suite_id']}  ·  One canonical primary metric per benchmark (secondary metrics in docs/results-reference.md & JSON)  ·  Snapshot: {view.get('snapshot_label', '')}",
+    )
     ax.text(
         0.08,
         top_y - 0.42,
-        f"Suite: {suite['suite_id']}  ·  One canonical primary metric per benchmark (secondary metrics in docs/results-reference.md & JSON)  ·  Snapshot: {view.get('snapshot_label', '')}",
+        subtitle,
         fontsize=9.0,
         color="#4d5d6c",
         va="top",
@@ -498,62 +533,91 @@ def render_reference_markdown(
     return "\n".join(lines)
 
 
+def process_view(config_path: Path, check: bool, cards: list[dict]) -> list[str]:
+    view = json.loads(config_path.read_text(encoding="utf-8"))
+    suite = json.loads((REPO_ROOT / view["suite"]).read_text(encoding="utf-8"))
+    rows, sources = load_rows(view, suite, REPO_ROOT)
+
+    outputs = view["outputs"]
+    stale: list[str] = []
+    updated: list[str] = []
+
+    fig_rel = outputs.get("figure")
+    if fig_rel:
+        fig_path = REPO_ROOT / fig_rel
+        if check:
+            if not fig_path.exists():
+                stale.append(fig_rel)
+        else:
+            render_chart(view, suite, rows, fig_path)
+            updated.append(fig_rel)
+
+    if outputs.get("results_markdown"):
+        rel = outputs["results_markdown"]
+        res_md_path = REPO_ROOT / rel
+        current = res_md_path.read_text(encoding="utf-8")
+        new_md = update_marked_section(current, "TABLE1", render_table1_markdown(rows))
+        new_md = update_marked_section(new_md, "TABLE2", render_table2_markdown(rows))
+        if check:
+            if current != new_md:
+                stale.append(rel)
+        else:
+            res_md_path.write_text(new_md, encoding="utf-8")
+            updated.append(rel)
+
+    if outputs.get("reference_markdown"):
+        rel = outputs["reference_markdown"]
+        ref_md_path = REPO_ROOT / rel
+        new_ref = render_reference_markdown(view, suite, rows, sources, cards, REPO_ROOT)
+        if check:
+            if not ref_md_path.exists() or ref_md_path.read_text(encoding="utf-8") != new_ref:
+                stale.append(rel)
+        else:
+            ref_md_path.write_text(new_ref, encoding="utf-8")
+            updated.append(rel)
+
+    if outputs.get("merged_json"):
+        rel = outputs["merged_json"]
+        merged_path = REPO_ROOT / rel
+        merged_payload = {
+            "schema_version": 1,
+            "suite_id": suite["suite_id"],
+            "view_config": str(config_path.resolve().relative_to(REPO_ROOT)),
+            "sources": sources,
+            "exclude_labels": view.get("exclude_labels", []),
+            "row_count": len(rows),
+            "rows": rows,
+        }
+        new_json = json.dumps(merged_payload, indent=2, ensure_ascii=False) + "\n"
+        if check:
+            if not merged_path.exists() or merged_path.read_text(encoding="utf-8") != new_json:
+                stale.append(rel)
+        else:
+            merged_path.write_text(new_json, encoding="utf-8")
+            updated.append(rel)
+
+    if not check:
+        print(f"Updated {', '.join(updated)} ({len(rows)} models from {config_path.name}).")
+
+    for extra_rel in view.get("extra_views", []):
+        stale.extend(process_view(REPO_ROOT / extra_rel, check=check, cards=cards))
+
+    return stale
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, default=REPO_ROOT / "configs/results-view.json")
     p.add_argument("--check", action="store_true", help="Verify generated text/JSON outputs are up to date without writing.")
     args = p.parse_args()
 
-    view = json.loads(args.config.read_text(encoding="utf-8"))
-    suite = json.loads((REPO_ROOT / view["suite"]).read_text(encoding="utf-8"))
-    rows, sources = load_rows(view, suite, REPO_ROOT)
     cards = validate_experiments(REPO_ROOT)
-
-    outputs = view["outputs"]
-    fig_path = REPO_ROOT / outputs["figure"]
-    res_md_path = REPO_ROOT / outputs["results_markdown"]
-    ref_md_path = REPO_ROOT / outputs["reference_markdown"]
-    merged_path = REPO_ROOT / outputs["merged_json"]
-
-    # Build expected deterministic text/JSON payloads
-    current_res_md = res_md_path.read_text(encoding="utf-8")
-    new_res_md = update_marked_section(current_res_md, "TABLE1", render_table1_markdown(rows))
-    new_res_md = update_marked_section(new_res_md, "TABLE2", render_table2_markdown(rows))
-
-    new_ref_md = render_reference_markdown(view, suite, rows, sources, cards, REPO_ROOT)
-
-    merged_payload = {
-        "schema_version": 1,
-        "suite_id": suite["suite_id"],
-        "view_config": str(args.config.resolve().relative_to(REPO_ROOT)),
-        "sources": sources,
-        "exclude_labels": view.get("exclude_labels", []),
-        "row_count": len(rows),
-        "rows": rows,
-    }
-    new_merged_json = json.dumps(merged_payload, indent=2, ensure_ascii=False) + "\n"
-
+    stale = process_view(args.config, check=args.check, cards=cards)
     if args.check:
-        stale = []
-        if current_res_md != new_res_md:
-            stale.append(outputs["results_markdown"])
-        if not ref_md_path.exists() or ref_md_path.read_text(encoding="utf-8") != new_ref_md:
-            stale.append(outputs["reference_markdown"])
-        if not merged_path.exists() or merged_path.read_text(encoding="utf-8") != new_merged_json:
-            stale.append(outputs["merged_json"])
-        if not fig_path.exists():
-            stale.append(outputs["figure"])
         if stale:
             print("Out-of-date generated files (run `python scripts/render_results.py`): " + ", ".join(stale), file=sys.stderr)
             sys.exit(1)
-        print(f"OK: all generated results outputs match configs/results-view.json ({len(rows)} models).")
-        return
-
-    render_chart(view, suite, rows, fig_path)
-    res_md_path.write_text(new_res_md, encoding="utf-8")
-    ref_md_path.write_text(new_ref_md, encoding="utf-8")
-    merged_path.write_text(new_merged_json, encoding="utf-8")
-    print(f"Updated {outputs['figure']}, {outputs['results_markdown']}, {outputs['reference_markdown']}, and {outputs['merged_json']} ({len(rows)} models).")
+        print("OK: all generated results outputs match view configs.")
 
 
 if __name__ == "__main__":

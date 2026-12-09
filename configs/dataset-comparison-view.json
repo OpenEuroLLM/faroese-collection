@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "suite": "configs/base-cpt-suite-v3.json",
+  "title": "Controlled CPT Dataset Comparison — HPLT4 vs. OpenEuroLLM-faroese (Prelude 9B, Peak LR 1e-5)",
+  "subtitle": "Standard 3-arm protocol: token-matched (0.65B vs HPLT4 1ep), 1 full epoch, and 3 epochs · 30% FO / 70% FLAG · One primary metric per eval",
+  "snapshot_label": "2026-12-09",
+  "sources": [
+    "results/base-cpt-scores-v3-20261208.json",
+    "results/runs/*.json"
+  ],
+  "groups": [
+    {
+      "title": "Base Anchor (0 CPT Tokens)",
+      "labels": [
+        "Prelude base · 9B"
+      ]
+    },
+    {
+      "title": "Control Corpus: HPLT v4.0 Clean (194.2M FO tokens / epoch · LR 1e-5)",
+      "labels": [
+        "Prelude CPT · LR 1e-5",
+        "Prelude CPT · LR 1e-5 · 2 passes",
+        "Prelude CPT · LR 1e-5 · 3 passes"
+      ]
+    },
+    {
+      "title": "Candidate Corpus: V4ldeLund/OpenEuroLLM-faroese (492.6M FO tokens / epoch · LR 1e-5)",
+      "labels": [
+        "Prelude CPT · OpenEuroLLM-faroese · matched",
+        "Prelude CPT · OpenEuroLLM-faroese · 1 epoch",
+        "Prelude CPT · OpenEuroLLM-faroese · 3 epochs"
+      ]
+    }
+  ],
+  "pending_placeholders": [
+    {
+      "label": "Prelude CPT · OpenEuroLLM-faroese · 3 epochs",
+      "status": "pending"
+    }
+  ],
+  "highlight_labels": [
+    "Prelude base · 9B",
+    "Prelude CPT · LR 1e-5",
+    "Prelude CPT · LR 1e-5 · 3 passes",
+    "Prelude CPT · OpenEuroLLM-faroese · matched",
+    "Prelude CPT · OpenEuroLLM-faroese · 1 epoch",
+    "Prelude CPT · OpenEuroLLM-faroese · 3 epochs"
+  ],
+  "outputs": {
+    "figure": "figures/cpt-dataset-comparison.png"
+  }
+}

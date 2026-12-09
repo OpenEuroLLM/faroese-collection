@@ -38,7 +38,11 @@ Full 16-metric tables are in [`docs/results.md`](results.md) and [`results/base-
 
 ---
 
-## 2. Dataset Comparison: HPLT4 vs. `OpenEuroLLM-faroese` (Merged Pretraining Corpus — In Progress)
+## 2. Dataset Comparison: HPLT4 vs. `OpenEuroLLM-faroese` (Merged Pretraining Corpus)
+
+![Controlled CPT Dataset Comparison](../figures/cpt-dataset-comparison.png)
+
+*(Auto-rendered from [`configs/dataset-comparison-view.json`](../configs/dataset-comparison-view.json) using our standard 3-arm controlled dataset protocol: token-matched vs. HPLT4 1ep, 1 full epoch, and 3 epochs at peak LR `1e-5`.)*
 
 **Goal:** Compare our 194.2M-token HPLT4 baseline against the new merged, HPLT-MinHash-deduplicated Faroese web corpus [**`V4ldeLund/OpenEuroLLM-faroese`**](https://huggingface.co/datasets/V4ldeLund/OpenEuroLLM-faroese) (`MegaCrawl hplt_filtered + HPLT v4.0 clean + FineWeb2 fao_Latn`, **492.6M eligible Prelude tokens/epoch** = **2.54×** HPLT4), at peak LR **`1e-5` → `1e-6`** (30% Faroese / 70% FLAG, WSD 2% warmup / 20% linear cooldown). Both the original frozen 3,103-document HPLT4 holdout and a new 5,502-document joint holdout are excluded from training.
 

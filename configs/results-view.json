@@ -25,5 +25,8 @@
     "results_markdown": "docs/results.md",
     "reference_markdown": "docs/results-reference.md",
     "merged_json": "results/current-view.json"
-  }
+  },
+  "extra_views": [
+    "configs/dataset-comparison-view.json"
+  ]
 }
