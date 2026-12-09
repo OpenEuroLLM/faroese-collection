@@ -31,6 +31,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Prelude CPT · LR 1e-4 · 3 epochs | **62.87** | 46.6 | 68.1 | 58.5 | 54.0 | 97.4 | 31.1 | 75.0 | 72.4 |
 | Prelude CPT · LR 3e-4 · 1 epoch | **46.50** | 33.3 | 64.1 | 10.0 | 6.3 | 98.3 | 26.2 | 69.0 | 64.7 |
 | Prelude CPT · LR 1e-4 · pre-context parent | **67.32** | 50.0 | 72.7 | 67.3 | 61.9 | 99.1 | 33.0 | 77.0 | 77.5 |
+| Prelude CPT · HPLT4 · 45% FO · 1 epoch | **71.56** | 54.1 | 76.6 | 77.6 | 79.1 | 97.8 | 30.1 | 77.0 | 80.1 |
 | Prelude CPT · OpenEuroLLM-faroese · 1 epoch | **72.78** | 56.0 | 75.7 | 82.6 | 73.1 | 99.6 | 32.0 | 82.0 | 81.3 |
 | Prelude CPT · OpenEuroLLM-faroese · matched | **71.76** | 58.9 | 76.5 | 78.3 | 71.5 | 97.8 | 33.0 | 77.0 | 81.1 |
 | Apertus · 8B | **57.55** | 50.8 | 75.3 | 18.5 | 51.3 | 87.1 | 26.2 | 70.0 | 81.2 |
@@ -64,6 +65,7 @@ The descriptive **8-task average** is an unweighted mean of: FoSent (MCC×100), 
 | Prelude CPT · LR 1e-4 · 3 epochs | 52.6 | 61.0 | 46.7 | 48.8 | 63.0 | 58.9 | 1.297 | 0.609 |
 | Prelude CPT · LR 3e-4 · 1 epoch | 49.1 | 56.9 | 43.6 | 47.3 | 20.0 | 19.1 | 1.279 | 0.680 |
 | Prelude CPT · LR 1e-4 · pre-context parent | 53.2 | 62.6 | 47.6 | 51.6 | 68.0 | 59.2 | 1.243 | 0.641 |
+| Prelude CPT · HPLT4 · 45% FO · 1 epoch | 51.8 | 64.0 | 47.5 | 50.7 | 80.0 | 74.0 | 1.286 | 0.713 |
 | Prelude CPT · OpenEuroLLM-faroese · 1 epoch | 53.0 | 64.5 | 48.3 | 51.0 | 78.0 | 75.8 | 1.272 | 0.679 |
 | Prelude CPT · OpenEuroLLM-faroese · matched | 51.8 | 64.2 | 47.5 | 50.0 | 76.0 | 72.2 | 1.283 | 0.727 |
 | Apertus · 8B | 44.7 | 62.2 | 40.9 | 43.4 | 42.0 | 36.9 | 1.616 | 0.984 |

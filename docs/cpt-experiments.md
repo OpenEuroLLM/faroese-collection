@@ -68,9 +68,13 @@ See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelud
 
 | Run | FO Share | FO Tokens | FLAG Tokens | Total Tokens | Updates | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | BOUQuET para | GSM orig / synth (v2) | FLORES BPB ↓ | HPLT4 BPB ↓ | Status |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **HPLT4 `1e-5` · 15% FO · 1 epoch** | 15.0% | 194.3M | 1,101.3M | **1.30B** | 4,942 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | queued (`64957`→`64958`→`64959`) |
-| HPLT4 `1e-5` · 30% FO · 1 epoch *(control)* | 30.0% | 194.3M | 453.8M | **0.65B** | 2,472 | 1e-5 | 71.93 | 52.1 | 50.6 | 76.0 / 74.3 | 1.302 | 0.712 | complete |
-| **HPLT4 `1e-5` · 45% FO · 1 epoch** | 44.9% | 194.3M | 238.0M | **0.43B** | 1,649 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | queued (`64954`→`64955`→`64956`) |
+| **HPLT4 `1e-5` · 15% FO · 1 epoch** | 15.0% | 194.3M | 1,101.3M | **1.30B** | 4,942 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | paused (`iter_0002000`) |
+| HPLT4 `1e-5` · 30% FO · 1 epoch *(control)* | 30.0% | 194.3M | 453.8M | **0.65B** | 2,472 | 1e-5 | **71.93** | **52.1** | 50.6 | 76.0 / **74.3** | 1.302 | **0.712** | complete |
+| **HPLT4 `1e-5` · 45% FO · 1 epoch** | 44.9% | 194.3M | 238.0M | **0.43B** | 1,649 | 1e-5 | 71.56 | 51.8 | **50.7** | **80.0** / 74.1 | **1.286** | 0.713 | complete |
+
+**Early observations (`45% FO` vs. `30% FO`):**
+- At **45% FO** (`0.43B` total tokens — **33% less total CPT compute** than 30% FO), Prelude 9B improves on **FLORES BPB** (`1.286` vs `1.302`), **FoQA** (`76.6` vs `75.1`), **FoSent** (`54.1` vs `52.3`), **Metaphor** (`79.1` vs `77.1`), **GSM orig** (`80.0` vs `76.0`), and **BOUQuET para** (`50.7` vs `50.6`), while matching HPLT4 BPB (`0.713` vs `0.712`) and MultiBLiMP (`97.8%`).
+- The slight `-0.37` dip on 8-task Avg (`71.56` vs `71.93`) comes from PIQA (`30.1`/`77.0` vs `33.0`/`79.0`) and SemRel (`77.6` vs `80.6`), suggesting lower English replay slightly softens commonsense/relational transfer even as Faroese fluency and QA improve. `15% FO` is paused cleanly at `iter_0002000` (40.5%) to prioritize other cluster evals and will resume from checkpoint once the queue clears.
 
 See [`experiments/prelude-9b-hplt4-mix-sweep.yaml`](../experiments/prelude-9b-hplt4-mix-sweep.yaml) for full recipe details.
 
