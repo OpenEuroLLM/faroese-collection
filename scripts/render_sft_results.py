@@ -38,7 +38,6 @@ COLS = [
     ("core3_avg", "Core v0\nAvg", "3-task ↑", False, "1f"),
     ("ife_ps", "IFEval\nPrompt-S", "strict % ↑", False, "1f"),
     ("ife_is", "IFEval\nInst-S", "strict % ↑", False, "1f"),
-    ("ife_en", "IFEval\nEN Drift", "GlotLID ↓", True, "1f"),
     ("bfcl", "BFCL\nFixed AST", "acc % ↑", False, "1f"),
     ("foqa", "FoQA\nChat", "F1 % ↑", False, "1f"),
     ("ragtruth", "RAGTruth\nGround", "halluc ↓", True, "2f"),
@@ -48,6 +47,9 @@ COLS = [
     ("flores", "FLORES\nEN→FO", "chrF ↑", False, "1f"),
     ("gsm_synth", "GSM-Sym\nsynth", "EM % ↑", False, "1f"),
     ("hplt4_bpb", "HPLT4\nBPB", "BPB ↓", True, "3f"),
+    ("ife_fo", "IFEval\nFO %", "GlotLID ↑", False, "1f"),
+    ("ife_en", "IFEval\nEN Drift", "GlotLID ↓", True, "1f"),
+    ("ife_nordic", "IFEval\nDA/IS Drift", "GlotLID ↓", True, "1f"),
 ]
 
 GROUP_TITLES = {
@@ -55,6 +57,7 @@ GROUP_TITLES = {
     "thinking": "Dual-Mode Open Instruct Baselines — 32K Thinking Mode (Recommended Sampling + Reasoning Parser)",
     "non_thinking": "Open Instruct Baselines — Non-Thinking Mode (Greedy temp=0)",
     "exploratory": "Exploratory Faroese-Adapted Instruct Reference (Provenance Undisclosed)",
+    "specialist": "Translation Specialists (Zero-Shot Native Reference from Pretraining Suite)",
 }
 
 
@@ -75,8 +78,12 @@ def get_val(row: dict, key: str) -> float | None:
         return eu.get("multi-ifeval-fo", {}).get("test_prompt_strict_accuracy")
     if key == "ife_is":
         return eu.get("multi-ifeval-fo", {}).get("test_instruction_accuracy")
+    if key == "ife_fo":
+        return lid.get("ife_fo")
     if key == "ife_en":
         return lid.get("ife_en")
+    if key == "ife_nordic":
+        return lid.get("ife_nordic")
     if key == "bfcl":
         return eu.get("multi-bfcl-fo", {}).get("test_tool_calling_accuracy")
     if key == "foqa":
@@ -138,10 +145,10 @@ def render_overview(data: dict, out_path: Path) -> None:
     )
 
     label_w = 4.6
-    col_w = 0.88
+    col_w = 0.86
     gap_w = 0.28
-    fig_w = label_w + n_cols * col_w + 2 * gap_w + 0.45
-    row_h = 0.38
+    fig_w = label_w + n_cols * col_w + 3 * gap_w + 0.45
+    row_h = 0.37
     header_h = 1.50
     footer_h = 0.82
     fig_h = header_h + n_rows * row_h + footer_h + 0.35
@@ -154,7 +161,7 @@ def render_overview(data: dict, out_path: Path) -> None:
     col_x = []
     x = label_w
     for j in range(n_cols):
-        if j in (1, 8):
+        if j in (1, 7, 12):
             x += gap_w
         col_x.append(x)
         x += col_w
@@ -186,8 +193,9 @@ def render_overview(data: dict, out_path: Path) -> None:
 
     sec_y = n_rows * row_h + 0.70
     ax.text(col_x[0] + col_w / 2, sec_y, "Summary", fontsize=8.3, fontweight="bold", color="#1f4e79", ha="center", va="bottom")
-    ax.text((col_x[1] + col_x[7] + col_w) / 2, sec_y, "Chat Instruction Following, Tool Use, QA & Grounding (EuroEval + GlotLID)", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
-    ax.text((col_x[8] + col_x[12] + col_w) / 2, sec_y, "Generative Faroese Translation, Math & Holdout BPB", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
+    ax.text((col_x[1] + col_x[6] + col_w) / 2, sec_y, "Chat Instruction, Tool Use, QA & Grounding", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
+    ax.text((col_x[7] + col_x[11] + col_w) / 2, sec_y, "Generative Translation, Math & BPB", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
+    ax.text((col_x[12] + col_x[14] + col_w) / 2, sec_y, "Language Drift (GlotLID)", fontsize=8.5, fontweight="bold", color="#7c3a2b", ha="center", va="bottom")
 
     hdr_y = n_rows * row_h + 0.04
     for j, (_, name, unit, _, _) in enumerate(COLS):
@@ -306,20 +314,22 @@ def render_mix_tradeoff(data: dict, out_path: Path) -> None:
     ax2.set_ylim(32, 84)
     ax2.legend(frameon=False, fontsize=7.4, loc="center right")
 
-    # Panel C: GlotLID English Drift vs. HPLT4 BPB
+    # Panel C: GlotLID English & DA/IS Drift vs. HPLT4 BPB
     ax3_r = ax3.twinx()
-    l1 = ax3.plot(x, [get_val(r, "ife_en") for r in mix_rows], "o-", lw=2.2, color="#b83b3b", label="IFEval GlotLID EN Drift (% ↓)")
-    l2 = ax3_r.plot(x, [get_val(r, "hplt4_bpb") for r in mix_rows], "s--", lw=2.0, color="#2c5f7c", label="HPLT4 Holdout BPB (↓)")
+    l1 = ax3.plot(x, [get_val(r, "ife_en") for r in mix_rows], "o-", lw=2.2, color="#b83b3b", label="IFEval EN Drift (% ↓)")
+    l2 = ax3.plot(x, [get_val(r, "ife_nordic") for r in mix_rows], "d-", lw=2.0, color="#d9822b", label="IFEval DA/IS Drift (% ↓)")
+    l3 = ax3_r.plot(x, [get_val(r, "hplt4_bpb") for r in mix_rows], "s--", lw=2.0, color="#2c5f7c", label="HPLT4 Holdout BPB (↓)")
+    ax3.axhline(get_val(g_nt, "ife_nordic"), ls=":", lw=1.2, color="#d9822b", alpha=0.65, label="Gemma 4 IT DA/IS Drift (7.1%)")
     ax3.set_title("C. Language Drift vs. Permanent BPB (↓)", fontsize=10.2, fontweight="bold", color="#14202b", pad=8)
-    ax3.set_ylabel("English drift on Faroese prompts (%)", fontsize=8.6, color="#b83b3b")
+    ax3.set_ylabel("Non-Faroese drift on IFEval prompts (%)", fontsize=8.6, color="#b83b3b")
     ax3_r.set_ylabel("HPLT4 UTF-8 BPB", fontsize=8.6, color="#2c5f7c")
-    ax3.set_ylim(0, 7.5)
-    ax3_r.set_ylim(0.55, 0.80)
+    ax3.set_ylim(-0.3, 10.8)
+    ax3_r.set_ylim(0.50, 0.92)
     ax3.tick_params(axis="y", colors="#b83b3b")
     ax3_r.tick_params(axis="y", colors="#2c5f7c")
     ax3_r.spines["top"].set_visible(False)
-    lines = l1 + l2
-    ax3.legend(lines, [ln.get_label() for ln in lines], frameon=False, fontsize=7.6, loc="upper left")
+    lines = l1 + l2 + l3
+    ax3.legend(lines + [ax3.lines[-1]], [ln.get_label() for ln in lines] + ["Gemma 4 IT DA/IS Drift (7.1%)"], frameon=False, fontsize=7.2, loc="upper left", ncol=1)
 
     for ax in (ax1, ax2, ax3):
         ax.set_xticks(x)

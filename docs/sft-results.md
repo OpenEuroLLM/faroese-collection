@@ -69,6 +69,9 @@ All models run 0-shot chat prompts (`sft-gen-chat-0shot-v1`, `enable_thinking=fa
 | **Gemma 4 12B IT · no-think (greedy)** | 32.7 | 36.3 | 33.0 | 77.0 / 72.8 | 97.0% / 0.0% | —* | —* |
 | **Apertus 8B Instruct (greedy)** | 34.8 | 39.0 | 40.1 | 40.0 / 41.3 | 99.7% / 0.0% | 1.749 | 1.107 |
 | **Llama-3.2-3B Faroese Instruct** *(exploratory)* | 24.9 | 23.3 | 28.9 | 0.0 / 0.0 | 93.5% / 0.0% | 2.126 | 1.662 |
+| **NLLB EN→FO adapted · 1.3B** *(translation specialist)* | **47.5** | **49.7** | **53.6** | — | — | — | — |
+| **GPT-SW3 Faroese translation · 6.7B** *(translation specialist)* | 45.5 | 35.3 | 52.3 | — | — | — | — |
+| **Tower-Plus · 9B** *(translation specialist)* | 42.7 | 46.5 | 47.5 | — | — | — | — |
 
 *\*`Gemma 4 12B IT` BPB is withheld pending BOS/dtype audit (`Gemma4Unified` instruct returned anomalous `5.393 / 4.344` in `score_bpb.py`, vs. `1.851 / 1.173` on Gemma 4 12B base).*
 

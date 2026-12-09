@@ -755,8 +755,8 @@
       },
       "gen": {},
       "bpb": {
-        "flores": null,
-        "hplt4": null,
+        "flores": 1.807,
+        "hplt4": 1.148,
         "withheld": false
       },
       "lid": {
@@ -1209,6 +1209,78 @@
         "gsm_en": 0.0,
         "bq_para_fo": 99.17
       }
+    },
+    {
+      "label": "NLLB EN\u2192FO adapted \u00b7 1.3B",
+      "group": "specialist",
+      "model_id": "barbaroo/nllb_200_1.3B_en_fo",
+      "mode": "specialist_native",
+      "euroeval": {},
+      "gen": {
+        "bouquet_sentence_level": {
+          "sentence_mean_chrfpp": 47.47
+        },
+        "bouquet_paragraph_level": {
+          "sentence_mean_chrfpp": 49.7
+        },
+        "flores200_en_fo": {
+          "corpus_chrf": 53.58
+        }
+      },
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": false
+      },
+      "lid": {}
+    },
+    {
+      "label": "GPT-SW3 Faroese translation \u00b7 6.7B",
+      "group": "specialist",
+      "model_id": "barbaroo/gptsw3-6.7B-translation-en-fo",
+      "mode": "specialist_native",
+      "euroeval": {},
+      "gen": {
+        "bouquet_sentence_level": {
+          "sentence_mean_chrfpp": 45.52
+        },
+        "bouquet_paragraph_level": {
+          "sentence_mean_chrfpp": 35.31
+        },
+        "flores200_en_fo": {
+          "corpus_chrf": 52.3
+        }
+      },
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": false
+      },
+      "lid": {}
+    },
+    {
+      "label": "Tower-Plus \u00b7 9B",
+      "group": "specialist",
+      "model_id": "Unbabel/Tower-Plus-9B",
+      "mode": "specialist_native",
+      "euroeval": {},
+      "gen": {
+        "bouquet_sentence_level": {
+          "sentence_mean_chrfpp": 42.74
+        },
+        "bouquet_paragraph_level": {
+          "sentence_mean_chrfpp": 46.48
+        },
+        "flores200_en_fo": {
+          "corpus_chrf": 47.55
+        }
+      },
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": false
+      },
+      "lid": {}
     }
   ]
 }
