@@ -47,7 +47,7 @@ COLS = [
     ("flores", "FLORES\nEN→FO", "chrF ↑", False, "1f"),
     ("gsm_synth", "GSM-Sym\nsynth", "EM % ↑", False, "1f"),
     ("hplt4_bpb", "HPLT4\nBPB", "BPB ↓", True, "3f"),
-    ("ife_fo", "IFEval\nFO %", "GlotLID ↑", False, "1f"),
+    ("ife_non_fo", "IFEval\nNon-FO", "GlotLID ↓", True, "1f"),
     ("ife_en", "IFEval\nEN Drift", "GlotLID ↓", True, "1f"),
     ("ife_nordic", "IFEval\nDA/IS Drift", "GlotLID ↓", True, "1f"),
 ]
@@ -78,6 +78,9 @@ def get_val(row: dict, key: str) -> float | None:
         return eu.get("multi-ifeval-fo", {}).get("test_prompt_strict_accuracy")
     if key == "ife_is":
         return eu.get("multi-ifeval-fo", {}).get("test_instruction_accuracy")
+    if key == "ife_non_fo":
+        fo = lid.get("ife_fo")
+        return round(100.0 - fo, 2) if fo is not None else None
     if key == "ife_fo":
         return lid.get("ife_fo")
     if key == "ife_en":
@@ -195,7 +198,7 @@ def render_overview(data: dict, out_path: Path) -> None:
     ax.text(col_x[0] + col_w / 2, sec_y, "Summary", fontsize=8.3, fontweight="bold", color="#1f4e79", ha="center", va="bottom")
     ax.text((col_x[1] + col_x[6] + col_w) / 2, sec_y, "Chat Instruction, Tool Use, QA & Grounding", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
     ax.text((col_x[7] + col_x[11] + col_w) / 2, sec_y, "Generative Translation, Math & BPB", fontsize=8.6, fontweight="bold", color="#234f3d", ha="center", va="bottom")
-    ax.text((col_x[12] + col_x[14] + col_w) / 2, sec_y, "Language Drift (GlotLID)", fontsize=8.5, fontweight="bold", color="#7c3a2b", ha="center", va="bottom")
+    ax.text((col_x[12] + col_x[14] + col_w) / 2, sec_y, "Language Drift (GlotLID ↓)", fontsize=8.5, fontweight="bold", color="#7c3a2b", ha="center", va="bottom")
 
     hdr_y = n_rows * row_h + 0.04
     for j, (_, name, unit, _, _) in enumerate(COLS):
