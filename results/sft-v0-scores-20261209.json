@@ -1,0 +1,1214 @@
+{
+  "suite_id": "sft-suite-v0+gen",
+  "snapshot_date": "2026-12-09",
+  "euroeval_branch": "faroese/sft-scorer-fixes",
+  "euroeval_commit": "ecb90d5f4",
+  "generative_protocol": "sft-gen-chat-0shot-v1",
+  "glotlid_model": "cis-lmu/glotlid@e9592e0",
+  "rows": [
+    {
+      "label": "Prelude SFT \u00b7 50% EN / 50% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en50-fo50-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 57.85
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 5.83
+        },
+        "foqa": {
+          "test_f1": 65.95,
+          "test_em": 44.67
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 33.89,
+          "test_micro_f1": 21.19
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 51.22,
+          "test_prompt_strict_accuracy": 40.44,
+          "test_instruction_loose_accuracy": 53.15,
+          "test_prompt_loose_accuracy": 42.45
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 47.23,
+          "corpus_chrfpp": 45.45,
+          "sentence_mean_chrfpp": 45.1,
+          "bleu": 21.51,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.6
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 50.37,
+          "corpus_chrfpp": 48.28,
+          "sentence_mean_chrfpp": 48.41,
+          "bleu": 22.09,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.3
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 51.87,
+          "corpus_chrfpp": 49.76,
+          "sentence_mean_chrfpp": 49.76,
+          "bleu": 25.37,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.2
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 84.0,
+          "flexible_em": 84.0,
+          "strict_parse_rate": 99.0,
+          "avg_words": 130.3
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 76.95,
+          "flexible_em": 77.2,
+          "strict_parse_rate": 98.6,
+          "avg_words": 132.4
+        }
+      },
+      "bpb": {
+        "flores": 1.283,
+        "hplt4": 0.676,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 93.92,
+        "ife_en": 2.1,
+        "ife_nordic": 0.21,
+        "rag_fo": 99.22,
+        "rag_en": 0.0,
+        "gsm_fo": 99.85,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 75% EN / 25% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en75-fo25-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 58.32
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 4.17
+        },
+        "foqa": {
+          "test_f1": 75.09,
+          "test_em": 58.62
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 29.11,
+          "test_micro_f1": 19.99
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 55.97,
+          "test_prompt_strict_accuracy": 44.78,
+          "test_instruction_loose_accuracy": 58.77,
+          "test_prompt_loose_accuracy": 46.81
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 46.8,
+          "corpus_chrfpp": 45.0,
+          "sentence_mean_chrfpp": 44.68,
+          "bleu": 20.86,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.4
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 49.51,
+          "corpus_chrfpp": 47.37,
+          "sentence_mean_chrfpp": 47.37,
+          "bleu": 20.9,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 51.1
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 51.3,
+          "corpus_chrfpp": 49.16,
+          "sentence_mean_chrfpp": 49.14,
+          "bleu": 24.53,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 19.9
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 80.0,
+          "flexible_em": 80.0,
+          "strict_parse_rate": 98.0,
+          "avg_words": 78.0
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 75.7,
+          "flexible_em": 75.95,
+          "strict_parse_rate": 98.85,
+          "avg_words": 80.1
+        }
+      },
+      "bpb": {
+        "flores": 1.291,
+        "hplt4": 0.68,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 92.45,
+        "ife_en": 1.89,
+        "ife_nordic": 0.21,
+        "rag_fo": 97.27,
+        "rag_en": 1.17,
+        "gsm_fo": 99.4,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 90% EN / 10% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en90-fo10-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 61.41
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 3.12
+        },
+        "foqa": {
+          "test_f1": 76.04,
+          "test_em": 59.79
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 32.78,
+          "test_micro_f1": 20.42
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 56.72,
+          "test_prompt_strict_accuracy": 45.18,
+          "test_instruction_loose_accuracy": 59.38,
+          "test_prompt_loose_accuracy": 47.9
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 46.49,
+          "corpus_chrfpp": 44.8,
+          "sentence_mean_chrfpp": 44.98,
+          "bleu": 21.25,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.9
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 50.72,
+          "corpus_chrfpp": 48.68,
+          "sentence_mean_chrfpp": 48.6,
+          "bleu": 23.03,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.9
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 52.03,
+          "corpus_chrfpp": 49.89,
+          "sentence_mean_chrfpp": 49.87,
+          "bleu": 25.47,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 80.0,
+          "flexible_em": 80.0,
+          "strict_parse_rate": 100.0,
+          "avg_words": 71.9
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 73.25,
+          "flexible_em": 73.25,
+          "strict_parse_rate": 99.3,
+          "avg_words": 74.7
+        }
+      },
+      "bpb": {
+        "flores": 1.303,
+        "hplt4": 0.684,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 89.73,
+        "ife_en": 3.77,
+        "ife_nordic": 0.42,
+        "rag_fo": 97.66,
+        "rag_en": 1.56,
+        "gsm_fo": 100.0,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 95% EN / 5% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en95-fo05-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 61.64
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 2.03
+        },
+        "foqa": {
+          "test_f1": 76.14,
+          "test_em": 57.02
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 30.52,
+          "test_micro_f1": 20.36
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 61.18,
+          "test_prompt_strict_accuracy": 49.08,
+          "test_instruction_loose_accuracy": 63.17,
+          "test_prompt_loose_accuracy": 51.22
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 47.53,
+          "corpus_chrfpp": 45.73,
+          "sentence_mean_chrfpp": 45.68,
+          "bleu": 22.09,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 50.84,
+          "corpus_chrfpp": 48.83,
+          "sentence_mean_chrfpp": 48.88,
+          "bleu": 24.03,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.6
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 52.37,
+          "corpus_chrfpp": 50.18,
+          "sentence_mean_chrfpp": 50.24,
+          "bleu": 25.47,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 82.0,
+          "flexible_em": 82.0,
+          "strict_parse_rate": 100.0,
+          "avg_words": 74.1
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 73.8,
+          "flexible_em": 73.9,
+          "strict_parse_rate": 99.7,
+          "avg_words": 73.1
+        }
+      },
+      "bpb": {
+        "flores": 1.3,
+        "hplt4": 0.678,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 89.1,
+        "ife_en": 4.19,
+        "ife_nordic": 0.84,
+        "rag_fo": 98.44,
+        "rag_en": 1.56,
+        "gsm_fo": 99.9,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 97.5% EN / 2.5% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en97p5-fo2p5-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 64.88
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 2.38
+        },
+        "foqa": {
+          "test_f1": 80.91,
+          "test_em": 63.17
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 33.0,
+          "test_micro_f1": 22.43
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 61.77,
+          "test_prompt_strict_accuracy": 51.36,
+          "test_instruction_loose_accuracy": 63.69,
+          "test_prompt_loose_accuracy": 53.17
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 47.37,
+          "corpus_chrfpp": 45.62,
+          "sentence_mean_chrfpp": 45.83,
+          "bleu": 22.37,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 51.0,
+          "corpus_chrfpp": 48.94,
+          "sentence_mean_chrfpp": 49.04,
+          "bleu": 23.92,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.8
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 51.92,
+          "corpus_chrfpp": 49.76,
+          "sentence_mean_chrfpp": 49.83,
+          "bleu": 25.16,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.0
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 78.0,
+          "flexible_em": 78.0,
+          "strict_parse_rate": 100.0,
+          "avg_words": 78.2
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 75.75,
+          "flexible_em": 75.8,
+          "strict_parse_rate": 99.5,
+          "avg_words": 78.7
+        }
+      },
+      "bpb": {
+        "flores": 1.302,
+        "hplt4": 0.68,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 88.89,
+        "ife_en": 5.66,
+        "ife_nordic": 0.0,
+        "rag_fo": 97.66,
+        "rag_en": 2.34,
+        "gsm_fo": 99.85,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 98.75% EN / 1.25% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en98p75-fo1p25-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 65.55
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 2.35
+        },
+        "foqa": {
+          "test_f1": 81.36,
+          "test_em": 58.92
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 33.14,
+          "test_micro_f1": 22.67
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 61.1,
+          "test_prompt_strict_accuracy": 50.44,
+          "test_instruction_loose_accuracy": 63.16,
+          "test_prompt_loose_accuracy": 52.75
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 47.53,
+          "corpus_chrfpp": 45.8,
+          "sentence_mean_chrfpp": 45.62,
+          "bleu": 22.29,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 50.88,
+          "corpus_chrfpp": 48.86,
+          "sentence_mean_chrfpp": 48.81,
+          "bleu": 24.41,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.8
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 52.22,
+          "corpus_chrfpp": 50.11,
+          "sentence_mean_chrfpp": 50.16,
+          "bleu": 25.42,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 78.0,
+          "flexible_em": 78.0,
+          "strict_parse_rate": 100.0,
+          "avg_words": 81.2
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 77.8,
+          "flexible_em": 77.85,
+          "strict_parse_rate": 99.7,
+          "avg_words": 82.8
+        }
+      },
+      "bpb": {
+        "flores": 1.306,
+        "hplt4": 0.675,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 87.21,
+        "ife_en": 5.66,
+        "ife_nordic": 0.63,
+        "rag_fo": 96.88,
+        "rag_en": 3.12,
+        "gsm_fo": 99.45,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 99.5% EN / 0.5% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en99p5-fo0p5-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 68.52
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 1.91
+        },
+        "foqa": {
+          "test_f1": 80.9,
+          "test_em": 62.89
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 35.67,
+          "test_micro_f1": 22.12
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 65.74,
+          "test_prompt_strict_accuracy": 55.45,
+          "test_instruction_loose_accuracy": 68.16,
+          "test_prompt_loose_accuracy": 58.09
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 47.66,
+          "corpus_chrfpp": 46.0,
+          "sentence_mean_chrfpp": 46.06,
+          "bleu": 22.87,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 51.32,
+          "corpus_chrfpp": 49.33,
+          "sentence_mean_chrfpp": 49.7,
+          "bleu": 24.55,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.8
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 52.31,
+          "corpus_chrfpp": 50.16,
+          "sentence_mean_chrfpp": 50.22,
+          "bleu": 25.37,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.0
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 76.0,
+          "flexible_em": 76.0,
+          "strict_parse_rate": 99.0,
+          "avg_words": 80.1
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 74.7,
+          "flexible_em": 74.7,
+          "strict_parse_rate": 99.75,
+          "avg_words": 77.5
+        }
+      },
+      "bpb": {
+        "flores": 1.308,
+        "hplt4": 0.682,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 87.42,
+        "ife_en": 5.45,
+        "ife_nordic": 0.84,
+        "rag_fo": 98.05,
+        "rag_en": 1.95,
+        "gsm_fo": 99.15,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 100% EN control",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en100-ctrl-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 61.84
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 2.21
+        },
+        "foqa": {
+          "test_f1": 78.49,
+          "test_em": 61.02
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 26.74,
+          "test_micro_f1": 18.16
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 61.98,
+          "test_prompt_strict_accuracy": 51.82,
+          "test_instruction_loose_accuracy": 63.69,
+          "test_prompt_loose_accuracy": 53.65
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 48.47,
+          "corpus_chrfpp": 46.65,
+          "sentence_mean_chrfpp": 46.03,
+          "bleu": 22.81,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 51.61,
+          "corpus_chrfpp": 49.63,
+          "sentence_mean_chrfpp": 49.38,
+          "bleu": 23.99,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 52.1
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 52.86,
+          "corpus_chrfpp": 50.66,
+          "sentence_mean_chrfpp": 50.69,
+          "bleu": 25.85,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 80.0,
+          "flexible_em": 80.0,
+          "strict_parse_rate": 99.0,
+          "avg_words": 80.3
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 75.45,
+          "flexible_em": 75.55,
+          "strict_parse_rate": 99.45,
+          "avg_words": 81.4
+        }
+      },
+      "bpb": {
+        "flores": 1.288,
+        "hplt4": 0.661,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 88.68,
+        "ife_en": 5.87,
+        "ife_nordic": 0.0,
+        "rag_fo": 98.44,
+        "rag_en": 0.78,
+        "gsm_fo": 99.3,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Qwen3.5-9B \u00b7 32K thinking",
+      "group": "thinking",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "mode": "thinking_32k_recommended",
+      "euroeval": {
+        "ragtruth-fo": {
+          "test_hallucination_rate": 1.57
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 89.66,
+          "test_puzzle_level_accuracy": 87.19
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 53.2,
+          "test_puzzle_level_accuracy": 28.12
+        },
+        "foqa": {
+          "test_f1": 66.95,
+          "test_em": 49.27
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 60.68,
+          "test_micro_f1": 39.36
+        },
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 70.0
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 86.58,
+          "test_prompt_strict_accuracy": 84.44,
+          "test_instruction_loose_accuracy": 88.54,
+          "test_prompt_loose_accuracy": 86.81
+        }
+      },
+      "gen": {},
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 86.79,
+        "ife_en": 0.84,
+        "ife_nordic": 3.56,
+        "rag_fo": 98.83,
+        "rag_en": 0.0,
+        "gsm_fo": null,
+        "gsm_en": null,
+        "bq_para_fo": null
+      }
+    },
+    {
+      "label": "Gemma 4 12B IT \u00b7 32K thinking",
+      "group": "thinking",
+      "model_id": "google/gemma-4-12b-it",
+      "mode": "thinking_32k_recommended",
+      "euroeval": {
+        "ragtruth-fo": {
+          "test_hallucination_rate": 0.78
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 97.98,
+          "test_puzzle_level_accuracy": 90.39
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 74.83,
+          "test_puzzle_level_accuracy": 35.31
+        },
+        "foqa": {
+          "test_f1": 74.0,
+          "test_em": 52.14
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 59.23,
+          "test_micro_f1": 40.51
+        },
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 72.3
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 79.53,
+          "test_prompt_strict_accuracy": 74.34,
+          "test_instruction_loose_accuracy": 82.17,
+          "test_prompt_loose_accuracy": 77.48
+        }
+      },
+      "gen": {},
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 74.42,
+        "ife_en": 1.05,
+        "ife_nordic": 5.87,
+        "rag_fo": 84.77,
+        "rag_en": 0.39,
+        "gsm_fo": null,
+        "gsm_en": null,
+        "bq_para_fo": null
+      }
+    },
+    {
+      "label": "Qwen3.5-9B \u00b7 no-think (greedy)",
+      "group": "non_thinking",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 67.46
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 1.55
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 14.96,
+          "test_puzzle_level_accuracy": 0.7
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 24.02,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "foqa": {
+          "test_f1": 76.4,
+          "test_em": 54.6
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 29.28,
+          "test_micro_f1": 15.77
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 70.79,
+          "test_prompt_strict_accuracy": 60.31,
+          "test_instruction_loose_accuracy": 75.76,
+          "test_prompt_loose_accuracy": 66.65
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 36.84,
+          "corpus_chrfpp": 35.28,
+          "sentence_mean_chrfpp": 35.07,
+          "bleu": 13.26,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.5
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 40.0,
+          "corpus_chrfpp": 38.0,
+          "sentence_mean_chrfpp": 39.0,
+          "bleu": 13.78,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 56.3
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 40.44,
+          "corpus_chrfpp": 38.43,
+          "sentence_mean_chrfpp": 38.28,
+          "bleu": 14.33,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 20.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 85.0,
+          "flexible_em": 85.0,
+          "strict_parse_rate": 98.0,
+          "avg_words": 135.4
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 80.0,
+          "flexible_em": 80.4,
+          "strict_parse_rate": 95.95,
+          "avg_words": 135.9
+        }
+      },
+      "bpb": {
+        "flores": 1.807,
+        "hplt4": 1.148,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 90.15,
+        "ife_en": 1.68,
+        "ife_nordic": 1.68,
+        "rag_fo": 100.0,
+        "rag_en": 0.0,
+        "gsm_fo": 99.75,
+        "gsm_en": 0.0,
+        "bq_para_fo": 96.67
+      }
+    },
+    {
+      "label": "Gemma 4 12B IT \u00b7 no-think (greedy)",
+      "group": "non_thinking",
+      "model_id": "google/gemma-4-12b-it",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 70.94
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 5.18
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 44.96,
+          "test_puzzle_level_accuracy": 18.2
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 31.21,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "foqa": {
+          "test_f1": 70.4,
+          "test_em": 44.02
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 46.37,
+          "test_micro_f1": 29.3
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 66.43,
+          "test_prompt_strict_accuracy": 54.82,
+          "test_instruction_loose_accuracy": 71.91,
+          "test_prompt_loose_accuracy": 61.43
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 31.06,
+          "corpus_chrfpp": 30.23,
+          "sentence_mean_chrfpp": 32.68,
+          "bleu": 9.18,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 14.9
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 36.49,
+          "corpus_chrfpp": 34.86,
+          "sentence_mean_chrfpp": 36.3,
+          "bleu": 11.58,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 63.0
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 33.01,
+          "corpus_chrfpp": 31.55,
+          "sentence_mean_chrfpp": 33.95,
+          "bleu": 7.64,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 27.1
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 77.0,
+          "flexible_em": 84.0,
+          "strict_parse_rate": 92.0,
+          "avg_words": 83.2
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 72.8,
+          "flexible_em": 78.1,
+          "strict_parse_rate": 92.65,
+          "avg_words": 99.2
+        }
+      },
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": true
+      },
+      "lid": {
+        "ife_fo": 73.58,
+        "ife_en": 1.05,
+        "ife_nordic": 7.13,
+        "rag_fo": 75.78,
+        "rag_en": 3.12,
+        "gsm_fo": 97.05,
+        "gsm_en": 0.0,
+        "bq_para_fo": 98.33
+      }
+    },
+    {
+      "label": "Apertus 8B Instruct (greedy)",
+      "group": "non_thinking",
+      "model_id": "swiss-ai/Apertus-8B-Instruct-2509",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 32.27
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 3.86
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 0.0,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 0.0,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "foqa": {
+          "test_f1": 68.88,
+          "test_em": 45.52
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 32.32,
+          "test_micro_f1": 23.5
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 52.87,
+          "test_prompt_strict_accuracy": 41.8,
+          "test_instruction_loose_accuracy": 55.29,
+          "test_prompt_loose_accuracy": 44.32
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 36.83,
+          "corpus_chrfpp": 35.12,
+          "sentence_mean_chrfpp": 34.81,
+          "bleu": 11.44,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 12.2
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 41.18,
+          "corpus_chrfpp": 39.08,
+          "sentence_mean_chrfpp": 39.05,
+          "bleu": 13.49,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 50.9
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 40.15,
+          "corpus_chrfpp": 38.19,
+          "sentence_mean_chrfpp": 38.83,
+          "bleu": 14.72,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 21.2
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 40.0,
+          "flexible_em": 43.0,
+          "strict_parse_rate": 89.0,
+          "avg_words": 87.0
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 41.3,
+          "flexible_em": 43.6,
+          "strict_parse_rate": 95.0,
+          "avg_words": 89.0
+        }
+      },
+      "bpb": {
+        "flores": 1.749,
+        "hplt4": 1.107,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 92.03,
+        "ife_en": 1.68,
+        "ife_nordic": 1.47,
+        "rag_fo": 96.88,
+        "rag_en": 0.0,
+        "gsm_fo": 99.7,
+        "gsm_en": 0.0,
+        "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Llama-3.2-3B Faroese Instruct (exploratory)",
+      "group": "exploratory",
+      "model_id": "OpenGenerativeAI/Llama-3.2-3B-Faroese-Instruct-16bit",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 23.09
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 6.96
+        },
+        "zebra-puzzles-easy-fo": {
+          "test_cell_wise_accuracy": 0.0,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "zebra-puzzles-hard-fo": {
+          "test_cell_wise_accuracy": 0.0,
+          "test_puzzle_level_accuracy": 0.0
+        },
+        "foqa": {
+          "test_f1": 28.31,
+          "test_em": 5.25
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 25.99,
+          "test_micro_f1": 23.62
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 27.67,
+          "test_prompt_strict_accuracy": 16.79,
+          "test_instruction_loose_accuracy": 30.1,
+          "test_prompt_loose_accuracy": 18.32
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "n": 504,
+          "corpus_chrf": 26.66,
+          "corpus_chrfpp": 25.41,
+          "sentence_mean_chrfpp": 24.89,
+          "bleu": 5.79,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 13.1
+        },
+        "bouquet_paragraph_level": {
+          "n": 120,
+          "corpus_chrf": 24.02,
+          "corpus_chrfpp": 22.68,
+          "sentence_mean_chrfpp": 23.29,
+          "bleu": 4.81,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 63.8
+        },
+        "flores200_en_fo": {
+          "n": 1012,
+          "corpus_chrf": 28.89,
+          "corpus_chrfpp": 27.42,
+          "sentence_mean_chrfpp": 28.66,
+          "bleu": 6.83,
+          "preamble_pct": 0.0,
+          "empty_pct": 0.0,
+          "avg_words": 25.7
+        },
+        "gsm_symbolic_test_original": {
+          "n": 100,
+          "strict_em": 0.0,
+          "flexible_em": 13.0,
+          "strict_parse_rate": 0.0,
+          "avg_words": 116.8
+        },
+        "gsm_symbolic_test_synthetic": {
+          "n": 2000,
+          "strict_em": 0.0,
+          "flexible_em": 10.65,
+          "strict_parse_rate": 0.0,
+          "avg_words": 116.5
+        }
+      },
+      "bpb": {
+        "flores": 2.126,
+        "hplt4": 1.662,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 93.71,
+        "ife_en": 0.84,
+        "ife_nordic": 0.84,
+        "rag_fo": 99.61,
+        "rag_en": 0.0,
+        "gsm_fo": 93.55,
+        "gsm_en": 0.0,
+        "bq_para_fo": 99.17
+      }
+    }
+  ]
+}
