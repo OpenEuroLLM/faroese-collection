@@ -17,6 +17,9 @@
 #
 # Optional filters:
 #   STAGES="public sib200 gsm flores bouquet bpb euroeval"   # default: all 7
+#   SKIP_COMPLETED=1                                         # default: skip stages with .done/<stage>.ok (set FORCE_RERUN=1 to redo)
+#   CONTINUE_ON_ERROR=1                                      # default: run remaining stages & write partial summary.json on error
+#   STAGE_RETRIES=2                                          # default: retry failed stages once before recording failure
 #   SIB200_PROFILE=sib200-7shot-v2                           # default: 5-prompt native Faroese MCF
 #   SIB200_INCLUDE_CF=0                                      # set 1 to also run 5-prompt CF diagnostic
 #   GSM_PROFILE=gsm-symbolic-cot-8shot-v2                    # default: native-reviewed v2
@@ -34,6 +37,11 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 : "${MODEL_PATH:?Set MODEL_PATH to a local HF checkpoint or Hub model ID}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/outputs/$(basename "$MODEL_PATH")}"
 STAGES="${STAGES:-public sib200 gsm flores bouquet bpb euroeval}"
+SKIP_COMPLETED="${SKIP_COMPLETED:-1}"
+FORCE_RERUN="${FORCE_RERUN:-0}"
+CONTINUE_ON_ERROR="${CONTINUE_ON_ERROR:-1}"
+STAGE_RETRIES="${STAGE_RETRIES:-2}"
+RETRY_DELAY_SECONDS="${RETRY_DELAY_SECONDS:-15}"
 SIB200_PROFILE="${SIB200_PROFILE:-sib200-7shot-v2}"
 SIB200_INCLUDE_CF="${SIB200_INCLUDE_CF:-0}"
 GSM_PROFILE="${GSM_PROFILE:-gsm-symbolic-cot-8shot-v2}"
@@ -286,15 +294,56 @@ stage_euroeval() {
   fi
 }
 
+mkdir -p "$OUTPUT_DIR" "${OUTPUT_DIR}/.done"
+FAILED_STAGES=()
+
+run_stage_with_retry() {
+  local stage="$1"
+  local fn="$2"
+  local marker="${OUTPUT_DIR}/.done/${stage}.ok"
+
+  if [[ "$SKIP_COMPLETED" == "1" && "$FORCE_RERUN" != "1" && -f "$marker" ]]; then
+    echo "=== [${stage}] Already completed (${marker}); skipping (set FORCE_RERUN=1 to re-run) ==="
+    return 0
+  fi
+
+  local attempt=1
+  local rc=0
+  while (( attempt <= STAGE_RETRIES )); do
+    set +e
+    ( "$fn" )
+    rc=$?
+    set -e
+    if (( rc == 0 )); then
+      date -u +%FT%TZ > "$marker"
+      return 0
+    fi
+    echo "=== [${stage}] Attempt ${attempt}/${STAGE_RETRIES} failed (exit ${rc}) ===" >&2
+    if (( attempt < STAGE_RETRIES )); then
+      echo "=== [${stage}] Retrying in ${RETRY_DELAY_SECONDS}s... ===" >&2
+      sleep "$RETRY_DELAY_SECONDS"
+    fi
+    attempt=$((attempt + 1))
+  done
+
+  FAILED_STAGES+=("$stage")
+  printf '%s\t%s\texit=%s\n' "$(date -u +%FT%TZ)" "$stage" "$rc" >> "${OUTPUT_DIR}/failed_stages.log"
+  if [[ "$CONTINUE_ON_ERROR" != "1" ]]; then
+    exit "$rc"
+  fi
+  echo "=== [${stage}] Continuing remaining stages (CONTINUE_ON_ERROR=1) ===" >&2
+  return 0
+}
+
 for stage in $STAGES; do
   case "$stage" in
-    public)   stage_public ;;
-    sib200)   stage_sib200 ;;
-    gsm)      stage_gsm ;;
-    flores)   stage_flores ;;
-    bouquet)  stage_bouquet ;;
-    bpb)      stage_bpb ;;
-    euroeval) stage_euroeval ;;
+    public)   run_stage_with_retry "$stage" stage_public ;;
+    sib200)   run_stage_with_retry "$stage" stage_sib200 ;;
+    gsm)      run_stage_with_retry "$stage" stage_gsm ;;
+    flores)   run_stage_with_retry "$stage" stage_flores ;;
+    bouquet)  run_stage_with_retry "$stage" stage_bouquet ;;
+    bpb)      run_stage_with_retry "$stage" stage_bpb ;;
+    euroeval) run_stage_with_retry "$stage" stage_euroeval ;;
     *)
       echo "Unknown stage: $stage (expected subset of: public sib200 gsm flores bouquet bpb euroeval)" >&2
       exit 2
@@ -308,3 +357,11 @@ done
   --model-id "$MODEL_ID" \
   --label "${RUN_LABEL:-$(basename "$OUTPUT_DIR")}" \
   ${EXPERIMENT_CONFIG:+--experiment "$EXPERIMENT_CONFIG"}
+
+if (( ${#FAILED_STAGES[@]} > 0 )); then
+  echo "" >&2
+  echo "WARNING: ${#FAILED_STAGES[@]} stage(s) failed: ${FAILED_STAGES[*]}" >&2
+  echo "Partial summary written to ${OUTPUT_DIR}/summary.json" >&2
+  echo "Re-run failed stage(s) only with: STAGES=\"${FAILED_STAGES[*]}\" bash scripts/run_pretraining_eval.sh" >&2
+  exit 1
+fi

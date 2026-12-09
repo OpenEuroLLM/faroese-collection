@@ -68,6 +68,8 @@ When finished, the script automatically invokes `scripts/summarize_run.py` and w
 | Variable | Purpose |
 |---|---|
 | `STAGES="public sib200 gsm flores bouquet bpb euroeval"` | Run or resume any subset of the 7 stages |
+| `SKIP_COMPLETED=1`, `FORCE_RERUN=0` | Auto-skip stages marked done in `${OUTPUT_DIR}/.done/` so reruns resume cleanly |
+| `CONTINUE_ON_ERROR=1`, `STAGE_RETRIES=2` | Retry transient failures, run remaining stages, and still write partial `summary.json` on error |
 | `HOLDOUT_JSONL=/path/to/hplt4-fo-lm-v1/documents.jsonl` | Point directly to an already-reconstructed HPLT4 holdout |
 | `HPLT4_SHARDS_DIR=/path/to/fao_Latn` | Reconstruct HPLT4 holdout from local shards without downloading |
 | `RECONSTRUCT_HPLT4=1` | Auto-download and reconstruct HPLT4 holdout inside `OUTPUT_DIR` |
