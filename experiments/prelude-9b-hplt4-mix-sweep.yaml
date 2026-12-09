@@ -26,9 +26,9 @@ data_mix:
       train_iters: 4942
       warmup_iters: 99
       cooldown_iters: 989
-      slurm_jobs: { train: 64957, export: 64958, eval: 64959 }
+      slurm_jobs: { train: 65357, export: 65358, eval: 65359, prior_train: 64957 }
       checkpoint_saved: iter_0002000
-      status: paused
+      status: running
     - name: mix30_1ep_control
       faroese_share_target: 0.30
       faroese_share_actual: 0.29972

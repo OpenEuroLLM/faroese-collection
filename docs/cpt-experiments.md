@@ -69,7 +69,7 @@ See [`experiments/prelude-9b-openeurollm-faroese-v1.yaml`](../experiments/prelud
 
 | Run | FO Share | FO Tokens | FLAG Tokens | Total Tokens | Updates | Peak LR | 8-task Avg | FLORES EN→FO (chrF) | BOUQuET para | GSM orig / synth (v2) | FLORES BPB ↓ | HPLT4 BPB ↓ | Status |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **HPLT4 `1e-5` · 15% FO · 1 epoch** | 15.0% | 194.3M | 1,101.3M | **1.30B** | 4,942 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | paused (`iter_0002000`) |
+| **HPLT4 `1e-5` · 15% FO · 1 epoch** | 15.0% | 194.3M | 1,101.3M | **1.30B** | 4,942 | 1e-5 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | resumed from `iter_0002000` (`65357`→`65358`→`65359`) |
 | HPLT4 `1e-5` · 30% FO · 1 epoch *(control)* | 30.0% | 194.3M | 453.8M | **0.65B** | 2,472 | 1e-5 | **71.93** | **52.1** | 50.6 | 76.0 / **74.3** | 1.302 | **0.712** | complete |
 | **HPLT4 `1e-5` · 45% FO · 1 epoch** | 44.9% | 194.3M | 238.0M | **0.43B** | 1,649 | 1e-5 | 71.56 | 51.8 | **50.7** | **80.0** / 74.1 | **1.286** | 0.713 | complete |
 
