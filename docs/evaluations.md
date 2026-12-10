@@ -11,7 +11,7 @@ Mixing chat-first defaults into base-model evaluation confounds Faroese language
 
 ## Canonical Primary Metrics (Code-Enforced)
 
-The machine-readable suite manifest [`configs/base-cpt-suite-v3.json`](../configs/base-cpt-suite-v3.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (adopting 5-prompt native Faroese `sib200-7shot-v2` MCF alongside native-speaker-reviewed `gsm-symbolic-cot-8shot-v2`; earlier `v1`/`v2` manifests and task configs remain archived for provenance). Every experiment card in `experiments/` references its suite manifest directly.
+The machine-readable suite manifest [`configs/base-cpt-suite-v3.json`](../configs/base-cpt-suite-v3.json) is the current single source of truth enforced by `scripts/run_pretraining_eval.sh` and `scripts/summarize_run.py` (adopting 5-prompt native Faroese `sib200-7shot-v2` MCF alongside native-speaker-reviewed `gsm-symbolic-cot-8shot-v2`; earlier `v1`/`v2` manifests and task configs remain archived for provenance). Every experiment card in `experiments/` references its suite manifest directly. For small-scale (0.4B–1B) data ablations where harder tasks sit at chance floor, see the fast 5-task proxy suite in [`docs/small-model-ablations.md`](small-model-ablations.md) (`configs/small-model-proxy-suite.json` + `scripts/run_small_model_eval.sh`).
 
 | Task | Primary Metric Key | Scale / Direction | Secondary Diagnostics | In 8-Task Avg? |
 |---|---|---|---|---|

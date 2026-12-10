@@ -1,0 +1,165 @@
+{
+  "suite_id": "small-model-proxy-suite",
+  "description": "Fast 9-metric Faroese proxy suite for small-scale (e.g., 0.4B-1B / 10-50BT) data-ablation models. Averages 5 non-floor understanding/classification tasks (MultiBLiMP, PIQA non-parallel, SIB-200 v2 CF 5-prompt mean, FoSent, FoQA) as the primary headline score, paired with 5-shot FLORES-200 chrF and FP32 UTF-8 BPB. Omits floor-level tasks at 0.4B (GSM-Symbolic, BOUQuET, Semantic Relations, Metaphors, PIQA parallel, and SIB-200 MCF).",
+  "framework_pins": {
+    "euroeval": "jonabur/EuroEval@e0d1ebcc7c7ff53fde513492e53f2fe00aa5f2da",
+    "lm_evaluation_harness": "LumiOpen/lm-evaluation-harness@ae57daf4afdf10aa4f174c87f7d70b02682aae51"
+  },
+  "average_key": "small_proxy_average",
+  "average_label": "5-task small-model proxy avg",
+  "average_tasks": [
+    "fosent",
+    "foqa",
+    "multiblimp_fao",
+    "global_piqa_nonparallel_cloze_fao_latn",
+    "sib200_fao_Latn_7shot_cf"
+  ],
+  "tasks": [
+    {
+      "task": "fosent",
+      "label": "FoSent",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_mcc",
+      "primary_metric_label": "MCC x100",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_macro_f1"
+      ],
+      "in_average": true
+    },
+    {
+      "task": "foqa",
+      "label": "FoQA",
+      "stage": "euroeval",
+      "protocol": "euroeval-base-api-fork-v5-rstrip",
+      "primary_metric": "test_f1",
+      "primary_metric_label": "F1 %",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "test_em"
+      ],
+      "in_average": true
+    },
+    {
+      "task": "multiblimp_fao",
+      "label": "MultiBLiMP",
+      "stage": "public",
+      "config": "configs/public-harness-v2/profile.json",
+      "protocol": "faroese-public-harness-v2",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "Accuracy % (raw)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "acc_norm,none"
+      ],
+      "in_average": true
+    },
+    {
+      "task": "global_piqa_nonparallel_cloze_fao_latn",
+      "label": "PIQA nonparallel",
+      "stage": "public",
+      "config": "configs/public-harness-v2/profile.json",
+      "protocol": "faroese-public-harness-v2",
+      "primary_metric": "acc_bytes,none",
+      "primary_metric_label": "Accuracy % (UTF-8 byte-norm)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "acc,none",
+        "acc_norm,none"
+      ],
+      "in_average": true
+    },
+    {
+      "task": "sib200_fao_Latn_7shot_cf",
+      "label": "SIB-200 7-shot CF (5p)",
+      "stage": "sib200",
+      "config": "configs/sib200-7shot-v2/profile-cf.json",
+      "protocol": "sib200-7shot-v2",
+      "primary_metric": "acc,none",
+      "primary_metric_label": "Accuracy % (5-prompt CF mean, unnormalized)",
+      "scale": 100.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "macro_f1,none",
+        "weighted_f1,none"
+      ],
+      "in_average": true,
+      "subtasks": [
+        "sib200_fao_Latn_7shot_cf_p0",
+        "sib200_fao_Latn_7shot_cf_p1",
+        "sib200_fao_Latn_7shot_cf_p2",
+        "sib200_fao_Latn_7shot_cf_p3",
+        "sib200_fao_Latn_7shot_cf_p4"
+      ]
+    },
+    {
+      "task": "reference_flores200_eng_Latn_fao_Latn",
+      "label": "FLORES-200 EN->FO",
+      "stage": "flores",
+      "config": "configs/flores200-reference-v1/profile.json",
+      "protocol": "flores200-reference-v1",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "Corpus chrF (word_order=0, beta=2)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "bleu,none",
+        "spbleu,none",
+        "ter,none"
+      ],
+      "in_average": false
+    },
+    {
+      "task": "reference_flores200_fao_Latn_eng_Latn",
+      "label": "FLORES-200 FO->EN",
+      "stage": "flores",
+      "config": "configs/flores200-reference-v1/profile.json",
+      "protocol": "flores200-reference-v1",
+      "primary_metric": "chrf,none",
+      "primary_metric_label": "Corpus chrF (word_order=0, beta=2)",
+      "scale": 1.0,
+      "lower_is_better": false,
+      "secondary_metrics": [
+        "bleu,none",
+        "spbleu,none",
+        "ter,none"
+      ],
+      "in_average": false
+    },
+    {
+      "task": "lm-bpb",
+      "label": "FLORES FO BPB",
+      "stage": "bpb",
+      "config": "configs/bpb-holdouts/flores-fo-lm-v1-index.json",
+      "protocol": "flores-fo-lm-v1",
+      "primary_metric": "utf8_bpb",
+      "primary_metric_label": "UTF-8 bits per byte (OOD clean FO)",
+      "scale": 1.0,
+      "lower_is_better": true,
+      "secondary_metrics": [
+        "token_perplexity"
+      ],
+      "in_average": false
+    },
+    {
+      "task": "holdout-hplt4-bpb",
+      "label": "HPLT4 FO holdout BPB",
+      "stage": "bpb",
+      "config": "configs/bpb-holdouts/hplt4-fo-lm-v1-index.json",
+      "protocol": "hplt4-fo-lm-v1",
+      "primary_metric": "utf8_bpb",
+      "primary_metric_label": "UTF-8 bits per byte (in-domain web; watch HPLT3/4 overlap)",
+      "scale": 1.0,
+      "lower_is_better": true,
+      "secondary_metrics": [
+        "token_perplexity"
+      ],
+      "in_average": false
+    }
+  ]
+}

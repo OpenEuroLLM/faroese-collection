@@ -162,11 +162,13 @@ def main() -> None:
     for spec in suite["tasks"]:
         scores[spec["task"]] = extract_task_score(root, spec, caches)
 
-    top8_tasks = suite["top8_average_tasks"]
-    if all(scores[t]["status"] == "complete" for t in top8_tasks):
-        top8_avg = round(sum(scores[t]["value"] for t in top8_tasks) / len(top8_tasks), 2)
+    avg_tasks = suite.get("average_tasks") or suite.get("top8_average_tasks") or []
+    avg_key = suite.get("average_key", "top8_average")
+    avg_label = suite.get("average_label", "8-task average")
+    if avg_tasks and all(scores.get(t, {}).get("status") == "complete" for t in avg_tasks):
+        avg_val = round(sum(scores[t]["value"] for t in avg_tasks) / len(avg_tasks), 2)
     else:
-        top8_avg = None
+        avg_val = None
 
     row = {
         "recorded_at": datetime.now(timezone.utc).isoformat(),
@@ -174,16 +176,16 @@ def main() -> None:
         "experiment_config": str(args.experiment) if args.experiment else None,
         "label": args.label or root.name,
         "model_id": args.model_id or root.name,
-        "top8_average": top8_avg,
+        avg_key: avg_val,
         "scores": scores,
     }
 
     summary_path = root / "summary.json"
     summary_path.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n")
 
-    print(f"\n=== Faroese Base/CPT Eval Summary ({suite['suite_id']}) ===")
-    if top8_avg is not None:
-        print(f"  {'8-task average':34s}: {top8_avg:.2f}")
+    print(f"\n=== Faroese Eval Summary ({suite['suite_id']}) ===")
+    if avg_val is not None:
+        print(f"  {avg_label:34s}: {avg_val:.2f}")
     for spec in suite["tasks"]:
         t = spec["task"]
         s = scores[t]

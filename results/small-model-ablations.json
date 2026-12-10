@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "suite_id": "small-model-proxy-suite",
+  "suite_config": "configs/small-model-proxy-suite.json",
+  "training_script_reference": "https://github.com/spyysalo/roihu-megatron-gpt/blob/8769570fc66bcdd09601198d502b1166297e3b7b/train-gpt.sh",
+  "snapshot_date": "2026-12-09",
+  "rows": [
+    {
+      "recorded_at": "2026-12-10T05:21:17.329946+00:00",
+      "suite_id": "small-model-proxy-suite",
+      "experiment_config": null,
+      "label": "LLI 0.4B Baseline (30BT EN)",
+      "model_id": "openeurollm/lli-0.4b-baseline-30bt",
+      "small_proxy_average": 22.6,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": -3.5884,
+          "lower_is_better": false,
+          "protocol": "euroeval-base-api-fork-v5-rstrip",
+          "secondary": {
+            "test_macro_f1": 14.1494
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 1.578,
+          "lower_is_better": false,
+          "protocol": "euroeval-base-api-fork-v5-rstrip",
+          "secondary": {
+            "test_em": 0.3965
+          }
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 58.6207,
+          "lower_is_better": false,
+          "protocol": "faroese-public-harness-v2",
+          "secondary": {
+            "acc_norm,none": 68.9655
+          }
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc_bytes,none",
+          "value": 45.0,
+          "lower_is_better": false,
+          "protocol": "faroese-public-harness-v2",
+          "secondary": {
+            "acc,none": 52.0,
+            "acc_norm,none": 48.0
+          }
+        },
+        "sib200_fao_Latn_7shot_cf": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 11.3725,
+          "lower_is_better": false,
+          "protocol": "sib200-7shot-v2",
+          "secondary": {
+            "macro_f1,none": 4.2754,
+            "weighted_f1,none": 3.4722,
+            "per_prompt": {
+              "sib200_fao_Latn_7shot_cf_p0": 11.2745,
+              "sib200_fao_Latn_7shot_cf_p1": 10.7843,
+              "sib200_fao_Latn_7shot_cf_p2": 11.7647,
+              "sib200_fao_Latn_7shot_cf_p3": 11.2745,
+              "sib200_fao_Latn_7shot_cf_p4": 11.7647
+            }
+          }
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 6.8249,
+          "lower_is_better": false,
+          "protocol": "flores200-reference-v1",
+          "secondary": {
+            "bleu,none": 0.0989,
+            "ter,none": 476.4806
+          }
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 17.6672,
+          "lower_is_better": false,
+          "protocol": "flores200-reference-v1",
+          "secondary": {
+            "bleu,none": 1.0617,
+            "ter,none": 132.8661
+          }
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "utf8_bpb",
+          "value": 3.732,
+          "lower_is_better": true,
+          "protocol": "flores-fo-lm-v1",
+          "secondary": {
+            "token_perplexity": 4882.652
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "utf8_bpb",
+          "value": 3.061,
+          "lower_is_better": true,
+          "protocol": "hplt4-fo-lm-v1",
+          "secondary": {
+            "token_perplexity": 939.0957
+          }
+        }
+      },
+      "revision": "5d7bed98ea71f264944832cf24fb96a0dacc402a",
+      "notes": "Monolingual English baseline trained on 30BT Nemotron-CC v1 high actual.",
+      "full_v3_diagnostic": {
+        "top8_average": 18.15,
+        "semrel": 2.2065,
+        "metaphor": 5.8728,
+        "piqa_parallel": 24.2718,
+        "sib200_mcf": 11.2745,
+        "bouquet_sentence": 6.4614,
+        "bouquet_paragraph": 5.4049,
+        "gsm_orig": 1.0,
+        "gsm_synth": 0.7
+      }
+    },
+    {
+      "recorded_at": "2026-12-10T05:21:17.415591+00:00",
+      "suite_id": "small-model-proxy-suite",
+      "experiment_config": null,
+      "label": "LLI 0.4B 10% HPLT3-FO (30BT)",
+      "model_id": "openeurollm/lli-0.4b-10p-hplt3-fao-30bt",
+      "small_proxy_average": 47.6,
+      "scores": {
+        "fosent": {
+          "status": "complete",
+          "metric": "test_mcc",
+          "value": 26.5902,
+          "lower_is_better": false,
+          "protocol": "euroeval-base-api-fork-v5-rstrip",
+          "secondary": {
+            "test_macro_f1": 42.2747
+          }
+        },
+        "foqa": {
+          "status": "complete",
+          "metric": "test_f1",
+          "value": 11.4305,
+          "lower_is_better": false,
+          "protocol": "euroeval-base-api-fork-v5-rstrip",
+          "secondary": {
+            "test_em": 0.0
+          }
+        },
+        "multiblimp_fao": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 96.1207,
+          "lower_is_better": false,
+          "protocol": "faroese-public-harness-v2",
+          "secondary": {
+            "acc_norm,none": 94.8276
+          }
+        },
+        "global_piqa_nonparallel_cloze_fao_latn": {
+          "status": "complete",
+          "metric": "acc_bytes,none",
+          "value": 71.0,
+          "lower_is_better": false,
+          "protocol": "faroese-public-harness-v2",
+          "secondary": {
+            "acc,none": 71.0,
+            "acc_norm,none": 71.0
+          }
+        },
+        "sib200_fao_Latn_7shot_cf": {
+          "status": "complete",
+          "metric": "acc,none",
+          "value": 32.8431,
+          "lower_is_better": false,
+          "protocol": "sib200-7shot-v2",
+          "secondary": {
+            "macro_f1,none": 25.5258,
+            "weighted_f1,none": 25.0953,
+            "per_prompt": {
+              "sib200_fao_Latn_7shot_cf_p0": 40.1961,
+              "sib200_fao_Latn_7shot_cf_p1": 17.6471,
+              "sib200_fao_Latn_7shot_cf_p2": 37.2549,
+              "sib200_fao_Latn_7shot_cf_p3": 39.7059,
+              "sib200_fao_Latn_7shot_cf_p4": 29.4118
+            }
+          }
+        },
+        "reference_flores200_eng_Latn_fao_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 16.6289,
+          "lower_is_better": false,
+          "protocol": "flores200-reference-v1",
+          "secondary": {
+            "bleu,none": 1.5303,
+            "ter,none": 109.2662
+          }
+        },
+        "reference_flores200_fao_Latn_eng_Latn": {
+          "status": "complete",
+          "metric": "chrf,none",
+          "value": 24.3005,
+          "lower_is_better": false,
+          "protocol": "flores200-reference-v1",
+          "secondary": {
+            "bleu,none": 5.9601,
+            "ter,none": 96.886
+          }
+        },
+        "lm-bpb": {
+          "status": "complete",
+          "metric": "utf8_bpb",
+          "value": 1.4975,
+          "lower_is_better": true,
+          "protocol": "flores-fo-lm-v1",
+          "secondary": {
+            "token_perplexity": 30.2078
+          }
+        },
+        "holdout-hplt4-bpb": {
+          "status": "complete",
+          "metric": "utf8_bpb",
+          "value": 0.6876,
+          "lower_is_better": true,
+          "protocol": "hplt4-fo-lm-v1",
+          "secondary": {
+            "token_perplexity": 4.6534
+          }
+        }
+      },
+      "revision": "0094bf55f1703e9b8c846f4510d0f226d0e8ce68",
+      "notes": "10% of 30BT (3B tokens) replaced with HPLT 3 Faroese (~15-20+ epochs; HPLT3 overlaps HPLT4 holdout).",
+      "full_v3_diagnostic": {
+        "top8_average": 29.92,
+        "semrel": 1.7769,
+        "metaphor": -2.0646,
+        "piqa_parallel": 18.4466,
+        "sib200_mcf": 16.0784,
+        "bouquet_sentence": 7.6398,
+        "bouquet_paragraph": 6.3612,
+        "gsm_orig": 0.0,
+        "gsm_synth": 0.6
+      }
+    }
+  ]
+}

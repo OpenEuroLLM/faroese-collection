@@ -43,7 +43,10 @@ CONTINUE_ON_ERROR="${CONTINUE_ON_ERROR:-1}"
 STAGE_RETRIES="${STAGE_RETRIES:-2}"
 RETRY_DELAY_SECONDS="${RETRY_DELAY_SECONDS:-15}"
 SIB200_PROFILE="${SIB200_PROFILE:-sib200-7shot-v2}"
+SIB200_STYLE="${SIB200_STYLE:-mcf}"            # "mcf" (default), "cf" (small-model proxy), or "both"
 SIB200_INCLUDE_CF="${SIB200_INCLUDE_CF:-0}"
+PUBLIC_TASKS="${PUBLIC_TASKS:-global_piqa_parallel_cloze_fao_latn,global_piqa_nonparallel_cloze_fao_latn,multiblimp_fao}"
+EUROEVAL_DATASETS="${EUROEVAL_DATASETS:-foqa fosent faroese-semantic-relations faroese-metaphorical-explanations}"
 GSM_PROFILE="${GSM_PROFILE:-gsm-symbolic-cot-8shot-v2}"
 SUITE_CONFIG="${SUITE_CONFIG:-${REPO_ROOT}/configs/base-cpt-suite-v3.json}"
 
@@ -114,26 +117,48 @@ stage_public() {
   run_lmeval_profile \
     "public-harness-v2" \
     "${REPO_ROOT}/configs/public-harness-v2" \
-    "global_piqa_parallel_cloze_fao_latn,global_piqa_nonparallel_cloze_fao_latn,multiblimp_fao" \
+    "$PUBLIC_TASKS" \
     0 \
     "${REPO_ROOT}/configs/public-harness-v2/tasks"
 }
 
 stage_sib200() {
   local profile_dir="${REPO_ROOT}/configs/${SIB200_PROFILE}"
-  local tasks
-  tasks="$("$LMEVAL_PYTHON" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join(t["task"] for t in p["tasks"]))' "${profile_dir}/profile.json")"
-  if [[ "$SIB200_INCLUDE_CF" == "1" && -f "${profile_dir}/profile-cf.json" ]]; then
-    local cf_tasks
+  local mcf_tasks cf_tasks tasks profile_file
+  profile_file="profile.json"
+  mcf_tasks="$("$LMEVAL_PYTHON" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join(t["task"] for t in p["tasks"]))' "${profile_dir}/profile.json")"
+  cf_tasks=""
+  if [[ -f "${profile_dir}/profile-cf.json" ]]; then
     cf_tasks="$("$LMEVAL_PYTHON" -c 'import json,sys; p=json.load(open(sys.argv[1])); print(",".join(t["task"] for t in p["tasks"]))' "${profile_dir}/profile-cf.json")"
-    tasks="${tasks},${cf_tasks}"
   fi
-  run_lmeval_profile \
-    "$SIB200_PROFILE" \
-    "$profile_dir" \
-    "$tasks" \
-    7 \
-    "${profile_dir}/tasks"
+  if [[ "$SIB200_STYLE" == "cf" && -n "$cf_tasks" ]]; then
+    tasks="$cf_tasks"
+    profile_file="profile-cf.json"
+  elif [[ ( "$SIB200_STYLE" == "both" || "$SIB200_INCLUDE_CF" == "1" ) && -n "$cf_tasks" ]]; then
+    tasks="${mcf_tasks},${cf_tasks}"
+  else
+    tasks="$mcf_tasks"
+  fi
+  local out="${OUTPUT_DIR}/${SIB200_PROFILE}"
+  mkdir -p "$out"
+  echo "=== [${SIB200_PROFILE}] Context audit (${profile_file}) ==="
+  "$LMEVAL_PYTHON" "${REPO_ROOT}/scripts/audit_context.py" \
+    --profile "${profile_dir}/${profile_file}" \
+    --tasks "${profile_dir}/tasks" \
+    --model "$MODEL_PATH" \
+    --context-limit "$MAX_MODEL_LEN" \
+    --output "${out}/context-audit.json"
+  echo "=== [${SIB200_PROFILE}] Running lm-eval (${tasks}, 7-shot) ==="
+  "$LMEVAL_PYTHON" -m lm_eval \
+    --model vllm \
+    --model_args "$MODEL_ARGS" \
+    --tasks "$tasks" \
+    --num_fewshot 7 \
+    --include_path "${profile_dir}/tasks" \
+    --batch_size auto \
+    --seed "$SEED" \
+    --output_path "$out" \
+    --log_samples
 }
 
 stage_gsm() {
@@ -266,6 +291,11 @@ stage_euroeval() {
     [[ -n "$MODEL_PARAMETERS" ]] && backend_args+=(--num-parameters "$MODEL_PARAMETERS")
   fi
 
+  local ee_dataset_args=()
+  for ds in $EUROEVAL_DATASETS; do
+    ee_dataset_args+=(--dataset "$ds")
+  done
+
   (
     cd "$out"
     "$EUROEVAL_BIN" \
@@ -281,10 +311,7 @@ stage_euroeval() {
       --raise-errors \
       --no-progress-bar \
       --cache-dir "${out}/euroeval-cache" \
-      --dataset foqa \
-      --dataset fosent \
-      --dataset faroese-semantic-relations \
-      --dataset faroese-metaphorical-explanations
+      "${ee_dataset_args[@]}"
   )
 
   if [[ -n "$server_pid" ]]; then
