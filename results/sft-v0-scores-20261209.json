@@ -1352,11 +1352,11 @@
       }
     },
     {
-      "label": "DeepSeek V4.1 Flash 1017 \u00b7 chat\u2020",
+      "label": "DeepSeek V4.1 Flash 1017 \u00b7 no-think\u2020",
       "group": "synthesis",
       "model_id": "deepseek-v41-flash-1017",
-      "mode": "chat_reference_tp8",
-      "protocol_note": "FoQA (EuroEval chat), BOUQuET/FLORES (chat/5-shot), and GSM-Symbolic (8-shot CoT) from 2026-12-07 TP8 local run; IFEval/BFCL/RAGTruth/FoNE/GlotLID pending; BPB withheld due to FP8/FP4 logprob serving discrepancy.",
+      "mode": "non_thinking_chat_tp8",
+      "protocol_note": "Served in non-thinking mode (--default-chat-template-kwargs '{\"thinking\":false}', --reasoning-parser deepseek_v41). FoQA (EuroEval chat), BOUQuET/FLORES (chat/5-shot), and GSM-Symbolic (8-shot CoT) from 2026-12-07 TP8 local run; IFEval/BFCL/RAGTruth/FoNE/GlotLID pending; BPB withheld due to FP8/FP4 logprob serving discrepancy.",
       "euroeval": {
         "foqa": {
           "test_f1": 83.95
