@@ -1352,6 +1352,41 @@
       }
     },
     {
+      "label": "DeepSeek V4.1 Flash 1017 \u00b7 chat\u2020",
+      "group": "synthesis",
+      "model_id": "deepseek-v41-flash-1017",
+      "mode": "chat_reference_tp8",
+      "protocol_note": "FoQA (EuroEval chat), BOUQuET/FLORES (chat/5-shot), and GSM-Symbolic (8-shot CoT) from 2026-12-07 TP8 local run; IFEval/BFCL/RAGTruth/FoNE/GlotLID pending; BPB withheld due to FP8/FP4 logprob serving discrepancy.",
+      "euroeval": {
+        "foqa": {
+          "test_f1": 83.95
+        }
+      },
+      "gen": {
+        "bouquet_sentence_level": {
+          "sentence_mean_chrfpp": 45.16
+        },
+        "bouquet_paragraph_level": {
+          "sentence_mean_chrfpp": 48.83
+        },
+        "flores200_en_fo": {
+          "corpus_chrf": 50.55
+        },
+        "gsm_symbolic_test_original": {
+          "strict_em": 87.0
+        },
+        "gsm_symbolic_test_synthetic": {
+          "strict_em": 83.75
+        }
+      },
+      "bpb": {
+        "flores": null,
+        "hplt4": null,
+        "withheld": true
+      },
+      "lid": {}
+    },
+    {
       "label": "NLLB EN\u2192FO adapted \u00b7 1.3B",
       "group": "specialist",
       "model_id": "barbaroo/nllb_200_1.3B_en_fo",

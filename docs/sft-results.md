@@ -47,6 +47,7 @@ This page tracks our post-training (SFT / instruct) evaluation results across ou
 | **Gemma 4 12B IT · no-think (greedy)** | **65.4** | 54.8 / 66.4 / 61.4 | 70.9% | 70.4 / 44.0 | 5.18% | 46.4% | 26.4% / 1.1% / 7.1% |
 | **Apertus 8B Instruct (greedy)** | **47.6** | 41.8 / 52.9 / 44.3 | 32.3% | 68.9 / 45.5 | 3.86% | 32.3% | 8.0% / 1.7% / 1.5% |
 | **Llama-3.2-3B Faroese Instruct** *(exploratory)* | **22.7** | 16.8 / 27.7 / 18.3 | 23.1% | 28.3 / 5.3 | 6.96% | 26.0% | 6.3% / 0.8% / 0.8% |
+| **DeepSeek V4.1 Flash 1017 · chat** *(possible synthesis model)* | — | — | — | **84.0** / — | — | — | — |
 
 *Notes:* **Core v0 Avg** = unweighted mean of `multi-ifeval-fo` Prompt-Strict, `multi-bfcl-fo` Fixed AST, and `FoQA` F1. `*` `Gemma 4 12B IT` (32K thinking) had `10.2%` empty answers on `ragtruth-fo` (vs. `0.0%` non-thinking and `1.2%` on Qwen3.5 thinking).
 
@@ -73,11 +74,12 @@ All models run 0-shot chat prompts (`sft-gen-chat-0shot-v1`, `enable_thinking=fa
 | **Gemma 4 12B IT · no-think (greedy)** | 32.7 | 36.3 | 33.0 | 77.0 / 72.8 | 97.0% / 0.0% | —* | —* |
 | **Apertus 8B Instruct (greedy)** | 34.8 | 39.0 | 40.1 | 40.0 / 41.3 | 99.7% / 0.0% | 1.749 | 1.107 |
 | **Llama-3.2-3B Faroese Instruct** *(exploratory)* | 24.9 | 23.3 | 28.9 | 0.0 / 0.0 | 93.5% / 0.0% | 2.126 | 1.662 |
+| **DeepSeek V4.1 Flash 1017 · chat** *(possible synthesis model‡)* | 45.2 | 48.8 | 50.5 | 87.0 / 83.8 | — | —* | —* |
 | **NLLB EN→FO adapted · 1.3B** *(translation specialist)* | **47.5** | **49.7** | **53.6** | — | — | — | — |
 | **GPT-SW3 Faroese translation · 6.7B** *(translation specialist)* | 45.5 | 35.3 | 52.3 | — | — | — | — |
 | **Tower-Plus · 9B** *(translation specialist)* | 42.7 | 46.5 | 47.5 | — | — | — | — |
 
-*\*`Gemma 4 12B IT` BPB is withheld pending BOS/dtype audit (`Gemma4Unified` instruct returned anomalous `5.393 / 4.344` in `score_bpb.py`, vs. `1.851 / 1.173` on Gemma 4 12B base). `†`At an 8,192-token generation cap in thinking mode, `Qwen3.5-9B` failed to close `</think>` on `34.1%` of BOUQuET sentences, `47.5%` of BOUQuET paragraphs, `48.1%` of FLORES-200 sentences, and `31.7%` of GSM synthetic items (`Gemma 4 12B IT`: `6.2%–17.5%` on translation, `6.0%–7.0%` on GSM), depressing raw translation chrF/chrF++ relative to non-thinking mode while `Gemma 4 12B IT` thinking achieved the highest GSM-Symbolic score (`90.0% / 86.3%`).*
+*\*`Gemma 4 12B IT` BPB is withheld pending BOS/dtype audit (`Gemma4Unified` instruct returned anomalous `5.393 / 4.344` in `score_bpb.py`, vs. `1.851 / 1.173` on Gemma 4 12B base). `†`At an 8,192-token generation cap in thinking mode, `Qwen3.5-9B` failed to close `</think>` on `34.1%` of BOUQuET sentences, `47.5%` of BOUQuET paragraphs, `48.1%` of FLORES-200 sentences, and `31.7%` of GSM synthetic items (`Gemma 4 12B IT`: `6.2%–17.5%` on translation, `6.0%–7.0%` on GSM), depressing raw translation chrF/chrF++ relative to non-thinking mode while `Gemma 4 12B IT` thinking achieved the highest GSM-Symbolic score (`90.0% / 86.3%`). `‡` `DeepSeek V4.1 Flash 1017 · chat` scores come from the 2026-12-07 TP8 local serving run (EuroEval chat `FoQA`, `BOUQuET`/`FLORES` translation, and 8-shot CoT `GSM-Symbolic`); its SFT-specific tasks (`multi-ifeval-fo`, `multi-bfcl-fo`, `ragtruth-fo`, `fone`, GlotLID drift) remain pending (`—`) and its BPB is withheld due to an FP8/FP4 decode vs. prompt-logprob serving discrepancy.*
 
 ---
 
