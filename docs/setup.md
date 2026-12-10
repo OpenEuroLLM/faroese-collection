@@ -138,7 +138,54 @@ python scripts/render_results.py --config configs/results-view.json --check
 
 ---
 
-## 6. Protocol Hygiene Reminder
+## 6. Archiving Checkpoints to Hugging Face (`prelude-fo-base` & `prelude-fo-sft`)
 
-- **Never edit a frozen protocol in place:** any change to prompts, demonstrations, tokenization/BOS, stopping, parsing, or scoring requires a new versioned config directory (e.g. `v2` → `v3`), a bumped `configs/base-cpt-suite-vN.json`, and fresh runs across the comparison cohort before comparing that new series.
+Every validated, non-smoke Prelude Faroese checkpoint should be archived on Hugging Face Hub as a named Git branch (`revision="<branch>"`) for reproducibility and record keeping:
+
+- **Base / CPT ablations:** [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base)
+- **Post-trained / SFT ablations:** [`openeurollm/prelude-fo-sft`](https://huggingface.co/openeurollm/prelude-fo-sft)
+
+### Standard branch naming scheme (lowercase kebab-case, enforced by `scripts/upload_hf_ablation.py`)
+
+| Repo | Pattern | Examples |
+|---|---|---|
+| **`openeurollm/prelude-fo-base`** | `<corpus>[-<variant>]-lr<lr>-<duration>` | `openeurollm-faroese-lr1e5-3ep`, `openeurollm-faroese-lr1e5-matched`, `hplt4-lr1e5-1ep`, `hplt4-mix45-lr1e5-1ep`, `hplt4-mix15-lr1e5-1ep` |
+| **`openeurollm/prelude-fo-sft`** | `<mix-or-dataset>-lr<lr>[-ep<N>][-gbs<B>][-<sched>][-<parent>]` | `mix-en99p5-fo0p5-lr1e5`, `fo-std-lr1e5-ep3-gbs8-lin`, `mix-en99p5-fo0p5-lr1e5-oellm3ep` |
+
+Rules:
+- **What gets archived:** All validated, completed non-smoke CPT and SFT checkpoints (plus their `eval-summary.json` when evaluated).
+- **What stays local:** Smoke tests (`*smoke*` — rejected by default by `scripts/upload_hf_ablation.py`), intermediate recovery checkpoints, and failed/unvalidated exports.
+- **SFT parent tag:** Earlier SFT sweeps built on `hplt4-lr1e5-3ep` omit the parent suffix; SFT runs built on a new CPT parent (e.g., `openeurollm-faroese-lr1e5-3ep`) append a short parent tag such as `-oellm3ep`.
+- **Promoting `main`:** `main` always tracks the **current best evaluated model**. Only run `--promote-main` **after** full evaluation (`base-cpt-suite-v3` or `sft-suite-v0` + generative suite) confirms a new winner, and update the repo's `README.md` model card at the same time.
+
+### Archiving commands (standalone or automatic)
+
+1. **Standalone upload (reusable, idempotent, skips already-uploaded branches):**
+   ```bash
+   HF_XET_HIGH_PERFORMANCE=1 python scripts/upload_hf_ablation.py \
+     --repo openeurollm/prelude-fo-base \
+     --branch hplt4-mix15-lr1e5-1ep \
+     --path /path/to/exported/hf \
+     --eval-summary /path/to/summary.json
+   ```
+   Add `--promote-main --readme /path/to/README.md` only when promoting a new best checkpoint to `main`.
+
+2. **Automatic post-eval upload (built into `scripts/run_pretraining_eval.sh`):**
+   Pass `HF_UPLOAD_REPO` and `HF_UPLOAD_BRANCH` when running evals — once all stages pass, the runner automatically archives the HF checkpoint and attaches `eval-summary.json`:
+   ```bash
+   MODEL_PATH=/path/to/hf \
+   OUTPUT_DIR=./outputs/hplt4-mix15-lr1e5-1ep \
+   HF_UPLOAD_REPO=openeurollm/prelude-fo-base \
+   HF_UPLOAD_BRANCH=hplt4-mix15-lr1e5-1ep \
+     bash scripts/run_pretraining_eval.sh
+   ```
+
+3. **Automatic post-export upload (TensorWave Slurm export scripts):**
+   Both `export-prelude.sbatch` and `export-prelude-sft.sbatch` support optional `HF_UPLOAD_REPO` + `HF_UPLOAD_BRANCH` env vars via `sbatch --export=ALL,...` to archive validated exports immediately after parity validation passes (non-fatal on transient network errors).
+
+---
+
+## 7. Protocol Hygiene Reminder
+
+- **Keep protocols consistent across comparisons:** fix test configs in place and rely on git history rather than proliferating versioned copies of test configs, but any change to prompts, demonstrations, tokenization/BOS, stopping, parsing, or scoring still requires rerunning the full comparison cohort before comparing numbers across that change.
 - **Keep raw text out of git:** commit only configs, zero-text holdout indexes, scripts, and aggregate result JSONs.

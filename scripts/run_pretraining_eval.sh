@@ -392,3 +392,18 @@ if (( ${#FAILED_STAGES[@]} > 0 )); then
   echo "Re-run failed stage(s) only with: STAGES=\"${FAILED_STAGES[*]}\" bash scripts/run_pretraining_eval.sh" >&2
   exit 1
 fi
+
+if [[ -n "${HF_UPLOAD_REPO:-}" && -n "${HF_UPLOAD_BRANCH:-}" && -d "$MODEL_PATH" ]]; then
+  echo "=== [hf-upload] Archiving ${MODEL_PATH} + summary.json -> ${HF_UPLOAD_REPO}@${HF_UPLOAD_BRANCH} ==="
+  HF_UP_PY="${HF_UPLOAD_PYTHON:-python3}"
+  HF_UP_ARGS=(
+    --repo "$HF_UPLOAD_REPO"
+    --branch "$HF_UPLOAD_BRANCH"
+    --path "$MODEL_PATH"
+    --eval-summary "${OUTPUT_DIR}/summary.json"
+  )
+  [[ "${HF_PROMOTE_MAIN:-0}" == "1" ]] && HF_UP_ARGS+=(--promote-main)
+  if ! HF_XET_HIGH_PERFORMANCE=1 env -u HF_HUB_OFFLINE "$HF_UP_PY" "${REPO_ROOT}/scripts/upload_hf_ablation.py" "${HF_UP_ARGS[@]}"; then
+    echo "WARNING: Optional Hugging Face archive upload failed; evaluation summary is still saved at ${OUTPUT_DIR}/summary.json" >&2
+  fi
+fi
