@@ -92,5 +92,16 @@ Full machine-readable snapshot: [`results/small-model-ablations.json`](../result
 ## 5. Practical Recommendations for Upcoming 0.4B Data Ablations
 
 1. **Lower the Faroese share to avoid extreme multi-epoch memorization:** At 30BT total tokens, **1%–2% Faroese** (`300M–600M` FO tokens ≈ **1–3 epochs** on HPLT4 or `OpenEuroLLM-faroese`) avoids 15–20× repetition while preserving strong signal on the 5-task proxy average, FLORES chrF, and FLORES BPB.
-2. **Use `5-task small-model proxy avg` + `FLORES BPB` as primary selection criteria:** Both are free of HPLT3↔HPLT4 web holdout overlap and show large, clean separation even at 0.4B / 30BT (`+25.0` pts on the 5-task average, `-2.235` BPB on FLORES).
-3. **Keep small-model ablation results separate from the 9B CPT leaderboard:** Log new 0.4B/1B runs in `results/small-model-ablations.json` and Section 4 above rather than `results/runs/*.json` so the main 9B overview heatmap stays focused on production-scale models.
+2. **Decontaminate Faroese training splits against `hplt4-fo-lm-v1` (or ignore `HPLT4 BPB`):** Neither raw HPLT 3/4 nor `V4ldeLund/OpenEuroLLM-faroese` removes our frozen 3,103-doc `hplt4-fo-lm-v1` holdout upstream (we filtered it locally for the 9B CPT runs). Before packing Faroese training data, run [`scripts/decontaminate_holdout.py`](../scripts/decontaminate_holdout.py) (exact ID + canonical URL + raw/normalized SHA-256 + 100%-recall token-set Jaccard ≥ 0.80 + FLORES sentence substrings):
+   ```bash
+   python scripts/reconstruct_bpb_holdouts.py --dataset all --output-dir data/bpb-holdouts
+   python scripts/decontaminate_holdout.py \
+     --input /path/to/faroese_train_shards/ \
+     --output /path/to/faroese_train_clean/ \
+     --hplt4-holdout data/bpb-holdouts/hplt4-fo-lm-v1/documents.jsonl \
+     --flores-holdout data/bpb-holdouts/flores-fo-lm-v1/documents.jsonl \
+     --report /path/to/decontam-report.json
+   ```
+   *(Pass `--dry-run` to audit leakage first, or `--extra-holdout /path/to/fineweb2_test.parquet` to filter additional holdouts in the same pass. If training directly on raw uncleaned corpora for fast screening, omit `RECONSTRUCT_HPLT4=1` and compare on `5-task small-model proxy avg` + `FLORES BPB` + `FLORES chrF`.)*
+3. **Use `5-task small-model proxy avg` + `FLORES BPB` as primary selection criteria:** Both are free of HPLT3↔HPLT4 web holdout overlap and show large, clean separation even at 0.4B / 30BT (`+25.0` pts on the 5-task average, `-2.235` BPB on FLORES).
+4. **Keep small-model ablation results separate from the 9B CPT leaderboard:** Log new 0.4B/1B runs in `results/small-model-ablations.json` and Section 4 above rather than `results/runs/*.json` so the main 9B overview heatmap stays focused on production-scale models.

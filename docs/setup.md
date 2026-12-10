@@ -44,6 +44,21 @@ python scripts/reconstruct_bpb_holdouts.py \
 
 *(You can skip this manual step if you pass `RECONSTRUCT_HPLT4=1` or `HPLT4_SHARDS_DIR=/path/to/fao_Latn` directly to `scripts/run_pretraining_eval.sh`; FLORES BPB always loads directly from `configs/bpb-holdouts/flores-fo-lm-v1-index.json`.)*
 
+### Decontaminating training corpora against the frozen holdouts
+
+Because `hplt4-fo-lm-v1` is not removed upstream in public web crawls (HPLT 3/4, `V4ldeLund/OpenEuroLLM-faroese`, FineWeb2), use [`scripts/decontaminate_holdout.py`](../scripts/decontaminate_holdout.py) to strip matching documents (exact ID, canonical URL, raw/normalized SHA-256, exact token-set Jaccard ≥ 0.80, and FLORES sentence substrings) from `.jsonl`, `.jsonl.gz`, `.jsonl.zst`, or `.parquet` training shards before packing:
+
+```bash
+python scripts/decontaminate_holdout.py \
+  --input /path/to/faroese_train_shards/ \
+  --output /path/to/faroese_train_clean/ \
+  --hplt4-holdout data/bpb-holdouts/hplt4-fo-lm-v1/documents.jsonl \
+  --flores-holdout data/bpb-holdouts/flores-fo-lm-v1/documents.jsonl \
+  --report decontam-report.json
+```
+
+*(Add `--dry-run` to audit without writing, or `--extra-holdout <file>` for extra reserved splits such as FineWeb2 `test`.)*
+
 ---
 
 ## 3. Run the Unified Base/CPT Evaluation Suite
