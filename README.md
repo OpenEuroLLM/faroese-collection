@@ -6,8 +6,8 @@ Working notes, reproducible evaluation suites, experiment logs, and standardized
 
 ## Current Highlights
 
-- **Best Base / CPT Model (`base-cpt-suite-v3`):** **`Prelude 9B CPT · OpenEuroLLM-faroese · 3 epochs`** (`LR 1e-5`, 30% FO / 70% FLAG) — **72.88** 8-task Avg, **100.0%** MultiBLiMP, **53.8** FLORES EN→FO, **49.6 / 52.3** BOUQuET sent / para, **81.0% / 78.0%** GSM-Symbolic `v2`, **1.271** FLORES BPB, and **0.617** HPLT4 BPB ([overview chart](figures/faroese-cpt-overview.png) · [dataset comparison chart](figures/cpt-dataset-comparison.png)).
-- **Best Post-Trained Model (`sft-suite-v0`):** **`Prelude 9B SFT (99.5% EN / 0.5% FO)`** surpasses tested non-thinking open baselines including `Qwen3.5-9B` and `Gemma 4 12B` ([SFT overview](figures/faroese-sft-overview.png) · [mix curve](figures/faroese-sft-en-fo-mix-curve.png)).
+- **Best Base / CPT Model (`base-cpt-suite-v3`):** **`Prelude 9B CPT · OpenEuroLLM-faroese · 3 epochs`** (`LR 1e-5`, 30% FO / 70% FLAG) — **72.88** 8-task Avg, **100.0%** MultiBLiMP, **53.8** FLORES EN→FO, **49.6 / 52.3** BOUQuET sent / para, **81.0% / 78.0%** GSM-Symbolic `v2`, **1.271** FLORES BPB, and **0.617** HPLT4 BPB ([overview chart](figures/faroese-cpt-overview.png) · [dataset comparison chart](figures/cpt-dataset-comparison.png) · [**HF weights (`openeurollm/prelude-fo-base`)**](https://huggingface.co/openeurollm/prelude-fo-base)).
+- **Best Post-Trained Model (`sft-suite-v0`):** **`Prelude 9B SFT (99.5% EN / 0.5% FO)`** surpasses tested non-thinking open baselines including `Qwen3.5-9B` and `Gemma 4 12B` ([SFT overview](figures/faroese-sft-overview.png) · [mix curve](figures/faroese-sft-en-fo-mix-curve.png) · [**HF weights (`openeurollm/prelude-fo-sft`)**](https://huggingface.co/openeurollm/prelude-fo-sft)).
 - **Small-Model Data Ablations (0.4B / 30BT):** Standardized fast **5-task proxy average** + FLORES chrF / BPB runner ([`docs/small-model-ablations.md`](docs/small-model-ablations.md)).
 
 ---
