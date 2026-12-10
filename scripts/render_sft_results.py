@@ -132,9 +132,12 @@ def render_overview(data: dict, out_path: Path) -> None:
     n_cols = len(COLS)
 
     col_bounds: dict[str, tuple[float, float, bool]] = {}
-    for key, _, _, lib, _ in COLS:
+    col_best_text: dict[str, str] = {}
+    for key, _, _, lib, fmt_spec in COLS:
         vals = [v for r in rows if (v := get_val(r, key)) is not None]
         lo, hi = min(vals), max(vals)
+        best_val = lo if lib else hi
+        col_best_text[key] = format(best_val, f".{fmt_spec}")
         if hi == lo:
             hi = lo + 1.0
         col_bounds[key] = (lo, hi, lib)
@@ -209,13 +212,6 @@ def render_overview(data: dict, out_path: Path) -> None:
 
     ax.plot([0.08, total_w - 0.1], [n_rows * row_h - 0.01, n_rows * row_h - 0.01], color="#cfd8e3", lw=1.0)
 
-    highlights = {
-        "Prelude SFT · 99.75% EN / 0.25% FO",
-        "Prelude SFT · 99.5% EN / 0.5% FO",
-        "Qwen3.5-9B · 32K thinking",
-        "Gemma 4 12B IT · 32K thinking",
-    }
-
     for i, (kind, payload) in enumerate(display_items):
         y_bot = (n_rows - 1 - i) * row_h
         y_mid = y_bot + row_h / 2
@@ -227,12 +223,12 @@ def render_overview(data: dict, out_path: Path) -> None:
 
         row = payload
         label = row["label"]
-        is_hl = label in highlights
-        ax.text(0.18, y_mid, label, fontsize=8.2, fontweight="bold" if is_hl else "normal", color="#14202b", va="center", ha="left")
+        ax.text(0.18, y_mid, label, fontsize=8.2, fontweight="normal", color="#14202b", va="center", ha="left")
 
         for j, (key, _, _, lib, fmt_spec) in enumerate(COLS):
             val = get_val(row, key)
             x0 = col_x[j]
+            is_best = False
             if val is None:
                 bg, fg, text = "#f7f8fa", "#8b98a5", "—"
             else:
@@ -244,6 +240,7 @@ def render_overview(data: dict, out_path: Path) -> None:
                 bg = (avg_cmap if j == 0 else cmap)(norm)
                 fg = "#111b24"
                 text = format(val, f".{fmt_spec}")
+                is_best = text == col_best_text[key]
 
             ax.add_patch(plt.Rectangle((x0 + 0.025, y_bot + 0.028), col_w - 0.05, row_h - 0.056, facecolor=bg, edgecolor="#ffffff", linewidth=0.65))
             ax.text(
@@ -251,7 +248,7 @@ def render_overview(data: dict, out_path: Path) -> None:
                 y_mid,
                 text,
                 fontsize=8.1 if j == 0 else 7.8,
-                fontweight="bold" if (j == 0 and val is not None) or is_hl else "normal",
+                fontweight="bold" if is_best else "normal",
                 color=fg,
                 va="center",
                 ha="center",
