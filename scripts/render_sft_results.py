@@ -208,7 +208,12 @@ def render_overview(data: dict, out_path: Path) -> None:
 
     ax.plot([0.08, total_w - 0.1], [n_rows * row_h - 0.01, n_rows * row_h - 0.01], color="#cfd8e3", lw=1.0)
 
-    highlights = {"Prelude SFT · 99.5% EN / 0.5% FO", "Prelude SFT · 98.75% EN / 1.25% FO", "Qwen3.5-9B · 32K thinking", "Gemma 4 12B IT · 32K thinking"}
+    highlights = {
+        "Prelude SFT · 99.75% EN / 0.25% FO",
+        "Prelude SFT · 99.5% EN / 0.5% FO",
+        "Qwen3.5-9B · 32K thinking",
+        "Gemma 4 12B IT · 32K thinking",
+    }
 
     for i, (kind, payload) in enumerate(display_items):
         y_bot = (n_rows - 1 - i) * row_h
@@ -285,6 +290,7 @@ def render_mix_tradeoff(data: dict, out_path: Path) -> None:
         ("97.5%", "Prelude SFT · 97.5% EN / 2.5% FO"),
         ("98.75%", "Prelude SFT · 98.75% EN / 1.25% FO"),
         ("99.5%", "Prelude SFT · 99.5% EN / 0.5% FO"),
+        ("99.75%", "Prelude SFT · 99.75% EN / 0.25% FO"),
         ("100%", "Prelude SFT · 100% EN control"),
     ]
     x = np.arange(len(mix_specs))
@@ -307,9 +313,12 @@ def render_mix_tradeoff(data: dict, out_path: Path) -> None:
     ax1.legend(frameon=False, fontsize=7.6, loc="lower right")
 
     # Panel B: Generative Faroese (Translation & Math)
-    ax2.plot(x, [get_val(r, "flores") for r in mix_rows], "o-", lw=2.2, color="#1f6aa5", label="FLORES-200 EN→FO (chrF)")
-    ax2.plot(x, [get_val(r, "bq_para") for r in mix_rows], "s-", lw=2.2, color="#1e7d53", label="BOUQuET para (chrF++)")
-    ax2.plot(x, [get_val(r, "gsm_synth") for r in mix_rows], "^-", lw=2.2, color="#7a4ba8", label="GSM-Symbolic synth (EM)")
+    def _series(key: str) -> np.ndarray:
+        return np.array([np.nan if (v := get_val(r, key)) is None else float(v) for r in mix_rows], dtype=float)
+
+    ax2.plot(x, _series("flores"), "o-", lw=2.2, color="#1f6aa5", label="FLORES-200 EN→FO (chrF)")
+    ax2.plot(x, _series("bq_para"), "s-", lw=2.2, color="#1e7d53", label="BOUQuET para (chrF++)")
+    ax2.plot(x, _series("gsm_synth"), "^-", lw=2.2, color="#7a4ba8", label="GSM-Symbolic synth (EM)")
     ax2.axhline(get_val(q_nt, "flores"), ls="--", lw=1.1, color="#1f6aa5", alpha=0.5, label="Qwen3.5-9B FLORES (40.4)")
     ax2.axhline(get_val(g_nt, "bq_para"), ls=":", lw=1.2, color="#1e7d53", alpha=0.6, label="Gemma 4 IT BOUQuET para (36.3)")
     ax2.set_title("B. Generative Faroese Translation & Math (↑)", fontsize=10.2, fontweight="bold", color="#14202b", pad=8)

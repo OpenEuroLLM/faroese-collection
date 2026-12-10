@@ -1,6 +1,6 @@
 {
   "suite_id": "sft-suite-v0+gen",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "euroeval_branch": "faroese/sft-scorer-fixes",
   "euroeval_commit": "ecb90d5f4",
   "generative_protocol": "sft-gen-chat-0shot-v1",
@@ -627,6 +627,47 @@
         "gsm_fo": 99.15,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      }
+    },
+    {
+      "label": "Prelude SFT \u00b7 99.75% EN / 0.25% FO",
+      "group": "prelude_sft",
+      "model_id": "prelude-sft-mix-en99p75-fo0p25-lr1e5",
+      "mode": "non_thinking_greedy",
+      "euroeval": {
+        "multi-bfcl-fo": {
+          "test_tool_calling_accuracy": 68.48
+        },
+        "ragtruth-fo": {
+          "test_hallucination_rate": 2.03
+        },
+        "foqa": {
+          "test_f1": 80.7,
+          "test_em": 64.14
+        },
+        "fone": {
+          "test_micro_f1_no_misc": 35.25,
+          "test_micro_f1": 22.19
+        },
+        "multi-ifeval-fo": {
+          "test_instruction_accuracy": 66.96,
+          "test_prompt_strict_accuracy": 57.04,
+          "test_instruction_loose_accuracy": 69.14,
+          "test_prompt_loose_accuracy": 59.14
+        }
+      },
+      "gen": {},
+      "bpb": {
+        "flores": 1.3267,
+        "hplt4": 0.6939,
+        "withheld": false
+      },
+      "lid": {
+        "ife_fo": 90.15,
+        "ife_en": 3.35,
+        "ife_nordic": 0.84,
+        "rag_fo": 97.27,
+        "rag_en": 2.73
       }
     },
     {
