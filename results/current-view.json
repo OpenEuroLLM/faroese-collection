@@ -288,6 +288,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-base",
+        "revision": "bc971693b7c3a0928d88aaac758aa56f9ff20b72",
+        "url": "https://huggingface.co/openeurollm/prelude-base/tree/bc971693b7c3a0928d88aaac758aa56f9ff20b72"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -426,6 +431,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e5-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-1ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -566,6 +576,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e5-2ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-2ep"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -704,6 +719,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e5-3ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-3ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -844,6 +864,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr3e5-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-1ep"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -982,6 +1007,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr3e5-2ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-2ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -1122,6 +1152,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr3e5-3ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-3ep"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -1260,6 +1295,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e4-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-1ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -1400,6 +1440,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e4-2ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-2ep"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -1538,6 +1583,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr1e4-3ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-3ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -1678,6 +1728,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-lr3e4-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e4-1ep"
+      },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
     {
@@ -1816,6 +1871,11 @@
             }
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-precontext-lr1e4-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-precontext-lr1e4-1ep"
       },
       "source_file": "results/base-cpt-scores-v3-20261208.json"
     },
@@ -2002,6 +2062,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "hplt4-mix45-lr1e5-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-mix45-lr1e5-1ep"
+      },
       "source_file": "results/runs/prelude-hplt4-mix45-1ep-lr-1e-5.json"
     },
     {
@@ -2186,6 +2251,11 @@
             "token_perplexity": 4.3805
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "openeurollm-faroese-lr1e5-1ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-1ep"
       },
       "source_file": "results/runs/prelude-openeurollm-1ep-lr-1e-5.json"
     },
@@ -2372,6 +2442,11 @@
           }
         }
       },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "openeurollm-faroese-lr1e5-3ep",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-3ep"
+      },
       "source_file": "results/runs/prelude-openeurollm-3ep-lr-1e-5.json"
     },
     {
@@ -2556,6 +2631,11 @@
             "token_perplexity": 4.8673
           }
         }
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-base",
+        "revision": "openeurollm-faroese-lr1e5-matched",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-matched"
       },
       "source_file": "results/runs/prelude-openeurollm-matched-lr-1e-5.json"
     },

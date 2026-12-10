@@ -7,7 +7,7 @@
   "glotlid_model": "cis-lmu/glotlid@e9592e0",
   "rows": [
     {
-      "label": "Prelude SFT \u00b7 50% EN / 50% FO",
+      "label": "Prelude SFT · 50% EN / 50% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en50-fo50-lr1e5",
       "mode": "non_thinking_greedy",
@@ -93,10 +93,15 @@
         "gsm_fo": 99.85,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en50-fo50-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en50-fo50-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 75% EN / 25% FO",
+      "label": "Prelude SFT · 75% EN / 25% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en75-fo25-lr1e5",
       "mode": "non_thinking_greedy",
@@ -182,10 +187,15 @@
         "gsm_fo": 99.4,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en75-fo25-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en75-fo25-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 90% EN / 10% FO",
+      "label": "Prelude SFT · 90% EN / 10% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en90-fo10-lr1e5",
       "mode": "non_thinking_greedy",
@@ -271,10 +281,15 @@
         "gsm_fo": 100.0,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en90-fo10-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en90-fo10-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 95% EN / 5% FO",
+      "label": "Prelude SFT · 95% EN / 5% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en95-fo05-lr1e5",
       "mode": "non_thinking_greedy",
@@ -360,10 +375,15 @@
         "gsm_fo": 99.9,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en95-fo05-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en95-fo05-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 97.5% EN / 2.5% FO",
+      "label": "Prelude SFT · 97.5% EN / 2.5% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en97p5-fo2p5-lr1e5",
       "mode": "non_thinking_greedy",
@@ -449,10 +469,15 @@
         "gsm_fo": 99.85,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en97p5-fo2p5-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en97p5-fo2p5-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 98.75% EN / 1.25% FO",
+      "label": "Prelude SFT · 98.75% EN / 1.25% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en98p75-fo1p25-lr1e5",
       "mode": "non_thinking_greedy",
@@ -538,10 +563,15 @@
         "gsm_fo": 99.45,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en98p75-fo1p25-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en98p75-fo1p25-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 99.5% EN / 0.5% FO",
+      "label": "Prelude SFT · 99.5% EN / 0.5% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en99p5-fo0p5-lr1e5",
       "mode": "non_thinking_greedy",
@@ -627,10 +657,15 @@
         "gsm_fo": 99.15,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en99p5-fo0p5-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en99p5-fo0p5-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 99.75% EN / 0.25% FO",
+      "label": "Prelude SFT · 99.75% EN / 0.25% FO",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en99p75-fo0p25-lr1e5",
       "mode": "non_thinking_greedy",
@@ -668,10 +703,15 @@
         "ife_nordic": 0.84,
         "rag_fo": 97.27,
         "rag_en": 2.73
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en99p75-fo0p25-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en99p75-fo0p25-lr1e5"
       }
     },
     {
-      "label": "Prelude SFT \u00b7 100% EN control",
+      "label": "Prelude SFT · 100% EN control",
       "group": "prelude_sft",
       "model_id": "prelude-sft-mix-en100-ctrl-lr1e5",
       "mode": "non_thinking_greedy",
@@ -757,10 +797,15 @@
         "gsm_fo": 99.3,
         "gsm_en": 0.0,
         "bq_para_fo": 100.0
+      },
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en100-ctrl-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en100-ctrl-lr1e5"
       }
     },
     {
-      "label": "Qwen3.5-9B \u00b7 32K thinking",
+      "label": "Qwen3.5-9B · 32K thinking",
       "group": "thinking",
       "model_id": "Qwen/Qwen3.5-9B",
       "mode": "thinking_32k_recommended",
@@ -862,7 +907,7 @@
       }
     },
     {
-      "label": "Gemma 4 12B IT \u00b7 32K thinking",
+      "label": "Gemma 4 12B IT · 32K thinking",
       "group": "thinking",
       "model_id": "google/gemma-4-12b-it",
       "mode": "thinking_32k_recommended",
@@ -964,7 +1009,7 @@
       }
     },
     {
-      "label": "Qwen3.5-9B \u00b7 no-think (greedy)",
+      "label": "Qwen3.5-9B · no-think (greedy)",
       "group": "non_thinking",
       "model_id": "Qwen/Qwen3.5-9B",
       "mode": "non_thinking_greedy",
@@ -1061,7 +1106,7 @@
       }
     },
     {
-      "label": "Gemma 4 12B IT \u00b7 no-think (greedy)",
+      "label": "Gemma 4 12B IT · no-think (greedy)",
       "group": "non_thinking",
       "model_id": "google/gemma-4-12b-it",
       "mode": "non_thinking_greedy",
@@ -1352,7 +1397,7 @@
       }
     },
     {
-      "label": "DeepSeek V4.1 Flash 1017 \u00b7 no-think\u2020",
+      "label": "DeepSeek V4.1 Flash 1017 · no-think†",
       "group": "synthesis",
       "model_id": "deepseek-v41-flash-1017",
       "mode": "non_thinking_chat_tp8",
@@ -1387,7 +1432,7 @@
       "lid": {}
     },
     {
-      "label": "NLLB EN\u2192FO adapted \u00b7 1.3B",
+      "label": "NLLB EN→FO adapted · 1.3B",
       "group": "specialist",
       "model_id": "barbaroo/nllb_200_1.3B_en_fo",
       "mode": "specialist_native",
@@ -1411,7 +1456,7 @@
       "lid": {}
     },
     {
-      "label": "GPT-SW3 Faroese translation \u00b7 6.7B",
+      "label": "GPT-SW3 Faroese translation · 6.7B",
       "group": "specialist",
       "model_id": "barbaroo/gptsw3-6.7B-translation-en-fo",
       "mode": "specialist_native",
@@ -1435,7 +1480,7 @@
       "lid": {}
     },
     {
-      "label": "Tower-Plus \u00b7 9B",
+      "label": "Tower-Plus · 9B",
       "group": "specialist",
       "model_id": "Unbabel/Tower-Plus-9B",
       "mode": "specialist_native",

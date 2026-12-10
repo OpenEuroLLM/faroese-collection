@@ -180,5 +180,10 @@
         "token_perplexity": 4.7175
       }
     }
+  },
+  "hf_checkpoint": {
+    "repo": "openeurollm/prelude-fo-base",
+    "revision": "hplt4-mix45-lr1e5-1ep",
+    "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-mix45-lr1e5-1ep"
   }
 }

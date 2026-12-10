@@ -91,7 +91,28 @@ While [`docs/results.md`](results.md) and [`figures/faroese-cpt-overview.png`](.
 | Prelude CPT · OpenEuroLLM-faroese · 3 epochs | `results/runs/prelude-openeurollm-3ep-lr-1e-5.json` | `experiments/prelude-9b-openeurollm-faroese-v1.yaml` | 72.88 | 16 tasks |
 | Prelude CPT · OpenEuroLLM-faroese · matched | `results/runs/prelude-openeurollm-matched-lr-1e-5.json` | `experiments/prelude-9b-openeurollm-faroese-v1.yaml` | 71.76 | 16 tasks |
 
-## 6. Tracked Experiment Cards (`experiments/*.yaml`)
+## 6. Archived Hugging Face Checkpoints
+
+| Model | Repository | Branch / Revision |
+|---|---|---|
+| Prelude base · 9B | [`openeurollm/prelude-base`](https://huggingface.co/openeurollm/prelude-base) | [`bc971693b7c3a0928d88aaac758aa56f9ff20b72`](https://huggingface.co/openeurollm/prelude-base/tree/bc971693b7c3a0928d88aaac758aa56f9ff20b72) |
+| Prelude CPT · LR 1e-5 · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e5-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-1ep) |
+| Prelude CPT · LR 1e-5 · 2 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e5-2ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-2ep) |
+| Prelude CPT · LR 1e-5 · 3 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e5-3ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-3ep) |
+| Prelude CPT · LR 3e-5 · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr3e5-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-1ep) |
+| Prelude CPT · LR 3e-5 · 2 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr3e5-2ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-2ep) |
+| Prelude CPT · LR 3e-5 · 3 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr3e5-3ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e5-3ep) |
+| Prelude CPT · LR 1e-4 · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e4-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-1ep) |
+| Prelude CPT · LR 1e-4 · 2 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e4-2ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-2ep) |
+| Prelude CPT · LR 1e-4 · 3 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr1e4-3ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e4-3ep) |
+| Prelude CPT · LR 3e-4 · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-lr3e4-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr3e4-1ep) |
+| Prelude CPT · LR 1e-4 · pre-context parent | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-precontext-lr1e4-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-precontext-lr1e4-1ep) |
+| Prelude CPT · HPLT4 · 45% FO · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`hplt4-mix45-lr1e5-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-mix45-lr1e5-1ep) |
+| Prelude CPT · OpenEuroLLM-faroese · 1 epoch | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`openeurollm-faroese-lr1e5-1ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-1ep) |
+| Prelude CPT · OpenEuroLLM-faroese · 3 epochs | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`openeurollm-faroese-lr1e5-3ep`](https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-3ep) |
+| Prelude CPT · OpenEuroLLM-faroese · matched | [`openeurollm/prelude-fo-base`](https://huggingface.co/openeurollm/prelude-fo-base) | [`openeurollm-faroese-lr1e5-matched`](https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-matched) |
+
+## 7. Tracked Experiment Cards (`experiments/*.yaml`)
 
 | Card | Status | Base Model | Eval Suite | Purpose |
 |---|---|---|---|---|

@@ -135,6 +135,8 @@ def main() -> None:
     p.add_argument("--model-id", default=None)
     p.add_argument("--label", default=None)
     p.add_argument("--experiment", type=Path, default=None)
+    p.add_argument("--hf-repo", default=None, help="Optional HF repo ID (e.g. openeurollm/prelude-fo-base)")
+    p.add_argument("--hf-revision", default=None, help="Optional HF branch/revision name")
     args = p.parse_args()
 
     suite = json.loads(args.suite.read_text())
@@ -179,6 +181,12 @@ def main() -> None:
         avg_key: avg_val,
         "scores": scores,
     }
+    if args.hf_repo and args.hf_revision:
+        row["hf_checkpoint"] = {
+            "repo": args.hf_repo,
+            "revision": args.hf_revision,
+            "url": f"https://huggingface.co/{args.hf_repo}/tree/{args.hf_revision}",
+        }
 
     summary_path = root / "summary.json"
     summary_path.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n")

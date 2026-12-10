@@ -4,7 +4,7 @@
   "euroeval_branch": "faroese/sft-scorer-fixes",
   "euroeval_commit": "ecb90d5f4",
   "parent_checkpoint": {
-    "label": "Prelude CPT \u00b7 LR 1e-5 \u00b7 3 epochs (step 7441)",
+    "label": "Prelude CPT · LR 1e-5 · 3 epochs (step 7441)",
     "model_id": "local/prelude-cpt-hplt4-30-flag-70-lr-1e-5-3epochs-step7441",
     "base_regression": {
       "multiblimp": 97.41,
@@ -13,10 +13,15 @@
       "sib200": 87.75,
       "flores_bpb": 1.2932,
       "hplt4_bpb": 0.6553
+    },
+    "hf_checkpoint": {
+      "repo": "openeurollm/prelude-fo-base",
+      "revision": "hplt4-lr1e5-3ep",
+      "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/hplt4-lr1e5-3ep"
     }
   },
   "prelude_base_anchor": {
-    "label": "Prelude base \u00b7 9B",
+    "label": "Prelude base · 9B",
     "model_id": "openeurollm/prelude-base",
     "base_regression": {
       "multiblimp": 81.47,
@@ -25,6 +30,11 @@
       "sib200": 86.27,
       "flores_bpb": 2.5328,
       "hplt4_bpb": 1.6062
+    },
+    "hf_checkpoint": {
+      "repo": "openeurollm/prelude-base",
+      "revision": "bc971693b7c3a0928d88aaac758aa56f9ff20b72",
+      "url": "https://huggingface.co/openeurollm/prelude-base/tree/bc971693b7c3a0928d88aaac758aa56f9ff20b72"
     }
   },
   "mono_grid": [
@@ -107,7 +117,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 78,
-      "final_val_loss": 1.551
+      "final_val_loss": 1.551,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep2-gbs8-lin",
@@ -188,7 +203,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 52,
-      "final_val_loss": 1.434
+      "final_val_loss": 1.434,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep2-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep2-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep1-gbs8-lin",
@@ -269,7 +289,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 26,
-      "final_val_loss": 1.487
+      "final_val_loss": 1.487,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep1-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep1-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep5-gbs8-lin",
@@ -350,7 +375,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 130,
-      "final_val_loss": 1.911
+      "final_val_loss": 1.911,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep5-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep5-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr3e6-ep3-gbs8-lin",
@@ -431,7 +461,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 78,
-      "final_val_loss": 1.493
+      "final_val_loss": 1.493,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr3e6-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr3e6-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr3e5-ep1-gbs8-lin",
@@ -512,7 +547,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 26,
-      "final_val_loss": 1.48
+      "final_val_loss": 1.48,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr3e5-ep1-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr3e5-ep1-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr3e5-ep2-gbs8-lin",
@@ -593,7 +633,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 52,
-      "final_val_loss": 1.456
+      "final_val_loss": 1.456,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr3e5-ep2-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr3e5-ep2-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr3e5-ep3-gbs8-lin",
@@ -674,7 +719,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 78,
-      "final_val_loss": 1.828
+      "final_val_loss": 1.828,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr3e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr3e5-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr1e4-ep3-gbs8-lin",
@@ -755,7 +805,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 78,
-      "final_val_loss": 2.168
+      "final_val_loss": 2.168,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e4-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e4-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep3-gbs16-lin",
@@ -836,7 +891,12 @@
       "global_batch_size": 16,
       "lr_decay_style": "linear",
       "train_iters": 39,
-      "final_val_loss": 1.531
+      "final_val_loss": 1.531,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep3-gbs16-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep3-gbs16-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep3-gbs32-lin",
@@ -917,7 +977,12 @@
       "global_batch_size": 32,
       "lr_decay_style": "linear",
       "train_iters": 20,
-      "final_val_loss": 1.508
+      "final_val_loss": 1.508,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep3-gbs32-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep3-gbs32-lin"
+      }
     },
     {
       "label": "fo-std-lr1e5-ep3-gbs8-const",
@@ -998,7 +1063,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "constant",
       "train_iters": 78,
-      "final_val_loss": 1.711
+      "final_val_loss": 1.711,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr1e5-ep3-gbs8-const",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr1e5-ep3-gbs8-const"
+      }
     },
     {
       "label": "fo-std-lr3e5-ep3-gbs8-const",
@@ -1079,7 +1149,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "constant",
       "train_iters": 78,
-      "final_val_loss": 2.068
+      "final_val_loss": 2.068,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-std-lr3e5-ep3-gbs8-const",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-std-lr3e5-ep3-gbs8-const"
+      }
     },
     {
       "label": "fo-human-lr1e5-ep3-gbs8-lin",
@@ -1160,7 +1235,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 5,
-      "final_val_loss": 1.416
+      "final_val_loss": 1.416,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-human-lr1e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-human-lr1e5-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-human-lr3e5-ep3-gbs8-lin",
@@ -1241,7 +1321,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 5,
-      "final_val_loss": 1.485
+      "final_val_loss": 1.485,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-human-lr3e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-human-lr3e5-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-ext-lr1e5-ep3-gbs8-lin",
@@ -1322,7 +1407,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 175,
-      "final_val_loss": 1.334
+      "final_val_loss": 1.334,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-ext-lr1e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-ext-lr1e5-ep3-gbs8-lin"
+      }
     },
     {
       "label": "fo-ext-lr3e5-ep3-gbs8-lin",
@@ -1403,7 +1493,12 @@
       "global_batch_size": 8,
       "lr_decay_style": "linear",
       "train_iters": 175,
-      "final_val_loss": 1.529
+      "final_val_loss": 1.529,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "fo-ext-lr3e5-ep3-gbs8-lin",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/fo-ext-lr3e5-ep3-gbs8-lin"
+      }
     }
   ],
   "en_fo_mix": [
@@ -1482,7 +1577,12 @@
       "arm": "mix-en50-fo50-lr1e5",
       "target_mix": "50% EN / 50% FO (1.9k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en50-fo50-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en50-fo50-lr1e5"
+      }
     },
     {
       "label": "mix-en75-fo25-lr1e5",
@@ -1559,7 +1659,12 @@
       "arm": "mix-en75-fo25-lr1e5",
       "target_mix": "75% EN / 25% FO (5.7k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en75-fo25-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en75-fo25-lr1e5"
+      }
     },
     {
       "label": "mix-en90-fo10-lr1e5",
@@ -1636,7 +1741,12 @@
       "arm": "mix-en90-fo10-lr1e5",
       "target_mix": "90% EN / 10% FO (17.1k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en90-fo10-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en90-fo10-lr1e5"
+      }
     },
     {
       "label": "mix-en95-fo05-lr1e5",
@@ -1713,7 +1823,12 @@
       "arm": "mix-en95-fo05-lr1e5",
       "target_mix": "95% EN / 5% FO (36.2k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en95-fo05-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en95-fo05-lr1e5"
+      }
     },
     {
       "label": "mix-en97p5-fo2p5-lr1e5",
@@ -1790,7 +1905,12 @@
       "arm": "mix-en97p5-fo2p5-lr1e5",
       "target_mix": "97.5% EN / 2.5% FO (74.4k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en97p5-fo2p5-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en97p5-fo2p5-lr1e5"
+      }
     },
     {
       "label": "mix-en98p75-fo1p25-lr1e5",
@@ -1867,7 +1987,12 @@
       "arm": "mix-en98p75-fo1p25-lr1e5",
       "target_mix": "98.75% EN / 1.25% FO (150.8k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en98p75-fo1p25-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en98p75-fo1p25-lr1e5"
+      }
     },
     {
       "label": "mix-en99p5-fo0p5-lr1e5",
@@ -1944,7 +2069,12 @@
       "arm": "mix-en99p5-fo0p5-lr1e5",
       "target_mix": "99.5% EN / 0.5% FO (380k EN)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en99p5-fo0p5-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en99p5-fo0p5-lr1e5"
+      }
     },
     {
       "label": "mix-en100-ctrl-lr1e5",
@@ -2021,7 +2151,12 @@
       "arm": "mix-en100-ctrl-lr1e5",
       "target_mix": "100% EN / 0% FO (17.1k EN ctrl)",
       "exported": true,
-      "v0_completed": true
+      "v0_completed": true,
+      "hf_checkpoint": {
+        "repo": "openeurollm/prelude-fo-sft",
+        "revision": "mix-en100-ctrl-lr1e5",
+        "url": "https://huggingface.co/openeurollm/prelude-fo-sft/tree/mix-en100-ctrl-lr1e5"
+      }
     }
   ]
 }

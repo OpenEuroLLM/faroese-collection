@@ -64,9 +64,11 @@ eval_suite:
   suite_id: base-cpt-suite-v3
 
 results:
+  hf_repo: openeurollm/prelude-fo-base
   snapshot_file: results/current-view.json
   arms:
     token_matched:
+      hf_branch: openeurollm-faroese-lr1e5-matched
       file: results/runs/prelude-openeurollm-matched-lr-1e-5.json
       top8_avg: 71.76
       flores_en_fo_chrf: 51.8
@@ -77,6 +79,7 @@ results:
       flores_bpb: 1.283
       hplt4_holdout_bpb: 0.727
     1_epoch:
+      hf_branch: openeurollm-faroese-lr1e5-1ep
       file: results/runs/prelude-openeurollm-1ep-lr-1e-5.json
       top8_avg: 72.78
       flores_en_fo_chrf: 53.0
@@ -87,6 +90,8 @@ results:
       flores_bpb: 1.272
       hplt4_holdout_bpb: 0.679
     3_epochs:
+      hf_branch: openeurollm-faroese-lr1e5-3ep
+      promoted_to_main: true
       file: results/runs/prelude-openeurollm-3ep-lr-1e-5.json
       top8_avg: 72.88
       flores_en_fo_chrf: 53.8

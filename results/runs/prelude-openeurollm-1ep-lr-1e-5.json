@@ -180,5 +180,10 @@
         "token_perplexity": 4.3805
       }
     }
+  },
+  "hf_checkpoint": {
+    "repo": "openeurollm/prelude-fo-base",
+    "revision": "openeurollm-faroese-lr1e5-1ep",
+    "url": "https://huggingface.co/openeurollm/prelude-fo-base/tree/openeurollm-faroese-lr1e5-1ep"
   }
 }

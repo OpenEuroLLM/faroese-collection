@@ -383,7 +383,9 @@ done
   --suite "$SUITE_CONFIG" \
   --model-id "$MODEL_ID" \
   --label "${RUN_LABEL:-$(basename "$OUTPUT_DIR")}" \
-  ${EXPERIMENT_CONFIG:+--experiment "$EXPERIMENT_CONFIG"}
+  ${EXPERIMENT_CONFIG:+--experiment "$EXPERIMENT_CONFIG"} \
+  ${HF_UPLOAD_REPO:+--hf-repo "$HF_UPLOAD_REPO"} \
+  ${HF_UPLOAD_BRANCH:+--hf-revision "$HF_UPLOAD_BRANCH"}
 
 if (( ${#FAILED_STAGES[@]} > 0 )); then
   echo "" >&2

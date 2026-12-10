@@ -512,11 +512,28 @@ def render_reference_markdown(
             sec_count = sum(1 for s in r["scores"].values() if s.get("secondary"))
             lines.append(f"| {r['label']} | `{r['source_file']}` | {exp} | {avg} | {sec_count} tasks |")
 
+    # Tracked Hugging Face checkpoint links
+    hf_rows = [r for r in rows if r.get("hf_checkpoint")]
+    if hf_rows:
+        lines.extend([
+            "",
+            "## 6. Archived Hugging Face Checkpoints",
+            "",
+            "| Model | Repository | Branch / Revision |",
+            "|---|---|---|",
+        ])
+        for r in hf_rows:
+            hf = r["hf_checkpoint"]
+            repo = hf["repo"]
+            rev = hf["revision"]
+            url = hf.get("url") or f"https://huggingface.co/{repo}/tree/{rev}"
+            lines.append(f"| {r['label']} | [`{repo}`](https://huggingface.co/{repo}) | [`{rev}`]({url}) |")
+
     # Tracked experiment YAML cards
     if cards:
         lines.extend([
             "",
-            "## 6. Tracked Experiment Cards (`experiments/*.yaml`)",
+            "## 7. Tracked Experiment Cards (`experiments/*.yaml`)",
             "",
             "| Card | Status | Base Model | Eval Suite | Purpose |",
             "|---|---|---|---|---|",

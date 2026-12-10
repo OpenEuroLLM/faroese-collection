@@ -67,6 +67,11 @@ eval_suite:
   suite_id: base-cpt-suite-v3
 
 results:
+  hf_repo: openeurollm/prelude-fo-base
+  hf_branches:
+    mix15_1ep: hplt4-mix15-lr1e5-1ep
+    mix30_1ep_control: hplt4-lr1e5-1ep
+    mix45_1ep: hplt4-mix45-lr1e5-1ep
   control_snapshot: results/base-cpt-scores-v3-20261208.json
   run_files:
     mix15_1ep: results/runs/prelude-hplt4-mix15-1ep-lr-1e-5.json

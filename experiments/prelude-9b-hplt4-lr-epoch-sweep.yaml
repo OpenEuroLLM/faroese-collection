@@ -39,6 +39,8 @@ eval_suite:
   suite_id: base-cpt-suite-v1
 
 results:
+  hf_repo: openeurollm/prelude-fo-base
+  hf_branch_pattern: "hplt4-lr{1e5,3e5,1e4}-{1,2,3}ep, hplt4-lr3e4-1ep"
   snapshot_file: results/base-cpt-scores-20261208.json
   highlights:
     prelude_base:       { top8_avg: 60.72, flores_en_fo: 32.2, bouquet_para: 30.3, gsm_orig: 66.0, gsm_synth: 53.5, flores_bpb: 2.533, hplt4_bpb: 1.606 }
