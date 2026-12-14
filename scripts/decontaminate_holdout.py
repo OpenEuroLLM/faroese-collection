@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
-"""Decontaminate Faroese training corpora against frozen evaluation holdouts.
+"""Decontaminate Faroese training corpora against frozen holdouts and evaluation benchmarks.
 
-Removes training documents that match the frozen shared-text BPB holdouts
-(`hplt4-fo-lm-v1` and/or `flores-fo-lm-v1`) or any user-supplied extra holdout
-files (e.g., `fineweb-2` `test` split) using four deterministic layers:
-
-  1. Exact record ID (`hplt_id` / `id` from `hplt4-fo-lm-v1-index.json`)
-  2. Exact raw UTF-8 `text_sha256` and NFC + whitespace-normalized `text_sha256`
-  3. Canonical page URL match (when URLs are available in the input and holdout)
-  4. Exact token-set Jaccard >= threshold (default 0.80) via a 100%-recall
-     rarest-token prefix inverted index (matches the Prelude CPT holdout policy
-     without needing external MinHash C extensions)
-  5. Optional normalized substring check against short holdout sentences such
-     as `flores-fo-lm-v1` (256 FLORES dev sentences, length >= 40 chars)
+Removes training documents that match:
+  A. Frozen shared-text BPB holdouts (`hplt4-fo-lm-v1`, `flores-fo-lm-v1`) and any
+     user-supplied `--extra-holdout` files using five deterministic layers:
+       1. Exact record ID (`hplt_id` / `id` from `hplt4-fo-lm-v1-index.json`)
+       2. Canonical page URL match (when URLs are available in the input and holdout)
+       3. Exact raw UTF-8 `text_sha256` and NFC + whitespace-normalized `text_sha256`
+       4. Exact token-set Jaccard >= threshold (default 0.80) via a 100%-recall
+          rarest-token prefix inverted index
+       5. Normalized substring check against short holdout sentences (`flores-fo-lm-v1`, >= 40 chars)
+  B. Full Faroese evaluation benchmark suite (when `--decontaminate-benchmarks`,
+     `--euroeval-cache-dir`, or `--extra-benchmark` is passed) using SHA-256 hashed
+     exact-field (>= 3 words) and N-word n-gram (default N = 8) matching over:
+       - Public HF benchmarks: MultiBLiMP-fo, Global PIQA (parallel & nonparallel),
+         SIB-200 (fao_Latn), GSM-Symbolic (fao), FoQA, FoBLiMP, FoBCoMP,
+         FineWeb2 (fao_Latn test), NordicDSL (test), FC3 (validation)
+       - Gated HF benchmarks (auto-loaded when HF_TOKEN is set): FLORES-200, BOUQuET
+       - Local EuroEval cache (`--euroeval-cache-dir`, covering FoSent, Semantic
+         Relations, Metaphors, FoNE, Multi-IFEval, Multi-BFCL, RAGTruth, Zebra)
+       - Any extra local eval files (`--extra-benchmark`: .arrow/.parquet/.jsonl/.json/.tsv/.csv)
 
 Supports `.jsonl`, `.jsonl.gz`, `.jsonl.zst`, and `.parquet` inputs and outputs
-(single file or whole directory of shards).
+(single file or whole directory of shards). Zero benchmark text is stored in git.
 
 Examples:
   # Audit a corpus against the HPLT4 index without downloading shards (exact ID + SHA-256)
@@ -23,19 +30,21 @@ Examples:
     --input /path/to/faroese_train.parquet \\
     --dry-run
 
-  # Full decontamination (exact + normalized + URL + Jaccard >= 0.8 + FLORES substrings)
+  # Full holdout + benchmark decontamination (recommended before pretraining / CPT)
   python scripts/reconstruct_bpb_holdouts.py --dataset all --output-dir data/bpb-holdouts
   python scripts/decontaminate_holdout.py \\
     --input /path/to/faroese_shards/ \\
     --output /path/to/faroese_shards_clean/ \\
     --hplt4-holdout data/bpb-holdouts/hplt4-fo-lm-v1/documents.jsonl \\
     --flores-holdout data/bpb-holdouts/flores-fo-lm-v1/documents.jsonl \\
+    --decontaminate-benchmarks \\
     --report /path/to/decontam-report.json
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import io
@@ -59,6 +68,177 @@ TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 TRACKING_QUERY_PREFIXES = ("utm_",)
 TRACKING_QUERY_KEYS = frozenset({"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "ref_src"})
 SUPPORTED_SUFFIXES = (".jsonl.zst", ".jsonl.gz", ".jsonl", ".parquet")
+BENCHMARK_FILE_SUFFIXES = (".arrow", ".parquet", ".jsonl.zst", ".jsonl.gz", ".jsonl", ".json", ".tsv", ".csv")
+
+# Pinned public & gated HF Faroese evaluation benchmarks loaded at runtime by --decontaminate-benchmarks.
+DEFAULT_HF_BENCHMARKS: tuple[dict[str, Any], ...] = (
+    {
+        "name": "multiblimp-fao",
+        "dataset": "jumelet/multiblimp",
+        "config": "fao",
+        "revision": "de923efa8d2483d6b13364ee68e65308e990a991",
+        "splits": ("train",),
+        "gated": False,
+    },
+    {
+        "name": "global-piqa-parallel-fao",
+        "dataset": "mrlbenchmarks/global-piqa-parallel",
+        "config": "fao_latn",
+        "revision": "30377478a7bff8ae4a93ddcc3e27ab19dd2a5da9",
+        "splits": ("test",),
+        "gated": False,
+    },
+    {
+        "name": "global-piqa-nonparallel-fao",
+        "dataset": "mrlbenchmarks/global-piqa-nonparallel",
+        "config": "fao_latn",
+        "revision": "7394a871c9257746234b2f189bc585734862aa18",
+        "splits": ("test",),
+        "gated": False,
+    },
+    {
+        "name": "sib200-fao",
+        "dataset": "Davlan/sib200",
+        "config": "fao_Latn",
+        "revision": "38977a667f6fc264d5c26ec57a01e16db040b358",
+        "splits": ("train", "validation", "test"),
+        "gated": False,
+    },
+    {
+        "name": "gsm-symbolic-fao",
+        "dataset": "danish-foundation-models/multilingual-gsm-symbolic",
+        "config": "fao",
+        "revision": "9c3ab0d6e47d66abf7f7b35ddc525d0252bfbbd2",
+        "splits": ("test_original", "test_synthetic"),
+        "gated": False,
+    },
+    {
+        "name": "foqa",
+        "dataset": "alexandrainst/foqa",
+        "config": None,
+        "revision": None,
+        "splits": None,
+        "gated": False,
+    },
+    {
+        "name": "foblimp",
+        "dataset": "jekunz/FoBLiMP",
+        "config": None,
+        "revision": None,
+        "splits": None,
+        "gated": False,
+    },
+    {
+        "name": "fobcomp",
+        "dataset": "jekunz/FoBCoMP",
+        "config": None,
+        "revision": None,
+        "splits": None,
+        "gated": False,
+    },
+    {
+        "name": "fineweb2-fao-test",
+        "dataset": "HuggingFaceFW/fineweb-2",
+        "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+        "hub_files": ("data/fao_Latn/test/000_00000.parquet",),
+        "gated": False,
+    },
+    {
+        "name": "nordic-langid-test",
+        "dataset": "strombergnlp/nordic_langid",
+        "revision": "e254179d18ab0165fdb6dbef91178266222bee2a",
+        "hub_files": ("nordic_dsl_50000test.csv",),
+        "gated": False,
+    },
+    {
+        "name": "fc3-val",
+        "dataset": "vesteinn/FC3",
+        "revision": "3b04f22b6b00133646c814aac26785a428acdaad",
+        "hub_files": ("validation.json",),
+        "gated": False,
+    },
+    {
+        "name": "flores200-fao",
+        "dataset": "facebook/flores",
+        "config": "eng_Latn-fao_Latn",
+        "revision": "71abf77d8b7beb5cfef59898d6b24d92ab7654fc",
+        "splits": ("dev", "devtest"),
+        "gated": True,
+    },
+    {
+        "name": "bouquet-en-fo",
+        "dataset": "facebook/bouquet",
+        "config": None,
+        "revision": "d94056ead369e36842c65bc44b14bd06f1e95e98",
+        "parquet_files": (
+            "benchmark_data/sentence_level/dev/eng_Latn-fao_Latn.parquet",
+            "benchmark_data/paragraph_level/dev/eng_Latn-fao_Latn.parquet",
+            "benchmark_data/sentence_level/test/eng_Latn-fao_Latn.parquet",
+            "benchmark_data/paragraph_level/test/eng_Latn-fao_Latn.parquet",
+        ),
+        "gated": True,
+    },
+)
+
+
+def benchmark_words(text: str) -> list[str]:
+    return TOKEN_RE.findall(unicodedata.normalize("NFC", text).casefold())
+
+
+def digest_bytes(text: str) -> bytes:
+    return hashlib.sha256(text.encode("utf-8")).digest()
+
+
+def benchmark_text_values(value: Any) -> Iterator[str]:
+    """Yield nested string fields and reconstruct tokenized sentences (e.g. FoNE/POS)."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            if key == "tokens" and isinstance(child, list) and all(isinstance(x, str) for x in child):
+                yield " ".join(child)
+            else:
+                yield from benchmark_text_values(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from benchmark_text_values(child)
+
+
+def iter_benchmark_file_records(path: Path) -> Iterator[dict[str, Any]]:
+    """Read local benchmark files (.arrow, .parquet, .jsonl[.gz|.zst], .json, .tsv, .csv)."""
+    name = path.name.lower()
+    if name.endswith(".arrow"):
+        from pyarrow import ipc
+
+        with path.open("rb") as stream:
+            for batch in ipc.open_stream(stream):
+                for row in batch.to_pylist():
+                    yield row
+    elif name.endswith(SUPPORTED_SUFFIXES):
+        yield from iter_records(path)
+    elif name.endswith(".tsv") or name.endswith(".csv"):
+        delim = "\t" if name.endswith(".tsv") else ","
+        with path.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter=delim):
+                yield row
+    elif name.endswith(".json"):
+        raw = path.read_text(encoding="utf-8")
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            for line in raw.splitlines():
+                line = line.strip()
+                if line:
+                    item = json.loads(line)
+                    yield item if isinstance(item, dict) else {"text": item}
+        else:
+            if isinstance(obj, list):
+                for item in obj:
+                    yield item if isinstance(item, dict) else {"text": item}
+            elif isinstance(obj, dict):
+                yield obj
+    else:
+        raise ValueError(f"Unsupported benchmark file format: {path}")
 
 
 def normalize_text(text: str) -> str:
@@ -223,11 +403,12 @@ class RecordWriter:
 
 @dataclass
 class HoldoutIndex:
-    """In-memory multi-layer decontamination index over frozen holdouts."""
+    """In-memory multi-layer decontamination index over frozen holdouts and benchmarks."""
 
     jaccard_threshold: float = 0.80
     min_jaccard_tokens: int = 10
     min_substring_chars: int = 40
+    benchmark_ngram_size: int = 8
     exact_ids: set[str] = field(default_factory=set)
     raw_hashes: set[str] = field(default_factory=set)
     norm_hashes: set[str] = field(default_factory=set)
@@ -235,6 +416,8 @@ class HoldoutIndex:
     token_sets: list[frozenset[str]] = field(default_factory=list)
     token_set_labels: list[str] = field(default_factory=list)
     substrings: list[str] = field(default_factory=list)
+    benchmark_exact: set[bytes] = field(default_factory=set)
+    benchmark_ngrams: set[bytes] = field(default_factory=set)
     _prefix_index: dict[str, list[int]] = field(default_factory=dict)
     _sub_buckets: dict[str, list[str]] = field(default_factory=dict)
     _anchor_len: int = 24
@@ -323,6 +506,115 @@ class HoldoutIndex:
                 self.substrings.append(norm.lower())
             count += 1
         return count
+
+    def add_benchmark_rows(self, rows: Iterable[Any]) -> tuple[int, int]:
+        """Index benchmark rows via SHA-256 exact-field (>=3 words) and N-word n-grams."""
+        n_size = self.benchmark_ngram_size
+        records = 0
+        fields = 0
+        for row in rows:
+            records += 1
+            for text in benchmark_text_values(row):
+                units = benchmark_words(text)
+                if len(units) < 3:
+                    continue
+                fields += 1
+                self.benchmark_exact.add(digest_bytes(" ".join(units)))
+                if n_size > 0 and len(units) >= n_size:
+                    for i in range(len(units) - n_size + 1):
+                        self.benchmark_ngrams.add(digest_bytes(" ".join(units[i : i + n_size])))
+        return records, fields
+
+    def add_benchmark_file(self, path: Path) -> tuple[int, int]:
+        return self.add_benchmark_rows(iter_benchmark_file_records(path))
+
+    def add_hf_benchmarks(self, specs: Iterable[dict[str, Any]] = DEFAULT_HF_BENCHMARKS) -> list[dict[str, Any]]:
+        """Pull pinned Faroese benchmarks from HF Hub into the hashed n-gram index."""
+        from datasets import load_dataset
+        from huggingface_hub import hf_hub_download
+
+        reports: list[dict[str, Any]] = []
+        for spec in specs:
+            name = spec["name"]
+            ds_id = spec["dataset"]
+            rev = spec.get("revision")
+            total_rec = 0
+            total_fields = 0
+            try:
+                if "hub_files" in spec:
+                    for rel_file in spec["hub_files"]:
+                        local_p = Path(
+                            hf_hub_download(
+                                repo_id=ds_id,
+                                filename=rel_file,
+                                repo_type="dataset",
+                                revision=rev,
+                            )
+                        )
+                        r, f = self.add_benchmark_file(local_p)
+                        total_rec += r
+                        total_fields += f
+                elif "parquet_files" in spec:
+                    loaded_any = False
+                    for rel_pq in spec["parquet_files"]:
+                        url = f"hf://datasets/{ds_id}@{rev}/{rel_pq}" if rev else f"hf://datasets/{ds_id}/{rel_pq}"
+                        try:
+                            ds = load_dataset("parquet", data_files=url, split="train")
+                        except Exception:
+                            continue
+                        loaded_any = True
+                        r, f = self.add_benchmark_rows(ds)
+                        total_rec += r
+                        total_fields += f
+                    if not loaded_any:
+                        raise RuntimeError("No accessible parquet files (gated dataset requires HF_TOKEN)")
+                else:
+                    kwargs: dict[str, Any] = {}
+                    if spec.get("config"):
+                        kwargs["name"] = spec["config"]
+                    if rev:
+                        kwargs["revision"] = rev
+                    splits = spec.get("splits")
+                    if splits is None:
+                        ds_dict = load_dataset(ds_id, **kwargs)
+                        for split_ds in ds_dict.values():
+                            r, f = self.add_benchmark_rows(split_ds)
+                            total_rec += r
+                            total_fields += f
+                    else:
+                        for sp in splits:
+                            split_ds = load_dataset(ds_id, split=sp, **kwargs)
+                            r, f = self.add_benchmark_rows(split_ds)
+                            total_rec += r
+                            total_fields += f
+                reports.append({
+                    "type": "hf_benchmark",
+                    "name": name,
+                    "dataset": ds_id,
+                    "revision": rev,
+                    "status": "loaded",
+                    "records": total_rec,
+                    "text_fields": total_fields,
+                })
+                print(
+                    f"[benchmarks] Loaded {name} ({ds_id}): {total_rec} records, {total_fields} fields",
+                    file=sys.stderr,
+                )
+            except Exception as exc:
+                status = "skipped_gated" if spec.get("gated") else "skipped_error"
+                reports.append({
+                    "type": "hf_benchmark",
+                    "name": name,
+                    "dataset": ds_id,
+                    "revision": rev,
+                    "status": status,
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+                print(
+                    f"[benchmarks] WARNING: skipped {name} ({ds_id}): {type(exc).__name__}: {exc}",
+                    file=sys.stderr,
+                )
+        return reports
 
     def finalize(self) -> None:
         """Build 100%-recall rarest-token prefix index and substring anchor buckets."""
@@ -433,6 +725,19 @@ class HoldoutIndex:
                             if target in lower:
                                 return "holdout_substring"
 
+        # 7. Benchmark exact-field (>=3 words) and N-word n-gram SHA-256 exclusion
+        if self.benchmark_exact or self.benchmark_ngrams:
+            units = benchmark_words(text)
+            if len(units) >= 3:
+                if self.benchmark_exact and digest_bytes(" ".join(units)) in self.benchmark_exact:
+                    return "benchmark_exact"
+                n_size = self.benchmark_ngram_size
+                if self.benchmark_ngrams and n_size > 0 and len(units) >= n_size:
+                    bgrams = self.benchmark_ngrams
+                    for i in range(len(units) - n_size + 1):
+                        if digest_bytes(" ".join(units[i : i + n_size])) in bgrams:
+                            return f"benchmark_{n_size}gram"
+
         return None
 
 
@@ -536,7 +841,31 @@ def main() -> None:
         type=Path,
         action="append",
         default=[],
-        help="Additional holdout file(s) (.jsonl/.jsonl.zst/.parquet), e.g., FineWeb2 test split.",
+        help="Additional holdout file(s) (.jsonl/.jsonl.zst/.parquet) for whole-doc + Jaccard matching.",
+    )
+    p.add_argument(
+        "--decontaminate-benchmarks",
+        action="store_true",
+        help="Pull pinned Faroese evaluation benchmarks from Hugging Face Hub at runtime and exclude exact (>=3-word) and N-word n-gram matches.",
+    )
+    p.add_argument(
+        "--benchmark-ngram-size",
+        type=int,
+        default=8,
+        help="Word n-gram length for benchmark decontamination (default: 8, matching Prelude CPT policy).",
+    )
+    p.add_argument(
+        "--euroeval-cache-dir",
+        type=Path,
+        default=None,
+        help="Optional local EuroEval cache directory containing EuroEval___*/*.arrow datasets (FoSent, SemRel, Metaphors, FoNE, etc.).",
+    )
+    p.add_argument(
+        "--extra-benchmark",
+        type=Path,
+        action="append",
+        default=[],
+        help="Additional local benchmark file(s) or directories (.arrow/.parquet/.jsonl/.json/.tsv/.csv) for exact + N-gram decontamination.",
     )
     p.add_argument(
         "--text-field",
@@ -590,6 +919,7 @@ def main() -> None:
     index = HoldoutIndex(
         jaccard_threshold=args.jaccard_threshold,
         min_jaccard_tokens=args.min_jaccard_tokens,
+        benchmark_ngram_size=args.benchmark_ngram_size,
     )
 
     loaded_sources: list[dict[str, Any]] = []
@@ -642,6 +972,47 @@ def main() -> None:
             index_for_substring=False,
         )
         loaded_sources.append({"type": "extra_holdout", "path": str(extra), "records": n})
+
+    if args.decontaminate_benchmarks:
+        loaded_sources.extend(index.add_hf_benchmarks())
+
+    if args.euroeval_cache_dir is not None:
+        arrow_files = sorted(args.euroeval_cache_dir.rglob("*.arrow"))
+        ee_rec = ee_fields = 0
+        for af in arrow_files:
+            r, f = index.add_benchmark_file(af)
+            ee_rec += r
+            ee_fields += f
+        loaded_sources.append({
+            "type": "euroeval_cache",
+            "path": str(args.euroeval_cache_dir),
+            "files": len(arrow_files),
+            "records": ee_rec,
+            "text_fields": ee_fields,
+        })
+
+    for bpath in args.extra_benchmark:
+        bfiles = (
+            sorted(
+                c
+                for c in bpath.rglob("*")
+                if c.is_file() and any(c.name.lower().endswith(s) for s in BENCHMARK_FILE_SUFFIXES)
+            )
+            if bpath.is_dir()
+            else [bpath]
+        )
+        br = bf = 0
+        for item in bfiles:
+            r, f = index.add_benchmark_file(item)
+            br += r
+            bf += f
+        loaded_sources.append({
+            "type": "extra_benchmark",
+            "path": str(bpath),
+            "files": len(bfiles),
+            "records": br,
+            "text_fields": bf,
+        })
 
     index.finalize()
     if args.hplt4_holdout is None and not args.extra_holdout:
@@ -740,6 +1111,9 @@ def main() -> None:
             "jaccard_docs": len(index.token_sets),
             "prefix_tokens": len(index._prefix_index),
             "substring_targets": len(index.substrings),
+            "benchmark_exact": len(index.benchmark_exact),
+            "benchmark_ngrams": len(index.benchmark_ngrams),
+            "benchmark_ngram_size": index.benchmark_ngram_size,
         },
         "totals": {
             "total_docs": total_docs,
